@@ -20,12 +20,12 @@ public class Bomb : Consumable
 
     public float ExplodeTime { get; set; }
 
-private float timer = 0f;
+    private float timer = 0f;
     private bool _followRb = true;
     
     private void Start()
     {
-        damageFlash.OnDamageFlashComplete += () => damageFlash.StartFlash();
+        if (damageFlash) damageFlash.OnDamageFlashComplete += () => damageFlash.StartFlash();
         
         _particleLifetimeTimer = new CountdownTimer(explosionRadius.main.startLifetime.constantMax);
         _particleLifetimeTimer.OnTimerStop += () => { Destroy(gameObject); };
@@ -33,7 +33,7 @@ private float timer = 0f;
         hitboxCollider.enabled = false;
         explosionCollider.enabled = false;
         
-        damageFlash.StartFlash();
+        if (damageFlash) damageFlash.StartFlash();
         StartCoroutine(InitiateExplode());
     }
 
@@ -64,7 +64,7 @@ private float timer = 0f;
         hitboxCollider.enabled = true;
         explosionCollider.enabled = true;
         
-        sprite.enabled = false;
+        if (sprite) sprite.enabled = false;
         lightGO.SetActive(true);
         _followRb = false;
         
