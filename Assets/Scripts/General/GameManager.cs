@@ -97,6 +97,7 @@ public class GameManager : MonoBehaviour
         {
             _inventoryManagerLoaded = value;
             LoadPlayerStatsAndItems();
+            InventoryManager.Instance.UpdateEquippedSpellUI();
         }
     }
 
@@ -114,13 +115,20 @@ public class GameManager : MonoBehaviour
         // for character already placed in scene
         if (debug)
         {
+            // Create save when playing tutorial for the first time
+            if (!SaveSystem.SaveDataExists())
+            {
+                CharacterType = CharacterType.Pyromancer;
+                SaveSystem.Save();
+            }
             AssignPlayerAndReferences(debugPlayerObject);
-            SaveSystem.Delete();
+            // SaveSystem.Delete();
             SubscribeToPlayerInputEvents();
             
             // load player's items once these scripts have finished running
             Player.OnStartDone += () => { PlayerComponentLoaded = true; };
-           // InventoryManager.Instance.OnStartDone += () => { InventoryManagerLoaded = true; };
+            InventoryManager inventoryInstance = Player.GetComponent<InventoryManager>();
+            inventoryInstance.OnStartDone += () => { InventoryManagerLoaded = true; };
             
             // equippedUI?.SubscribeToEvents();
             
@@ -392,7 +400,7 @@ public struct SessionData
     public CharacterType characterType;
     public string currentStage;
     public int runSeed;
-    public float runTime; // TODO: fix incorrect time values being stored
+    public float runTime;
     public int enemiesSlain;
     public int damageTaken;
     public int moneyCollected;

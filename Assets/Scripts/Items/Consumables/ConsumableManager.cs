@@ -6,10 +6,12 @@ public class ConsumableManager : MonoBehaviour
 {
     [SerializeField] private Transform consumableSpawnTransform;
     [SerializeField] private Transform consumableParentTransform;
-    [Header("Starting Consumable Settings")]
+    [Header("Consumable Settings")]
     [SerializeField] private bool debug;
-    [SerializeField] private ConsumableConfig testConsumableConfig;
-    [SerializeField] private int testStartCount;
+    [SerializeField] private ConsumableConfig testConsumableConfig1;
+    [SerializeField] private int testStartCount1;
+    [SerializeField] private ConsumableConfig testConsumableConfig2;
+    [SerializeField] private int testStartCount2;
     
     private PlayerStateMachine _psm;
     private LayerMask _layerMask;
@@ -34,8 +36,10 @@ public class ConsumableManager : MonoBehaviour
         
         // Always want to start run with some bombs.
         // Only want to add bombs if there aren't any bombs already.
-        AddConsumable(testConsumableConfig, testStartCount);
-        InventoryManager.Instance.EquipConsumableToSlot1(testConsumableConfig);
+        AddConsumable(testConsumableConfig1, testStartCount1);
+        InventoryManager.Instance.EquipConsumableToSlot1(testConsumableConfig1);
+        AddConsumable(testConsumableConfig2, testStartCount2);
+        InventoryManager.Instance.EquipConsumableToSlot2(testConsumableConfig2);
     }
 
     public int AddConsumable(ConsumableConfig consumableConfig, int count)

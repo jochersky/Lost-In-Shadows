@@ -936,7 +936,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   damageAmt: 1
   source: 
-  source: 
   cameraShakeAmt: 0
   cameraShakeDuration: 0
   knockBackForce: 15
@@ -1709,8 +1708,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateMachine
   freezable: 1
   teleportable: 1
-  freezable: 1
-  teleportable: 1
   playerInput: {fileID: 8788688971398276464}
   environmentLayer:
     serializedVersion: 2
@@ -1724,7 +1721,7 @@ MonoBehaviour:
   maxWalkSpeed: 8
   minInputVecMag: 0.25
   normalDrag: 0.01
-  maxJumpHeight: 8
+  maxJumpHeight: 9
   maxDoubleJumpHeight: 10
   jumpCheckTransform: {fileID: 1587937387225483812}
   jumpCheckSize: {x: 0.54, y: 0.06}
@@ -1744,9 +1741,8 @@ MonoBehaviour:
   climbCheckHeight: 0.65
   climbAboveBelowCheckLength: 1
   climbSnapSpeed: 0.4
-  climbDelayTime: 0.7
+  climbDelayTime: 0.5
   minClimbFallInput: -0.95
-  climbWithoutLedge: 0
   climbWithoutLedge: 0
   climbDebug: 0
   _ropeHandler: {fileID: 7954448484511661488}
@@ -1754,9 +1750,6 @@ MonoBehaviour:
   minVerticalInput: 0.95
   dirHoldDuration: 0.3
   reduceConst: 0.75
-  iceSlideMaxSpeed: 3
-  iceReduceConst: 0.95
-  iceCheckDepth: 1
   iceSlideMaxSpeed: 3
   iceReduceConst: 0.95
   iceCheckDepth: 1
@@ -2263,8 +2256,10 @@ MonoBehaviour:
   consumableSpawnTransform: {fileID: 5577571645946893149}
   consumableParentTransform: {fileID: 0}
   debug: 0
-  testConsumableConfig: {fileID: 0}
-  testStartCount: 0
+  testConsumableConfig1: {fileID: 0}
+  testStartCount1: 0
+  testConsumableConfig2: {fileID: 0}
+  testStartCount2: 0
   consumableConfig1: {fileID: 0}
   consumableConfig2: {fileID: 0}
 --- !u!114 &4620436022231371514
@@ -2435,10 +2430,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   lighting: {fileID: 8899097152374815958}
-  lighting: {fileID: 8899097152374815958}
   isLit: 1
   litSound: {fileID: 0}
-  particles: {fileID: 0}
   particles: {fileID: 0}
   torchExp: 25
 --- !u!61 &8656288525767866780
@@ -2749,6 +2742,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   spriteRenderer: {fileID: 0}
+  otherSprites: []
   _flashSpeedCurve:
     serializedVersion: 2
     m_Curve:

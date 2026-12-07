@@ -72,14 +72,19 @@ public class InventoryManager : MonoBehaviour
         }
 
         Instance = this;
-    }
-
-    private void Start()
-    {
+        
         _spellManager = GetComponent<SpellManager>();
         _spellDictionary = new SpellDictionary();
         _consumableManager = GetComponent<ConsumableManager>();
         _consumableDictionary = new ConsumableDictionary();
+    }
+
+    private void Start()
+    {
+        // _spellManager = GetComponent<SpellManager>();
+        // _spellDictionary = new SpellDictionary();
+        // _consumableManager = GetComponent<ConsumableManager>();
+        // _consumableDictionary = new ConsumableDictionary();
         
         _consumableManager.InitializeCounts();
         
@@ -259,12 +264,22 @@ public class InventoryManager : MonoBehaviour
         OnConsumableUnequipped?.Invoke(consumableID);
     }
 
+    // Used to update icons in HUD after getting component references 
+    public void UpdateEquippedSpellUI()
+    {
+        SpellConfig spellConfig1 = _spellManager.spellConfig1;
+        if (spellConfig1) OnSpell1Equipped?.Invoke(spellConfig1.icon, true, spellConfig1.uniqueInput);
+        SpellConfig spellConfig2 = _spellManager.spellConfig2;
+        if (spellConfig2) OnSpell2Equipped?.Invoke(spellConfig2.icon, true, spellConfig2.uniqueInput);
+    }
+
     public void AddItem(ItemConfig itemConfig, int count)
     {
         if (itemConfig.itemType == ItemType.Spell)
         {
             SpellConfig spellConfig = itemConfig as SpellConfig;
-            if (!spellConfig) return;
+            if (!spellConfig)
+                return;
             int spellEquipped = _spellManager.AddSpell(spellConfig);
             switch (spellEquipped)
             {

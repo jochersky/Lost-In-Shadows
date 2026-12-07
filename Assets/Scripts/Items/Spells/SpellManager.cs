@@ -65,8 +65,11 @@ public class SpellManager : MonoBehaviour
         
         if (debug) passiveSpellAffects.ClearAffects();
         
-        EquipSpell1(spell1);
-        EquipSpell2(spell2);
+        if (spell1) InventoryManager.Instance.AddItem(spell1, 1);
+        if (spell2) InventoryManager.Instance.AddItem(spell2, 1);
+        
+        // EquipSpell1(spell1);
+        // EquipSpell2(spell2);
     }
 
     private void Update()
