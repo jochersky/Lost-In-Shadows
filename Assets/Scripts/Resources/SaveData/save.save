@@ -1,6 +1,6 @@
 {
     "sessionData": {
-        "characterType": 1,
+        "characterType": 2,
         "currentStage": "",
         "runSeed": 0,
         "runTime": 0.0,
@@ -9,32 +9,45 @@
         "moneyCollected": 0,
         "moneySpent": 0,
         "wishesMade": 0,
-        "lastStage": 6,
+        "lastStage": 0,
         "savedToProfile": false
     },
     "playerData": {
-        "healthAmt": 6,
-        "manaAmt": 150,
+        "healthAmt": 4,
+        "manaAmt": 75,
         "moneyAmt": 0,
-        "emberAmt": 5001,
+        "emberAmt": 0,
         "healthWishCount": 0,
         "manaWishCount": 0
     },
     "inventoryData": {
-        "spells": [],
+        "spells": [
+            {
+                "name": "Reverse Footsteps"
+            }
+        ],
         "equippedSpell1": {
-            "name": ""
+            "name": "Reverse Footsteps"
         },
         "equippedSpell2": {
             "name": ""
         },
-        "consumables": [],
+        "consumables": [
+            {
+                "name": "Drill Bomb",
+                "count": 5
+            },
+            {
+                "name": "Rope",
+                "count": 5
+            }
+        ],
         "equippedConsumable1": {
-            "name": "",
+            "name": "Drill Bomb",
             "count": 0
         },
         "equippedConsumable2": {
-            "name": "",
+            "name": "Rope",
             "count": 0
         }
     },
