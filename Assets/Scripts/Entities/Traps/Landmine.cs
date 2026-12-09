@@ -37,6 +37,7 @@ public class Landmine : Trap
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        print(collision);
         if (collision.CompareTag("Player") || collision.GetComponent<Hitbox>() || !collision.isTrigger)
         {
             Instantiate(clickEffect, transform.position, Quaternion.identity);
