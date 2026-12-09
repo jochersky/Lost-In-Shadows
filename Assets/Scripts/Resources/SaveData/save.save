@@ -1,37 +1,37 @@
 {
     "gameSaveData": {
-        "characterType": 0,
-        "currentStage": "1",
-        "runSeed": -737115310,
-        "runTime": 225.48428344726563,
+        "characterType": 3,
+        "currentStage": "",
+        "runSeed": 0,
+        "runTime": 0.0,
         "enemiesSlain": 0,
         "damageTaken": 0,
         "moneyCollected": 0,
         "wishesMade": 0
     },
     "playerData": {
-        "healthAmt": 5,
+        "healthAmt": 8,
         "manaAmt": 100,
         "moneyAmt": 0,
-        "emberAmt": 300,
+        "emberAmt": 0,
         "healthWishCount": 0,
         "manaWishCount": 0
     },
     "inventoryData": {
         "spells": [
             {
-                "name": "Dragon's Fury"
+                "name": "Feathery Dive"
             }
         ],
         "equippedSpell1": {
-            "name": ""
+            "name": "Feathery Dive"
         },
         "equippedSpell2": {
             "name": ""
         },
         "consumables": [
             {
-                "name": "Bomb",
+                "name": "Sol Stone",
                 "count": 5
             },
             {
@@ -40,7 +40,7 @@
             }
         ],
         "equippedConsumable1": {
-            "name": "Bomb",
+            "name": "Sol Stone",
             "count": 0
         },
         "equippedConsumable2": {
