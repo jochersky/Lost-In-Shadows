@@ -14,7 +14,7 @@ public class Witness : NPC
     [SerializeField] string decline;
     [SerializeField] string accept;
     [SerializeField] List<string> offerWords;
-    //readonly string offer = "offer";
+    bool acceptedOffer = false;
     Offer currentOffer;
     Offer currentReward;
     string[] offerLines = new string[1];
@@ -44,7 +44,10 @@ public class Witness : NPC
         offerMap[Offer.LIGHT] = offerWords[3];
         //offerMap[Offer.WISDOM] = offerWords[4];
         RollOffer();
-        ResetToDefaultDialogueOptions();
+        dialogue = firstMeetLines;
+        currentDialogueOptions[decline] = CloseDialogue;
+        currentDialogueOptions[accept] = Exchange;  
+        //ResetToDefaultDialogueOptions();
     }
 
     protected override void PlayerSetup(Player _player)
@@ -65,12 +68,13 @@ public class Witness : NPC
         rand_idx = randy.Next(offers.Count);
         currentReward = offers[rand_idx];
         offerLines[0] = offerLineBasis + offerMap[currentOffer] + " for " + offerMap[currentReward] + ". Do you accept?";
+        firstMeetLines = firstMeetLines.Concat(offerLines).ToArray();
     }
     void Exchange()
     {
         PlayNewLines(agreeLines);
         dialogueBox.GetComponent<DialogueBox>().ClearDialogueOptions();
-        //print(currentOffer);
+        acceptedOffer = true;
         switch (currentOffer)
         {
             // cut max health in half
@@ -80,7 +84,7 @@ public class Witness : NPC
             // cut max mana in half
             case Offer.POWER:
             //print("Offer: Mana");
-                spellManager.MaxMana /= 2; break;
+                spellManager.UpdateMaxMana(spellManager.MaxMana / 2); break;
             // take all of their money
             case Offer.WEALTH:
             //print("Offer: Money");
@@ -99,7 +103,7 @@ public class Witness : NPC
             // cut max mana in half
             case Offer.POWER:
             //print("Reward: Mana");
-                spellManager.MaxMana *= 2; break;
+                spellManager.UpdateMaxMana(spellManager.MaxMana * 2); break;
             // take all of their money
             case Offer.WEALTH:
             //print("Reward: Money");
@@ -114,8 +118,15 @@ public class Witness : NPC
     protected override void ResetToDefaultDialogueOptions()
     {
         base.ResetToDefaultDialogueOptions();
-        dialogue = offerLines;
-        currentDialogueOptions[decline] = CloseDialogue;
-        currentDialogueOptions[accept] = Exchange;
+        if (acceptedOffer)
+        {
+            dialogue = alreadyDoneLines;
+        } else
+        {
+            dialogue = offerLines;
+            currentDialogueOptions[decline] = CloseDialogue;
+            currentDialogueOptions[accept] = Exchange;  
+        }
+        
     }
 }
