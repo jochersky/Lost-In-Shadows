@@ -46,6 +46,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   ignoreTag: Stomp
+  otherIgnoreTags:
+  - Spike
 --- !u!61 &8204444750964784390
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -138,6 +140,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   ignoreTag: Stomp
+  otherIgnoreTags:
+  - Spike
 --- !u!61 &6861535554991440355
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -416,6 +420,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   ignoreTag: Stomp
+  otherIgnoreTags:
+  - Spike
 --- !u!61 &1946398715869895298
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1037,6 +1043,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   ignoreTag: Stomp
+  otherIgnoreTags:
+  - Spike
 --- !u!61 &6868369308584280823
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1129,6 +1137,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   ignoreTag: Stomp
+  otherIgnoreTags:
+  - Spike
 --- !u!61 &3604798442522045792
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1884,6 +1894,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   ignoreTag: Stomp
+  otherIgnoreTags:
+  - Spike
 --- !u!61 &9186013878098244366
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 9112930051829846148}
   - component: {fileID: 2209305931611530175}
   - component: {fileID: 2740246897739612214}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Hurtbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -83,6 +83,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   ignoreTag: 
+  otherIgnoreTags: []
 --- !u!1 &4401471725035940665
 GameObject:
   m_ObjectHideFlags: 0
@@ -166,6 +167,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   damageAmt: 1
+  source: 
   cameraShakeAmt: 0.1
   cameraShakeDuration: 0.2
   knockBackForce: 3
@@ -466,6 +468,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
   spriteRenderer: {fileID: 1858676307537052449}
+  otherSprites: []
   _flashSpeedCurve:
     serializedVersion: 2
     m_Curve:

@@ -46,6 +46,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   ignoreTag: Enemy
+  otherIgnoreTags:
+  - Spike
 --- !u!70 &2027118156078717416
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -167,6 +169,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   freezable: 1
+  teleportable: 1
   animator: {fileID: 697463020175557232}
   playerEnteredSensor: {fileID: 2870768550739899495}
   environmentLayer:
@@ -188,6 +191,7 @@ MonoBehaviour:
   fallChance: 10
   ledgeCheckDistance: 0.5
   ledgeCheckDebug: 0
+  cantFall: 0
   reduceConst: 0.75
   stateName: 
   onDirectionChanged:
@@ -474,9 +478,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   damageAmt: 1
+  source: 
   cameraShakeAmt: 0.2
   cameraShakeDuration: 0.2
   knockBackForce: 5
+  statType: 0
+  operatorType: 0
+  effectAmt: 0
+  effectDuration: 0
+  effectDelay: 0
   colliders:
   - {fileID: 981015414894697509}
 --- !u!61 &981015414894697509
@@ -654,9 +664,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abc1a4d5899772e43b2d76c998f725a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Torch
-  light: {fileID: 4832106868617543718}
+  lighting: {fileID: 4832106868617543718}
   isLit: 1
   litSound: {fileID: 0}
+  particles: {fileID: 0}
 --- !u!61 &7608414025757690980
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -830,6 +841,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18d7fc9bfbb117d4ba24429ed8b2ea1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
+  spriteRenderer: {fileID: 0}
+  otherSprites: []
   _flashSpeedCurve:
     serializedVersion: 2
     m_Curve:
