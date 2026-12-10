@@ -34,12 +34,16 @@ public class ConsumableManager : MonoBehaviour
     {
         if (!debug) return;
         
-        // Always want to start run with some bombs.
-        // Only want to add bombs if there aren't any bombs already.
-        AddConsumable(testConsumableConfig1, testStartCount1);
-        InventoryManager.Instance.EquipConsumableToSlot1(testConsumableConfig1);
-        AddConsumable(testConsumableConfig2, testStartCount2);
-        InventoryManager.Instance.EquipConsumableToSlot2(testConsumableConfig2);
+        if (testConsumableConfig1)
+        {
+            AddConsumable(testConsumableConfig1, testStartCount1);
+            InventoryManager.Instance.EquipConsumableToSlot1(testConsumableConfig1);
+        }
+        if (testConsumableConfig2)
+        {
+            AddConsumable(testConsumableConfig2, testStartCount2);
+            InventoryManager.Instance.EquipConsumableToSlot2(testConsumableConfig2);
+        }
     }
 
     public int AddConsumable(ConsumableConfig consumableConfig, int count)

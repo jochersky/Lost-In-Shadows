@@ -15,6 +15,9 @@ public class WishMenuUI : MonoBehaviour
      public bool MenuOpen => menu.activeInHierarchy;
      
      private EventSystem _eventSystem;
+
+     private Wish _healthWish;
+     private Wish _manaWish;
      
      private void Start()
      {
@@ -34,6 +37,7 @@ public class WishMenuUI : MonoBehaviour
 
      private void GrantWish(Wish wish)
      {
+          Debug.Log(_eventSystem.currentSelectedGameObject);
           if (!menu.activeInHierarchy) return;  
           
           GameManager.Instance.Player.LevelUp(wish);
@@ -71,21 +75,21 @@ public class WishMenuUI : MonoBehaviour
      {
           // As of now there are only a set amount of wishes to make,
           // TODO: in the future this could be randomized to random wishes
-          Wish healthWish = new Wish()
+          _healthWish = new Wish()
           {
                wishName = "Vitality",
                statType = StatType.Health,
                increaseAmt = 1
           };
-          Wish manaWish = new Wish()
+          _manaWish = new Wish()
           {
                wishName = "Mana",
                statType = StatType.Mana,
                increaseAmt = 20
           };
-
-          wishButtons[0]?.InitializeWish(healthWish);
-          wishButtons[1]?.InitializeWish(manaWish);
+          
+          wishButtons[0].InitializeWish(_healthWish);
+          wishButtons[1].InitializeWish(_manaWish);
      }
      
      private void UpdateButtons()
