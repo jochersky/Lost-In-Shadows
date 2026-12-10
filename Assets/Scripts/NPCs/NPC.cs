@@ -39,6 +39,7 @@ public class NPC : MonoBehaviour
     int _lineIdx = 0;
     private bool _inRange = false;
     private bool _isTalking = false;
+    private bool _dialogue_open = false;
     private PlayerInput _input;
     private Coroutine talking;
     private const float FORWARD = 0.0f;
@@ -99,6 +100,7 @@ public class NPC : MonoBehaviour
     {
         if (!_isTalking)
         {
+            _dialogue_open = true;
             InputManager.Instance.ToggleInputsBesides(activeActions, true);
             talking = StartCoroutine(AnimateText());
         }
@@ -166,7 +168,11 @@ public class NPC : MonoBehaviour
             _inRange = false;
             outline.enabled = false;
             text.text = string.Empty;
-            CloseDialogue();
+            if (_dialogue_open)
+            {
+                CloseDialogue();
+            }
+            
             if (talking != null)
             {
                 StopCoroutine(talking);

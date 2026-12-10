@@ -1,0 +1,51 @@
+{
+    "gameSaveData": {
+        "characterType": 1,
+        "currentStage": "1",
+        "runSeed": 880161839,
+        "runTime": 75.68485260009766,
+        "enemiesSlain": 2,
+        "damageTaken": 9,
+        "moneyCollected": 2,
+        "wishesMade": 0
+    },
+    "playerData": {
+        "healthAmt": 0,
+        "manaAmt": 60,
+        "moneyAmt": 1,
+        "emberAmt": 250,
+        "healthWishCount": 0,
+        "manaWishCount": 0
+    },
+    "inventoryData": {
+        "spells": [
+            {
+                "name": "Dragon's Fury"
+            }
+        ],
+        "equippedSpell1": {
+            "name": "Dragon's Fury"
+        },
+        "equippedSpell2": {
+            "name": ""
+        },
+        "consumables": [
+            {
+                "name": "Bomb",
+                "count": 5
+            },
+            {
+                "name": "Rope",
+                "count": 5
+            }
+        ],
+        "equippedConsumable1": {
+            "name": "Bomb",
+            "count": 0
+        },
+        "equippedConsumable2": {
+            "name": "Rope",
+            "count": 0
+        }
+    }
+}
