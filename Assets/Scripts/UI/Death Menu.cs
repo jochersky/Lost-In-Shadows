@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 
 public class DeathMenu : MonoBehaviour
 {
+    [SerializeField] string menuSceneName;
     [SerializeField] GameObject menu;
     [SerializeField] float delay = 0.5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -31,6 +32,12 @@ public class DeathMenu : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         menu.SetActive(true);
+    }
+
+    public void OnQuitPressed()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(menuSceneName);
     }
 
 }

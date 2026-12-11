@@ -170,6 +170,7 @@ public class NPC : MonoBehaviour
             text.text = string.Empty;
             if (_dialogue_open)
             {
+                _dialogue_open = false;
                 CloseDialogue();
             }
             

@@ -4788,6 +4788,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38e8d53f443efad4fa7c47d1454f9961, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathMenu
+  menuSceneName: MainMenu
   menu: {fileID: 7662616554888805011}
   delay: 0.5
 --- !u!114 &7512469645482479566
@@ -6221,9 +6222,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7512469645482479566}
-        m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
-        m_MethodName: QuitPressed
+      - m_Target: {fileID: 2750081910040823880}
+        m_TargetAssemblyTypeName: DeathMenu, Assembly-CSharp
+        m_MethodName: OnQuitPressed
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
