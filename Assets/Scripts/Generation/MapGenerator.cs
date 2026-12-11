@@ -75,6 +75,8 @@ public class MapGenerator : MonoBehaviour
     [SerializeField] float startingPositionOffset;
     Vector2 startingPosition;
     bool startingPositionAssigned = false;
+    [SerializeField] int safeSpotsRadius = 4;
+    List<Vector2Int> safeSpots = new();
     public Vector2 ExitPosition {get; private set;}
 
     int numChestRooms = 3;
@@ -814,6 +816,13 @@ public class MapGenerator : MonoBehaviour
                         nonColliderTilemap.SetTile(new Vector3Int(xCoord, yCoord, 0), entryDoor);
                         startingPosition = new Vector2(xCoord + startingPositionOffset, yCoord + startingPositionOffset);
                         startingPositionAssigned = true;
+                        for (int safeRow = -safeSpotsRadius; safeRow < safeSpotsRadius + 1; safeRow++)
+                        {
+                            for (int safeCol = -safeSpotsRadius; safeCol < safeSpotsRadius + 1; safeCol++)
+                            {
+                                safeSpots.Add(new Vector2Int(xCoord - safeCol, yCoord - safeRow));
+                            }
+                        }
                     } else
                     {
                         nonColliderTilemap.SetTile(new Vector3Int(xCoord, yCoord, 0), levelData.exitDoor);
@@ -954,9 +963,13 @@ public class MapGenerator : MonoBehaviour
             TileBase currTile = colliderTilemap.GetTile(tileCoords);
             if (enemy.CheckSpawnPosition(currTile, tileCoords, colliderTilemap, nonColliderTilemap))
             {
-                //Vector3 pos = colliderTilemap.CellToWorld(tileCoords);
-                //print("World Pos: " + pos.x + " " + pos.y + " Cell Pos: " + tileCoords.x + " " + tileCoords.y);
-                enemy.spawnPositions.Add(new (tileCoords.x, tileCoords.y));
+                if (!safeSpots.Contains((Vector2Int)tileCoords))
+                {
+                    //Vector3 pos = colliderTilemap.CellToWorld(tileCoords);
+                    //print("World Pos: " + pos.x + " " + pos.y + " Cell Pos: " + tileCoords.x + " " + tileCoords.y);
+                    enemy.spawnPositions.Add(new (tileCoords.x, tileCoords.y));
+                }
+                
             }
         }
     }
@@ -1100,9 +1113,13 @@ public class MapGenerator : MonoBehaviour
                 }
             }
         }
+        if (possibleSpots.Contains(ExitPosition))
+        {
+            possibleSpots.Remove(ExitPosition);
+        }
         if (possibleSpots.Count <= 0)
         {
-            Debug.Log("Error: No space for a chest");
+            Debug.Log("Error: No space for wish granter");
             return new Vector3(0,0);
         } else
         {
