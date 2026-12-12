@@ -12,6 +12,7 @@ public class PlayerFallState : PlayerBaseState
     {
         Context.Animator.CrossFade(Context.Fall, 0, 0);
         Context.IsClimbingRope = false;
+        Context.FallAfterTileJustUpdated = false;
 
         if (Context.PreviousState == Dictionary.Climb()) Context.CheckForFlipTransform();
     }

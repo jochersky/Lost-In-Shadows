@@ -5,6 +5,7 @@ using UnityEngine;
 public class PlayerClimbState : PlayerBaseState
 {
     private bool _snapToPos = false;
+    private float _checkClimbTimer = 0.0f;
     
     public PlayerClimbState(PlayerStateMachine context, PlayerStateDictionary playerStateDictionary)
         : base(context, playerStateDictionary)
@@ -44,7 +45,11 @@ public class PlayerClimbState : PlayerBaseState
         }
         
         if (Context.NewJumpPress) SwitchState(Dictionary.Jump());
-        else if (Context.IsPressingDown || Context.JustTookDamage) SwitchState(Dictionary.Fall());
+        else if (Context.IsPressingDown || Context.JustTookDamage || Context.FallAfterTileJustUpdated)
+        {
+            Debug.Log(Context.FallAfterTileJustUpdated);
+            SwitchState(Dictionary.Fall());
+        }
     }
 
     public override void ExitState()

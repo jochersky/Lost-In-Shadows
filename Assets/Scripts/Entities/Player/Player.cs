@@ -85,7 +85,7 @@ public class Player : MonoBehaviour
             BasicStatModifier wishModifier = 
                 new BasicStatModifier(wish.statType, wish.duration, s => s + wish.increaseAmt, "Wish", true);
             _psm.Stats.Mediator.AddModifier(wishModifier);
-            // SyncStats();
+            SyncStats();
             OnWishMade?.Invoke();
             return true;
         }

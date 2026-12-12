@@ -1,4 +1,5 @@
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -52,7 +53,7 @@ public class FalseFloor : MonoBehaviour
                 crumbling = false;
                 Break();
             }
-            }
+        }
         
     }
 
@@ -105,8 +106,7 @@ public class FalseFloor : MonoBehaviour
             colliderTilemap.SetTile(pos, null);
         }
         
-        //EventBus.Instance.HandleTileMapChanged();
+        EventBus.Instance.HandleTileMapChanged();
         //Destroy(gameObject);
     }
-
 }

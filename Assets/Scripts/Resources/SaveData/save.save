@@ -1,7 +1,7 @@
 {
     "sessionData": {
-        "characterType": 2,
-        "currentStage": "",
+        "characterType": 1,
+        "currentStage": "1",
         "runSeed": 0,
         "runTime": 0.0,
         "enemiesSlain": 0,
@@ -13,55 +13,42 @@
         "savedToProfile": false
     },
     "playerData": {
-        "healthAmt": 4,
-        "manaAmt": 75,
+        "healthAmt": 6,
+        "manaAmt": 150,
         "moneyAmt": 0,
-        "emberAmt": 0,
+        "emberAmt": 100,
         "healthWishCount": 0,
         "manaWishCount": 0
     },
     "inventoryData": {
-        "spells": [
-            {
-                "name": "Reverse Footsteps"
-            }
-        ],
+        "spells": [],
         "equippedSpell1": {
-            "name": "Reverse Footsteps"
+            "name": ""
         },
         "equippedSpell2": {
             "name": ""
         },
-        "consumables": [
-            {
-                "name": "Drill Bomb",
-                "count": 5
-            },
-            {
-                "name": "Rope",
-                "count": 5
-            }
-        ],
+        "consumables": [],
         "equippedConsumable1": {
-            "name": "Drill Bomb",
+            "name": "",
             "count": 0
         },
         "equippedConsumable2": {
-            "name": "Rope",
+            "name": "",
             "count": 0
         }
     },
     "gameSaveData": {
-        "attemptedRuns": 1,
+        "attemptedRuns": 7,
         "wardenSuccesses": 0,
         "pyromancerSuccesses": 1,
         "houndSuccesses": 0,
         "totalEmbersDeposited": 5001,
-        "totalPlayTime": 0.0,
-        "totalEnemiesSlain": 0,
-        "totalDamageTaken": 0,
-        "totalMoneyCollected": 0,
-        "totalMoneySpent": 0,
-        "totalWishesMade": 0
+        "totalPlayTime": 251.92813110351563,
+        "totalEnemiesSlain": 4,
+        "totalDamageTaken": 24,
+        "totalMoneyCollected": 3,
+        "totalMoneySpent": 6,
+        "totalWishesMade": 1
     }
 }
