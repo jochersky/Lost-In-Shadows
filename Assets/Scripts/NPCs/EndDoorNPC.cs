@@ -4,6 +4,10 @@ using UnityEngine;
 public class EndDoorNPC : NPC
 {
     [SerializeField] private InputManager input;
+
+    [SerializeField] private bool interactable = false;
+    
+    public bool Interactable { get { return interactable; } set { interactable = value; } }
     
     private new void Start()
     {
@@ -25,6 +29,8 @@ public class EndDoorNPC : NPC
 
     private void OnInteract()
     {
+        if (!interactable) return;
+        
         Talk();
     }
 }

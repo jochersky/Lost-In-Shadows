@@ -6,12 +6,18 @@ using UnityEngine.UI;
 public class TrueEndingScene : MonoBehaviour
 {
     [SerializeField] private EventSystem eventSystem;
+    [SerializeField] private Image finalSceneStill;
+    [SerializeField] private Sprite pyromancerFinal;
+    [SerializeField] private Sprite wardenFinal;
+    [SerializeField] private Sprite houndFinal;
     [SerializeField] private Color endingFadeColor;
     [SerializeField] private GameObject continueButton;
     [SerializeField] private PostRunStatsMenuUI postRunStats;
     
     private void Start()
     {
+        UpdateFinalSceneStill();
+        
         EventSystem.current.SetSelectedGameObject(continueButton);
         SaveSystem.Save();
     }
@@ -30,5 +36,15 @@ public class TrueEndingScene : MonoBehaviour
         GameManager.Instance.WinSequence("BRINGING ABOUT A NEW AGE");
         
         SaveSystem.Save();
+    }
+
+    private void UpdateFinalSceneStill()
+    {
+        switch (GameManager.Instance.CharacterType)
+        {
+            case CharacterType.Pyromancer: finalSceneStill.sprite = pyromancerFinal; break;
+            case CharacterType.Warden: finalSceneStill.sprite = wardenFinal; break;
+            case CharacterType.Hound: finalSceneStill.sprite = houndFinal; break;
+        }
     }
 }

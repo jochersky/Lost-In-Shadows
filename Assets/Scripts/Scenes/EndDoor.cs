@@ -10,11 +10,16 @@ public class EndDoor : MonoBehaviour
     [SerializeField] private int embersRequiredCount = 5000;
     [SerializeField] private TextMeshProUGUI emberCount;
     [SerializeField] private TextMeshProUGUI embersDepositedCount;
-    [SerializeField] private EndDoorNPC endDoorNPC;
+    [SerializeField] private EndDoorNPC endDoorNPC1;
+    [SerializeField] private EndDoorNPC endDoorNPC2;
     [SerializeField] private GameObject offeringButton;
     [SerializeField] private GameObject endRunButton;
     [SerializeField] private GameObject enterButton;
     [SerializeField] private Image doorImage;
+    [SerializeField] private Image lightLevelImage;
+    [SerializeField] private Sprite lightLevel1;
+    [SerializeField] private Sprite lightLevel2;
+    [SerializeField] private Sprite lightLevel3;
     [SerializeField] private Sprite openedDoor;
     [SerializeField] private string endingSceneName;
     [SerializeField] private Color endingFadeColor;
@@ -33,7 +38,8 @@ public class EndDoor : MonoBehaviour
         offeringButton.SetActive(false);
         enterButton.SetActive(false);
 
-        endDoorNPC.OnStoppedTalking += ShowOfferingButton;
+        endDoorNPC1.OnStoppedTalking += ShowOfferingButton;
+        endDoorNPC2.OnStoppedTalking += ShowEndRunButton;
         
         _embersAmt = GameManager.Instance.EmberStats[0];
         _embersDeposited = GameManager.Instance.EmberStats[1] % embersRequiredCount;
@@ -41,7 +47,9 @@ public class EndDoor : MonoBehaviour
         emberCount.text = $"*~ {_embersAmt}";
         embersDepositedCount.text = $"*~ {_embersDeposited} / {embersRequiredCount}";
         
-        endDoorNPC.InitiateDialogue();
+        UpdateLightLevelImage();
+        
+        endDoorNPC1.InitiateDialogue();
     }
 
     private void ShowOfferingButton()
@@ -70,9 +78,11 @@ public class EndDoor : MonoBehaviour
         if (_embersDeposited >= embersRequiredCount)
             StartCoroutine(OpenDoorAfterDelay());
         else
-            ShowEndRunButton();
+            ShowPostOfferingDialogue();
         
         offeringButton.SetActive(false);
+        
+        UpdateLightLevelImage();
         
         SaveSystem.Load();
     }
@@ -81,6 +91,13 @@ public class EndDoor : MonoBehaviour
     {
         SaveSystem.Save();
         SceneManagement.SwapScene(endingSceneName, 1f, 0.5f, endingFadeColor);
+    }
+
+    public void ShowPostOfferingDialogue()
+    {
+        offeringButton.SetActive(false);
+        endDoorNPC2.Interactable = true;
+        endDoorNPC2.InitiateDialogue();
     }
 
     public void ShowPostRunStatsScreen()
@@ -119,5 +136,21 @@ public class EndDoor : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         _eventSystem.SetSelectedGameObject(enterButton);
         enterButton.SetActive(true);
+    }
+
+    private void UpdateLightLevelImage()
+    {
+        if (_embersDeposited >= embersRequiredCount)
+        {
+            lightLevelImage.sprite = lightLevel3;
+        } 
+        else if (_embersDeposited >= embersRequiredCount * 0.5f)
+        {
+            lightLevelImage.sprite = lightLevel2;
+        }
+        else
+        {
+            lightLevelImage.sprite = lightLevel1;
+        }
     }
 }
