@@ -21,6 +21,8 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button playBackButton;         //      Play Menu
     [SerializeField] private Button settingsButton;         // Main Menu
     [SerializeField] private Button settingsBackButton;     //      Settings Menu
+    [SerializeField] private Button creditsButton;          //      Settings Menu
+    [SerializeField] private Button creditsBackButton;      //          Credits Menu
     [SerializeField] private Button statsButton;            // Main Menu
     [SerializeField] private Button clearStatsButton;       //      Stats Menu
     [SerializeField] private Button statsBackButton;        //      Stats Menu
@@ -32,12 +34,14 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject playSubMenu;        // New Game  Load Game  Tutorial
     [SerializeField] private GameObject overwritePopUp;     // Play Menu -> Overwrite Menu
     [SerializeField] private GameObject settingsSubMenu;
+    [SerializeField] private GameObject creditsSubMenu;     // Settings Menu -> Credits Menu
     [SerializeField] private GameObject statsSubMenu;
     [SerializeField] private GameObject clearStatsSubMenu;  // Stats Menu -> Clear Stats Menu
     [Header("Selected Elements")]
     [SerializeField] private GameObject mainSelected;
     [SerializeField] private GameObject playSubMenuSelected;
     [SerializeField] private GameObject settingsSubMenuSelected;
+    [SerializeField] private GameObject creditsSubMenuSelected;
     [SerializeField] private GameObject statsSubMenuSelected;
     [Header("Scenes")]
     [SerializeField] private string newGameScene;
@@ -73,13 +77,6 @@ public class MainMenu : MonoBehaviour
             playButton.onClick.AddListener(() => ShowNewMenu(mainMenu, playSubMenu, playSubMenuSelected));
             playButton.onClick.AddListener(SetupContinueButton);
             
-            // bool continueAvailable = GameManager.Instance.LastStage != StageScenes.DUNGEON1;
-            // continueButton.interactable = continueAvailable;
-            // if (continueAvailable)
-            // {
-            //     string stageSceneName = _sceneDictionary.GetSceneName(GameManager.Instance.LastStage);
-            //     continueButton.onClick.AddListener(() => OnSceneButtonPressed(stageSceneName));
-            // }
             newGameButton.onClick.AddListener(OnNewGamePressed);
             tutorialButton.onClick.AddListener(() => OnSceneButtonPressed(tutorialScene));
             playBackButton.onClick.AddListener(() => ShowNewMenu(playSubMenu, mainMenu, mainSelected));
@@ -92,6 +89,9 @@ public class MainMenu : MonoBehaviour
         
         settingsButton.onClick.AddListener(() => ShowNewMenu(mainMenu, settingsSubMenu, settingsSubMenuSelected));
         settingsBackButton.onClick.AddListener(() => ShowNewMenu(settingsSubMenu, mainMenu, mainSelected));
+        
+        creditsButton.onClick.AddListener(() => ShowNewMenu(settingsSubMenu, creditsSubMenu, creditsSubMenuSelected));
+        creditsBackButton.onClick.AddListener(() => ShowNewMenu(creditsSubMenu, settingsSubMenu, settingsSubMenuSelected));
         
         statsButton.onClick.AddListener(() => ShowNewMenu(mainMenu, statsSubMenu, statsSubMenuSelected));
         statsBackButton.onClick.AddListener(() => ShowNewMenu(statsSubMenu, mainMenu, mainSelected));
