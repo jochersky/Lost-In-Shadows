@@ -7,6 +7,7 @@ public class WishMenuUI : MonoBehaviour
 {
      [Header("References")]
      [SerializeField] private GameObject menu;
+     [SerializeField] private TextMeshProUGUI wishCostExplanation;
      [SerializeField] private TextMeshProUGUI emberCount;
      [SerializeField] private WishButton[] wishButtons;
      [Header("Properties")]
@@ -23,7 +24,6 @@ public class WishMenuUI : MonoBehaviour
      {
           _eventSystem = FindFirstObjectByType<EventSystem>();
           
-          // InputManager.Instance.OnPlayerPressedInteract += CheckToCloseWithInteract;
           InputManager.Instance.OnPlayerPressedCancel += HideMenu;
           
           InitializeButtons();
@@ -37,16 +37,19 @@ public class WishMenuUI : MonoBehaviour
 
      private void GrantWish(Wish wish)
      {
-          Debug.Log(_eventSystem.currentSelectedGameObject);
           if (!menu.activeInHierarchy) return;  
           
           GameManager.Instance.Player.LevelUp(wish);
           emberCount.text = $"*~ {GameManager.Instance.Player.Embers}";
-          UpdateButtons();
+          int emberCost = GameManager.Instance.Player.CostPerWish;
+          wishCostExplanation.text = $"... I require {emberCost} embers per wish.";
+          UpdateButtons(GameManager.Instance.Player.CanGetWish);
      }
 
      public void ShowMenu()
      {
+          int emberCost = GameManager.Instance.Player.CostPerWish;
+          wishCostExplanation.text = $"... I require {emberCost} embers per wish.";
           emberCount.text = $"*~ {GameManager.Instance.Player.Embers}";
           
           menu.SetActive(true);
@@ -54,8 +57,6 @@ public class WishMenuUI : MonoBehaviour
           InputManager.Instance.ToggleInputsBesides(activeActions, true);
 
           StartCoroutine(PauseButtons());
-          
-          UpdateButtons();
      }
 
      public void HideMenu()
@@ -92,28 +93,23 @@ public class WishMenuUI : MonoBehaviour
           wishButtons[1].InitializeWish(_manaWish);
      }
      
-     private void UpdateButtons()
+     private void UpdateButtons(bool interactable)
      {
           foreach (WishButton button in wishButtons)
           {
                button.UpdateWish();
-               // button.ToggleButton(GameManager.Instance.Player.CanGetWish);
+               button.ToggleButton(interactable);
           }
-     }
-
-     private void CheckToCloseWithInteract()
-     {
-          // Toggle menu
-          // menu.SetActive(!menu.activeInHierarchy);
-          
-          // bool menuVisible = menu.activeInHierarchy;
-          // if (!menuVisible) InputManager.Instance.ToggleInputsBesides(activeActions, menuVisible);
-          // if (menuVisible) ShowMenu();
      }
 
      private IEnumerator PauseButtons()
      {
-          yield return new WaitForSeconds(0.2f);
+          foreach (WishButton button in wishButtons)
+          {
+               button.ToggleButton(false);
+          }
+          
+          yield return new WaitForSeconds(0.1f);
           
           foreach (WishButton button in wishButtons)
           {

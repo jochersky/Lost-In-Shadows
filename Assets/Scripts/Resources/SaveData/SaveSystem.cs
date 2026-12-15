@@ -42,7 +42,7 @@ public class SaveSystem
         if (GameManager.Instance)
         {
             GameManager.Instance.Save(ref _saveData.sessionData, ref _saveData.gameSaveData); 
-            if (GameManager.Instance.Player) GameManager.Instance.Player.Save(ref _saveData.playerData);
+            if (GameManager.Instance.Player) GameManager.Instance.Player.Save(ref _saveData);
             if (GameManager.Instance.EndDoor) GameManager.Instance.EndDoor.Save(ref _saveData.gameSaveData);
         }
         if (InventoryManager.Instance) InventoryManager.Instance.Save(ref _saveData.inventoryData);
@@ -59,7 +59,7 @@ public class SaveSystem
     private static void HandleLoadData()
     {
         GameManager.Instance.Load(ref _saveData);
-        if (GameManager.Instance.Player) GameManager.Instance.Player.Load(ref _saveData.playerData);
+        if (GameManager.Instance.Player) GameManager.Instance.Player.Load(ref _saveData);
         if (InventoryManager.Instance) InventoryManager.Instance.Load(ref _saveData.inventoryData);
         if (GameManager.Instance.PostRunStatsMenuUI) GameManager.Instance.PostRunStatsMenuUI.Load(ref _saveData);
         if (GameManager.Instance.StatsMenu) GameManager.Instance.StatsMenu.Load(ref _saveData);

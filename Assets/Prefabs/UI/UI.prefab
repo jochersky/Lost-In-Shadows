@@ -3993,6 +3993,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   menu: {fileID: 3278542348056227693}
+  wishCostExplanation: {fileID: 5820324421222042521}
   emberCount: {fileID: 5481346478965647354}
   wishButtons:
   - {fileID: 6346943742359015343}
