@@ -26,6 +26,7 @@ public class ExitDoor : MonoBehaviour, IInteractable
 
     private IEnumerator GoToNextLevel()
     {
+        print("NEXT LEVEL");
         SaveSystem.Save();
         yield return new WaitForSeconds(0.5f);
         print("Loading " + nextLevel);

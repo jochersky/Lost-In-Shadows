@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 8604354100038443533}
   - component: {fileID: 2473614511945578718}
   - component: {fileID: 8828055777149422314}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Transition Exit Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}

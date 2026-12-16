@@ -67,6 +67,7 @@ public class MapGenerator : MonoBehaviour
     List<(int x, int y)> emptyFloorSpaces = new();
     List<(int x, int y)> emptyCeilingSpaces = new();
     private Vector2Int exitRoomOffsets;
+    private Vector2Int entryRoomOffsets;
 
     int entranceCol;
     int exitCol;
@@ -819,6 +820,7 @@ public class MapGenerator : MonoBehaviour
                     {
                         nonColliderTilemap.SetTile(new Vector3Int(xCoord, yCoord, 0), entryDoor);
                         startingPosition = new Vector2(xCoord + startingPositionOffset, yCoord + startingPositionOffset);
+                        entryRoomOffsets = new(xOffset, yOffset);
                         startingPositionAssigned = true;
                         for (int safeRow = -safeSpotsRadius; safeRow < safeSpotsRadius + 1; safeRow++)
                         {
@@ -1055,6 +1057,11 @@ public class MapGenerator : MonoBehaviour
                 npc.transform.position = npc.spawnPoint;
             }
         }
+        // place remnant
+        NPC remnant = Instantiate(levelData.alazinRemnant, transform);
+        remnant.transform.position = GetRemnantSpawnPos();
+        remnant.dialogue = levelData.remnantDialogue;
+
         // place enemies
         for (int enemyIdx = 0; enemyIdx < levelData.enemies.Count; enemyIdx++)
         {
@@ -1128,6 +1135,41 @@ public class MapGenerator : MonoBehaviour
         if (possibleSpots.Count <= 0)
         {
             Debug.Log("Error: No space for wish granter");
+            return new Vector3(0,0);
+        } else
+        {
+            return possibleSpots[randy.Next(possibleSpots.Count)];
+        }
+
+    }
+
+    public Vector3 GetRemnantSpawnPos()
+    {
+        List<Vector3> possibleSpots = new();
+        // ignore bottom row
+        for (int row = 0; row < roomDimensions - 1; row++)
+        {
+            for (int col = 0; col < roomDimensions; col++)
+            {
+                
+                int xCoord = col + entryRoomOffsets.x;
+                int yCoord = row + entryRoomOffsets.y;
+                Vector3Int coords = new(xCoord, yCoord, 0);
+                bool self = colliderTilemap.HasTile(coords); 
+                bool below = colliderTilemap.HasTile(new(xCoord, yCoord - 1, 0));
+                if (!self && below)
+                {
+                    possibleSpots.Add(new Vector3(coords.x + startingPositionOffset, coords.y + startingPositionOffset,0));
+                }
+            }
+        }
+        if (possibleSpots.Contains(startingPosition))
+        {
+            possibleSpots.Remove(startingPosition);
+        }
+        if (possibleSpots.Count <= 0)
+        {
+            Debug.Log("Error: No space for remnant");
             return new Vector3(0,0);
         } else
         {

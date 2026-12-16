@@ -17,6 +17,9 @@ public class LevelData : ScriptableObject
     public TileBase falseFloorV;
     public TileBase spikes;
     public TileBase exitDoor;
+    public NPC alazinRemnant;
+    [TextArea]
+    public string[] remnantDialogue;
     public TileBase GetRandomDecoration(bool isCeiling)
     {
         System.Random randy = new();
