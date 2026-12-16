@@ -1,19 +1,19 @@
 {
     "gameSaveData": {
         "characterType": 1,
-        "currentStage": "",
-        "runSeed": 0,
-        "runTime": 0.0,
-        "enemiesSlain": 0,
-        "damageTaken": 0,
-        "moneyCollected": 0,
+        "currentStage": "2",
+        "runSeed": 1856811880,
+        "runTime": 320.4390869140625,
+        "enemiesSlain": 3,
+        "damageTaken": 9,
+        "moneyCollected": 9,
         "wishesMade": 0
     },
     "playerData": {
-        "healthAmt": 6,
+        "healthAmt": 0,
         "manaAmt": 100,
-        "moneyAmt": 0,
-        "emberAmt": 0,
+        "moneyAmt": 3,
+        "emberAmt": 975,
         "healthWishCount": 0,
         "manaWishCount": 0
     },
@@ -21,13 +21,16 @@
         "spells": [
             {
                 "name": "Dragon's Fury"
+            },
+            {
+                "name": "Dodge"
             }
         ],
         "equippedSpell1": {
             "name": "Dragon's Fury"
         },
         "equippedSpell2": {
-            "name": ""
+            "name": "Dodge"
         },
         "consumables": [
             {

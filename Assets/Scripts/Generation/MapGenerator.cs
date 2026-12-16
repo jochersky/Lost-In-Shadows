@@ -25,7 +25,8 @@ public class MapGenerator : MonoBehaviour
     [SerializeField] Color32 entryExitColor;
     [SerializeField] Color32 spikeOrBlockColor;
     [SerializeField] Color32 spikeOrSpaceColor;
-    [SerializeField] Color32 falseFloorColor; 
+    [SerializeField] Color32 falseFloorColorH; 
+    [SerializeField] Color32 falseFloorColorV; 
     [SerializeField] Color32 flamethrowerColor;
     [SerializeField] Color32 decorationColor;
     [SerializeField] Color32 torchColor;
@@ -745,9 +746,12 @@ public class MapGenerator : MonoBehaviour
                 } else if (color.Equals(spikeOrSpaceColor))
                 {
                     roomProbs[row * roomDimensions + col] = -25;
-                } else if (color.Equals(falseFloorColor))
+                } else if (color.Equals(falseFloorColorH))
                 {
                     roomProbs[row * roomDimensions + col] = -88;
+                } else if (color.Equals(falseFloorColorV))
+                {
+                    roomProbs[row * roomDimensions + col] = -89;
                 } else if (color.Equals(flamethrowerColor))
                 {
                     roomProbs[row * roomDimensions + col] = -55;
@@ -885,7 +889,11 @@ public class MapGenerator : MonoBehaviour
                 // check for special value indicating false floor
                 else if (roomProbability == -88)
                 {
-                    colliderTilemap.SetTile(new Vector3Int(xCoord, yCoord, 0), levelData.falseFloor);
+                    colliderTilemap.SetTile(new Vector3Int(xCoord, yCoord, 0), levelData.falseFloorH);
+                }
+                else if (roomProbability == -89)
+                {
+                    colliderTilemap.SetTile(new Vector3Int(xCoord, yCoord, 0), levelData.falseFloorV);
                 }
                 // check for special value indicating flamethrower
                 else if (roomProbability == -55){

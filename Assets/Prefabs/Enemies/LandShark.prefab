@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5685350675267964449}
   m_Layer: 8
   m_Name: Hitbox
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   damageAmt: 1
+  source: 
   cameraShakeAmt: 0.2
   cameraShakeDuration: 0.2
   knockBackForce: 10

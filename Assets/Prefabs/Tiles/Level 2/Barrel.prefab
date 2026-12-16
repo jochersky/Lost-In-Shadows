@@ -158,7 +158,7 @@ MonoBehaviour:
   bomb: {fileID: 6415621097088706008, guid: 4fca7f1e70ac3564caeeb5f7bf24a375, type: 3}
   defaultChanceForNothing: 4
   defaultChanceForMana: 28
-  defaultChanceForCoin: 30
+  defaultChanceForCoin: 32
   defaultChanceForHeart: 24
   defaultChanceForBomb: 12
   hurtbox: {fileID: 1895664034364096289}
