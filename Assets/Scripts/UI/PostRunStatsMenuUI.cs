@@ -16,6 +16,7 @@ public class PostRunStatsMenuUI : MonoBehaviour
     [SerializeField] private GameObject spellsGrid;
     [SerializeField] private GameObject quickPlayButton;
     [SerializeField] private string mainMenuScene;
+    [SerializeField] private string quickRetryScene;
     private GameObject[] _postRunSpellIcons = Array.Empty<GameObject>();
     private EventSystem _eventSystem;
     
@@ -43,6 +44,12 @@ public class PostRunStatsMenuUI : MonoBehaviour
         menuUI.SetActive(true);
     }
 
+    public void OnQuickRetryPressed()
+    {
+        SaveSystem.ResetToStartingSaveState(); 
+        SceneManagement.SwapScene(quickRetryScene);
+    }
+    
     public void OnReturnPressed()
     {
         SaveSystem.ResetToStartingSaveState(); 

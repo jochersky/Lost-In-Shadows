@@ -2,38 +2,35 @@
     "sessionData": {
         "characterType": 1,
         "currentStage": "1",
-        "runSeed": 2068513713,
-        "runTime": 326.23858642578127,
-        "enemiesSlain": 2,
-        "damageTaken": 12,
-        "moneyCollected": 5,
+        "runSeed": 1158038018,
+        "runTime": 94.40786743164063,
+        "enemiesSlain": 0,
+        "damageTaken": 5,
+        "moneyCollected": 1,
         "moneySpent": 0,
         "wishesMade": 2,
-        "lastStage": 2,
+        "lastStage": 1,
         "savedToProfile": false
     },
     "playerData": {
-        "healthAmt": 8,
-        "manaAmt": 75,
-        "moneyAmt": 0,
-        "emberAmt": 0,
-        "healthWishCount": 0,
+        "healthAmt": 1,
+        "manaAmt": 110,
+        "moneyAmt": 1,
+        "emberAmt": 75,
+        "healthWishCount": 2,
         "manaWishCount": 0
     },
     "inventoryData": {
         "spells": [
             {
                 "name": "Dragon's Fury"
-            },
-            {
-                "name": "Light Spear"
             }
         ],
         "equippedSpell1": {
             "name": "Dragon's Fury"
         },
         "equippedSpell2": {
-            "name": "Light Spear"
+            "name": ""
         },
         "consumables": [
             {
@@ -42,11 +39,7 @@
             },
             {
                 "name": "Bomb",
-                "count": 3
-            },
-            {
-                "name": "Drill Bomb",
-                "count": 0
+                "count": 5
             }
         ],
         "equippedConsumable1": {
@@ -59,16 +52,16 @@
         }
     },
     "gameSaveData": {
-        "attemptedRuns": 8,
+        "attemptedRuns": 31,
         "wardenSuccesses": 0,
         "pyromancerSuccesses": 2,
         "houndSuccesses": 0,
         "totalEmbersDeposited": 28800,
-        "totalPlayTime": 251.92813110351563,
-        "totalEnemiesSlain": 4,
-        "totalDamageTaken": 24,
-        "totalMoneyCollected": 3,
-        "totalMoneySpent": 6,
-        "totalWishesMade": 1
+        "totalPlayTime": 925.9935913085938,
+        "totalEnemiesSlain": 30,
+        "totalDamageTaken": 133,
+        "totalMoneyCollected": 28,
+        "totalMoneySpent": 16,
+        "totalWishesMade": 4
     }
 }

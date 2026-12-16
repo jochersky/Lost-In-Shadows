@@ -278,7 +278,7 @@ public class GameManager : MonoBehaviour
         if (_mapGenerator)
         {
             data.currentStage = _mapGenerator.Level;
-            Debug.Log($"map gen seed: {_mapGenerator.Seed}");
+            // Debug.Log($"map gen seed: {_mapGenerator.Seed}");
             _runSeed = _mapGenerator.Seed;
             
         }

@@ -47,7 +47,6 @@ public class PlayerClimbState : PlayerBaseState
         if (Context.NewJumpPress) SwitchState(Dictionary.Jump());
         else if (Context.IsPressingDown || Context.JustTookDamage || Context.FallAfterTileJustUpdated)
         {
-            Debug.Log(Context.FallAfterTileJustUpdated);
             SwitchState(Dictionary.Fall());
         }
     }

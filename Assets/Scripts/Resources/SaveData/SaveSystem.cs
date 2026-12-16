@@ -10,6 +10,11 @@ public class SaveSystem
     private static string _releaseFilePath = Application.persistentDataPath;
     
     private static SaveData _saveData = new SaveData();
+
+    public delegate void SaveComplete();
+    public static event SaveComplete OnSaveComplete;
+    public delegate void LoadComplete();
+    public static event LoadComplete OnLoadComplete;
     
     [System.Serializable]
     public struct SaveData
@@ -35,6 +40,8 @@ public class SaveSystem
         HandleSaveData();
         
         File.WriteAllText(SaveFileName(), JsonUtility.ToJson(_saveData, true));
+        
+        OnSaveComplete?.Invoke();
     }
 
     private static void HandleSaveData()
@@ -42,7 +49,7 @@ public class SaveSystem
         if (GameManager.Instance)
         {
             GameManager.Instance.Save(ref _saveData.sessionData, ref _saveData.gameSaveData); 
-            if (GameManager.Instance.Player) GameManager.Instance.Player.Save(ref _saveData);
+            if (GameManager.Instance.Player) GameManager.Instance.Player.Save(ref _saveData.playerData, ref _saveData.sessionData);
             if (GameManager.Instance.EndDoor) GameManager.Instance.EndDoor.Save(ref _saveData.gameSaveData);
         }
         if (InventoryManager.Instance) InventoryManager.Instance.Save(ref _saveData.inventoryData);
@@ -54,12 +61,14 @@ public class SaveSystem
         
         _saveData = JsonUtility.FromJson<SaveData>(saveContext);
         HandleLoadData();
+        
+        OnLoadComplete?.Invoke();
     }
 
     private static void HandleLoadData()
     {
         GameManager.Instance.Load(ref _saveData);
-        if (GameManager.Instance.Player) GameManager.Instance.Player.Load(ref _saveData);
+        if (GameManager.Instance.Player) GameManager.Instance.Player.Load(ref _saveData.playerData, ref _saveData.sessionData);
         if (InventoryManager.Instance) InventoryManager.Instance.Load(ref _saveData.inventoryData);
         if (GameManager.Instance.PostRunStatsMenuUI) GameManager.Instance.PostRunStatsMenuUI.Load(ref _saveData);
         if (GameManager.Instance.StatsMenu) GameManager.Instance.StatsMenu.Load(ref _saveData);
@@ -80,6 +89,15 @@ public class SaveSystem
         _saveData.inventoryData.consumables = null;
         _saveData.inventoryData.equippedConsumable1.name = "";
         _saveData.inventoryData.equippedConsumable2.name = "";
+        
+        // Reset counters
+        _saveData.playerData.healthAmt = 0;
+        _saveData.playerData.manaAmt = 0;
+        _saveData.playerData.emberAmt = 0;
+        _saveData.playerData.moneyAmt = 0;
+        _saveData.playerData.healthWishCount = 0;
+        _saveData.playerData.manaWishCount = 0;
+        
         File.WriteAllText(SaveFileName(), JsonUtility.ToJson(_saveData, true));
         
         // Once items and stats cleared, add the starting stats and items for the chosen character

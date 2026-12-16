@@ -12567,7 +12567,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6600882513605898765}
   - component: {fileID: 7689313139686747938}
-  - component: {fileID: 8931977004170062561}
   m_Layer: 0
   m_Name: PostRunScreen
   m_TagString: Untagged
@@ -12616,30 +12615,10 @@ MonoBehaviour:
   spellsGrid: {fileID: 878177214024960470}
   quickPlayButton: {fileID: 4935879746421346621}
   mainMenuScene: MainMenu
+  quickRetryScene: Level 1
   pyroPortrait: {fileID: 21300000, guid: da5bfeffdf5365c4f8995dc368019612, type: 3}
   houndPortrait: {fileID: 5946469008320576219, guid: 51197cbc8800ddd48980d99ce72573e2, type: 3}
   wardenPortrait: {fileID: 7863853797098850978, guid: 89c901d4bc437db439882d89d9abbbe2, type: 3}
---- !u!114 &8931977004170062561
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9068148173740846255}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5d061201323653489ddae55203a42d7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuButtons
-  gameStartScene: Level 1
-  clickSFX: {fileID: 8300000, guid: 417624938cdb2844eaf60addf8238ded, type: 3}
-  eventSystem: {fileID: 7743164647968585459}
-  defaultButton: {fileID: 4935879746421346621}
-  settings: {fileID: 0}
-  defaultSettingsButton: {fileID: 0}
-  menuButtons: {fileID: 0}
-  isMainMenu: 1
-  audioManager: {fileID: 0}
 --- !u!1 &9098992787811729838
 GameObject:
   m_ObjectHideFlags: 0
@@ -16364,18 +16343,18 @@ PrefabInstance:
     - target: {fileID: 6349270451116411843, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 8931977004170062561}
+      objectReference: {fileID: 7689313139686747938}
     - target: {fileID: 6349270451116411843, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6349270451116411843, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: StartPressed
+      value: OnQuickRetryPressed
       objectReference: {fileID: 0}
     - target: {fileID: 6349270451116411843, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: MenuButtons, Assembly-CSharp
+      value: PostRunStatsMenuUI, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6349270451116411843, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName

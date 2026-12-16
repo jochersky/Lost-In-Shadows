@@ -1,6 +1,8 @@
 using System;
+using Unity.VectorGraphics;
 using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 public class Player : MonoBehaviour
@@ -60,16 +62,16 @@ public class Player : MonoBehaviour
 
         playerTorch.OnExpGained += UpdateEmbers;
 
-        if (HealthBar)
-        {
-            HealthBar.InitializeBar(_health.CurrentHealth, _health.MaxHealth);
-            _health.OnHealthChanged += HealthBar.UpdateValue;
-        }
-        if (ManaBar)
-        {
-            ManaBar.InitializeBar(_spellManager.Mana, _spellManager.MaxMana);
-            _spellManager.OnManaChanged += ManaBar.UpdateValue;
-        }
+        // if (HealthBar)
+        // {
+        //     HealthBar.InitializeBar(_health.CurrentHealth, _health.MaxHealth);
+        //     _health.OnHealthChanged += HealthBar.UpdateValue;
+        // }
+        // if (ManaBar)
+        // {
+        //     ManaBar.InitializeBar(_spellManager.Mana, _spellManager.MaxMana);
+        //     _spellManager.OnManaChanged += ManaBar.UpdateValue;
+        // }
         
         OnStartDone?.Invoke();
     }
@@ -116,15 +118,13 @@ public class Player : MonoBehaviour
         _spellManager.OnMaxManaChanged += max => ManaBar.UpdateMaxValue(max);
     }
 
-    public void Save(ref SaveSystem.SaveData saveData)
+    public void Save(ref PlayerSaveData saveData, ref SessionData sessionData)
     {
-        PlayerSaveData data = saveData.playerData;
-        SessionData sessionData = saveData.sessionData;
+        saveData.healthAmt = _health.CurrentHealth;
         
-        data.healthAmt = _health.CurrentHealth;
-        data.manaAmt = _spellManager.Mana;
-        data.moneyAmt = InventoryManager.Instance.GetMoneyCount();
-        data.emberAmt = _embers;
+        saveData.manaAmt = _spellManager.Mana;
+        saveData.moneyAmt = InventoryManager.Instance.GetMoneyCount();
+        saveData.emberAmt = _embers;
         sessionData.wishesMade = _wishesMade;
 
         BasicStatModifier[] wishes = _psm.Stats.Mediator.GetWishModifiers();
@@ -135,35 +135,44 @@ public class Player : MonoBehaviour
             if (wish.Type == StatType.Health) newHealthWishCount++;
             if (wish.Type == StatType.Mana) newManaWishCount++;
         }
-        data.healthWishCount = newHealthWishCount;
-        data.manaWishCount = newManaWishCount;
+        saveData.healthWishCount = newHealthWishCount;
+        saveData.manaWishCount = newManaWishCount;
     }
 
-    public void Load(ref SaveSystem.SaveData saveData)
+    public void Load(ref PlayerSaveData saveData, ref SessionData sessionData)
     {
-        PlayerSaveData data = saveData.playerData;
-        SessionData sessionData = saveData.sessionData;
-        
         // Wishes loaded first in order to assign max health and max mana before updating current health and current mana
-        for (int i = 0; i < data.healthWishCount; i++)
+        for (int i = 0; i < saveData.healthWishCount; i++)
         {
             BasicStatModifier wishModifier = 
                 new BasicStatModifier(StatType.Health, 0, s => s + 1, "Wish", true);
             _psm.Stats.Mediator.AddModifier(wishModifier);
         }
-        for (int i = 0; i < data.manaWishCount; i++)
+        for (int i = 0; i < saveData.manaWishCount; i++)
         {
             BasicStatModifier wishModifier = 
                 new BasicStatModifier(StatType.Mana, 0, s => s + 20, "Wish", true);
             _psm.Stats.Mediator.AddModifier(wishModifier);
         }
+        
+        _health.CurrentHealth = saveData.healthAmt;
+        _spellManager.Mana = saveData.manaAmt;
         SyncStats();
         
-        _health.CurrentHealth = data.healthAmt;
-        _spellManager.Mana = data.manaAmt;
-        InventoryManager.Instance.UpdateMoney(data.moneyAmt);
-        _embers = data.emberAmt;
+        InventoryManager.Instance.UpdateMoney(saveData.moneyAmt);
+        _embers = saveData.emberAmt;
         _wishesMade = sessionData.wishesMade;
+        
+        if (HealthBar)
+        {
+            HealthBar.InitializeBar(_health.CurrentHealth, _health.MaxHealth);
+            _health.OnHealthChanged += HealthBar.UpdateValue;
+        }
+        if (ManaBar)
+        {
+            ManaBar.InitializeBar(_spellManager.Mana, _spellManager.MaxMana);
+            _spellManager.OnManaChanged += ManaBar.UpdateValue;
+        }
     }
 }
 
