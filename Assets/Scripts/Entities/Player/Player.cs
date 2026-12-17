@@ -23,7 +23,7 @@ public class Player : MonoBehaviour
     public HUDBar HealthBar { get; set; }
     public HUDBar ManaBar { get; set; }
     public Health Health => _health;
-    public int Embers => _embers;
+    public int Embers { get => _embers; set => _embers = value; }
     public int CostPerWish => embersForWish + emberCostIncrease * _wishesMade;
     public bool CanGetWish => _embers >= CostPerWish;
     
@@ -61,17 +61,6 @@ public class Player : MonoBehaviour
         };
 
         playerTorch.OnExpGained += UpdateEmbers;
-
-        // if (HealthBar)
-        // {
-        //     HealthBar.InitializeBar(_health.CurrentHealth, _health.MaxHealth);
-        //     _health.OnHealthChanged += HealthBar.UpdateValue;
-        // }
-        // if (ManaBar)
-        // {
-        //     ManaBar.InitializeBar(_spellManager.Mana, _spellManager.MaxMana);
-        //     _spellManager.OnManaChanged += ManaBar.UpdateValue;
-        // }
         
         OnStartDone?.Invoke();
     }
@@ -117,7 +106,7 @@ public class Player : MonoBehaviour
         _health.OnMaxHealthChanged += max => HealthBar.UpdateMaxValue(max);
         _spellManager.OnMaxManaChanged += max => ManaBar.UpdateMaxValue(max);
     }
-
+    
     public void Save(ref PlayerSaveData saveData, ref SessionData sessionData)
     {
         saveData.healthAmt = _health.CurrentHealth;
@@ -161,6 +150,8 @@ public class Player : MonoBehaviour
         
         InventoryManager.Instance.UpdateMoney(saveData.moneyAmt);
         _embers = saveData.emberAmt;
+        OnEmbersUpdated?.Invoke(_embers);
+        SaveSystem.OnLoadComplete += () => { OnEmbersUpdated?.Invoke(_embers); };
         _wishesMade = sessionData.wishesMade;
         
         if (HealthBar)

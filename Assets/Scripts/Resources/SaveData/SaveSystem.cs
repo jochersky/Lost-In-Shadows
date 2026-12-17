@@ -91,12 +91,10 @@ public class SaveSystem
         _saveData.inventoryData.equippedConsumable2.name = "";
         
         // Reset counters
-        _saveData.playerData.healthAmt = 0;
-        _saveData.playerData.manaAmt = 0;
-        _saveData.playerData.emberAmt = 0;
-        _saveData.playerData.moneyAmt = 0;
-        _saveData.playerData.healthWishCount = 0;
-        _saveData.playerData.manaWishCount = 0;
+        if (GameManager.Instance.Player)
+        {
+            GameManager.Instance.Player.Embers = 0;
+        }
         
         File.WriteAllText(SaveFileName(), JsonUtility.ToJson(_saveData, true));
         
