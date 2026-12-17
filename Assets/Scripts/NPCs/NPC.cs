@@ -95,6 +95,8 @@ public class NPC : MonoBehaviour
                 sprite.transform.SetPositionAndRotation(transform.position, Quaternion.Euler(new Vector3(0, FORWARD, 0)));
             }
             Talk();
+            
+            EventBus.Instance.HandleNPCNearby(false);
         }
     }
 
@@ -160,8 +162,8 @@ public class NPC : MonoBehaviour
         {
             _inRange = true;
             outline.enabled = true;
+            EventBus.Instance.HandleNPCNearby(true);
         }
-        
     }
 
     void OnTriggerExit2D(Collider2D collision)
@@ -176,10 +178,9 @@ public class NPC : MonoBehaviour
             {
                 StopCoroutine(talking);
                 _isTalking = false;
-                
             }
+            EventBus.Instance.HandleNPCNearby(false);
         }
-        
     }
 
     public virtual void CloseDialogue()

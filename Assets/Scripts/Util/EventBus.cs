@@ -14,6 +14,9 @@ public class EventBus : MonoBehaviour
 
     public delegate void DialogueOptionsToggled(bool visible);
     public event DialogueOptionsToggled OnDialogueOptionsToggled;
+
+    public delegate void NPCNearby(bool nearby);
+    public event NPCNearby OnNPCNearby;
     
     private void Awake()
     {
@@ -47,5 +50,10 @@ public class EventBus : MonoBehaviour
     public void HandleDialogueOptionsToggled(bool visible)
     {
         OnDialogueOptionsToggled?.Invoke(visible);
+    }
+
+    public void HandleNPCNearby(bool nearby)
+    {
+        OnNPCNearby?.Invoke(nearby);
     }
 }
