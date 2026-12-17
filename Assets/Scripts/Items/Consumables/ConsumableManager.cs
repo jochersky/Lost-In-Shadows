@@ -80,6 +80,9 @@ public class ConsumableManager : MonoBehaviour
         consumableConfig1 = consumableConfig;
         if (!_equippedConsumable) 
             _equippedConsumable = consumableConfig1;
+        
+        if (consumableConfig1 == _equippedConsumable) 
+            InventoryManager.Instance.UpdateConsumableEquipped(consumableConfig1, consumableCounts[consumableConfig1.itemName]);
     }
     
     public void EquipConsumable2(ConsumableConfig consumableConfig)
@@ -88,6 +91,9 @@ public class ConsumableManager : MonoBehaviour
         consumableConfig2 = consumableConfig;
         if (!_equippedConsumable)
             _equippedConsumable = consumableConfig2;
+        
+        if (consumableConfig2 == _equippedConsumable) 
+            InventoryManager.Instance.UpdateConsumableEquipped(consumableConfig2, consumableCounts[consumableConfig2.itemName]);
     }
 
     public void UnequipConsumable(int consumableID)

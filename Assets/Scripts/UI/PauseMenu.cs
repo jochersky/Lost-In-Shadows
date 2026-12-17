@@ -1,18 +1,13 @@
-using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PauseMenu : MonoBehaviour
 {
-    
     [SerializeField] string menuSceneName;
     [SerializeField] GameObject pauseMenuUI;
-    [SerializeField] string inputEventName;
-    [SerializeField] string closeEventName;
+    [SerializeField] private string[] activeActions;
     [SerializeField] Slider masterSlider;
     [SerializeField] Slider musicSlider;
     [SerializeField] Slider sfxSlider;
@@ -20,7 +15,6 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] GameObject unpausedSelectedGO;
     [SerializeField] EventSystem eventSystem;
     [SerializeField] bool debug;
-    private PlayerInput playerInput;
     bool showing = false; 
     
     void Start()
@@ -31,8 +25,7 @@ public class PauseMenu : MonoBehaviour
 
     void SetupInput(Player player)
     {
-        playerInput = player.GetComponent<PlayerInput>();
-        playerInput.actions[inputEventName].performed += Toggle;
+        InputManager.Instance.OnPlayerPressedPause += Toggle;
     }
 
     public void Toggle()
@@ -43,25 +36,22 @@ public class PauseMenu : MonoBehaviour
             Time.timeScale = 1f;
             pauseMenuUI.SetActive(false);
             showing = false;
-            playerInput.currentActionMap.Disable();
-            playerInput.SwitchCurrentActionMap(playerInput.defaultActionMap);
-            playerInput.currentActionMap.Enable();
+            InputManager.Instance.ToggleInputsBesides(activeActions, false);
         } else
         {
             eventSystem.SetSelectedGameObject(backButtonGO);
             Time.timeScale = 0f;
             pauseMenuUI.SetActive(true);
             showing = true;
-            playerInput.currentActionMap.Disable();
-            playerInput.SwitchCurrentActionMap("UI");
-            playerInput.currentActionMap.Enable();
+            InputManager.Instance.ToggleInputsBesides(activeActions, true);
         }
     }
+    
     public void Toggle(InputAction.CallbackContext context)
     {
         Toggle();
-        
     }
+    
     public void OnQuitPressed()
     {
         Time.timeScale = 1f;

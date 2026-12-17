@@ -33,18 +33,7 @@ public class SnapSpeedSpellStrategy : SpellStrategy
             _ => throw new ArgumentOutOfRangeException()
         };
         _psm.Stats.Mediator.AddModifier(speedBuff);
-        
-        // debuff
-        _debuffTimer = new CountdownTimer(duration);
-        _debuffTimer.OnTimerStop += ApplySpeedDebuff;
-        _debuffTimer.Start();
 
         return null;
-    }
-
-    private void ApplySpeedDebuff()
-    {
-        BasicStatModifier speedDebuff = new BasicStatModifier(StatType.Speed, duration, s => s * debuffAmount, "");
-        _psm.Stats.Mediator.AddModifier(speedDebuff);
     }
 }

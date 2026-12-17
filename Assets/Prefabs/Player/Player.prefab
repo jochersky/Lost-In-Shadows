@@ -614,6 +614,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   ignoreTag: Player
+  otherIgnoreTags: []
 --- !u!61 &3924917097501142207
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1694,6 +1695,7 @@ MonoBehaviour:
   lightTransform: {fileID: 6567778946512780379}
   playerTorch: {fileID: 4005721168106876118}
   embersForWish: 100
+  emberCostIncrease: 50
 --- !u!114 &1389070659067755822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2097,7 +2099,19 @@ MonoBehaviour:
     m_ActionId: 8cfd1a28-8532-4a30-98fa-972e86e79fc7
     m_ActionName: 'Player/Dodge[/Keyboard/shift]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6106741817835769575}
+        m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
+        m_MethodName: OnPausePressed
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 009bce67-08f2-4ef0-8f67-8ee63de16aa8
     m_ActionName: 'Player/Pause[/Keyboard/escape,/Keyboard/p]'
   - m_PersistentCalls:
