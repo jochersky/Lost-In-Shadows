@@ -27,6 +27,8 @@ public class PauseMenu : MonoBehaviour
     {
         if (!debug) FindAnyObjectByType<MapGenerator>().OnPlayerPlaced += SetupInput;
         else SetupInput(GameManager.Instance.Player);
+        MixerManager mixMan = FindAnyObjectByType<MixerManager>();
+        if (mixMan) mixMan.SyncSliders();
     }
 
     void SetupInput(Player player)

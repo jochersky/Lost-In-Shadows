@@ -1,6 +1,6 @@
 {
     "gameSaveData": {
-        "characterType": 1,
+        "characterType": 2,
         "currentStage": "",
         "runSeed": 0,
         "runTime": 0.0,
@@ -10,7 +10,7 @@
         "wishesMade": 0
     },
     "playerData": {
-        "healthAmt": 6,
+        "healthAmt": 4,
         "manaAmt": 100,
         "moneyAmt": 0,
         "emberAmt": 0,
@@ -20,18 +20,18 @@
     "inventoryData": {
         "spells": [
             {
-                "name": "Dragon's Fury"
+                "name": "Reverse Footsteps"
             }
         ],
         "equippedSpell1": {
-            "name": "Dragon's Fury"
+            "name": "Reverse Footsteps"
         },
         "equippedSpell2": {
             "name": ""
         },
         "consumables": [
             {
-                "name": "Bomb",
+                "name": "Drill Bomb",
                 "count": 5
             },
             {
@@ -40,7 +40,7 @@
             }
         ],
         "equippedConsumable1": {
-            "name": "Bomb",
+            "name": "Drill Bomb",
             "count": 0
         },
         "equippedConsumable2": {
