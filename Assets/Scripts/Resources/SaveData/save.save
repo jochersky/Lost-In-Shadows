@@ -1,51 +1,33 @@
 {
     "gameSaveData": {
         "characterType": 1,
-        "currentStage": "2",
-        "runSeed": -1531262415,
-        "runTime": 751.4807739257813,
-        "enemiesSlain": 2,
-        "damageTaken": 17,
-        "moneyCollected": 49,
-        "wishesMade": 5
+        "currentStage": "",
+        "runSeed": 0,
+        "runTime": 0.0,
+        "enemiesSlain": 0,
+        "damageTaken": 0,
+        "moneyCollected": 0,
+        "wishesMade": 0
     },
     "playerData": {
-        "healthAmt": 1,
-        "manaAmt": 170,
-        "moneyAmt": 3,
-        "emberAmt": 2100,
-        "healthWishCount": 4,
-        "manaWishCount": 1
+        "healthAmt": 6,
+        "manaAmt": 100,
+        "moneyAmt": 0,
+        "emberAmt": 0,
+        "healthWishCount": 0,
+        "manaWishCount": 0
     },
     "inventoryData": {
         "spells": [
             {
                 "name": "Dragon's Fury"
-            },
-            {
-                "name": "Snap Speed"
-            },
-            {
-                "name": "Snap Speed"
-            },
-            {
-                "name": "Devour"
-            },
-            {
-                "name": "Cold Snap"
-            },
-            {
-                "name": "Reverse Footsteps"
-            },
-            {
-                "name": "Dodge"
             }
         ],
         "equippedSpell1": {
             "name": "Dragon's Fury"
         },
         "equippedSpell2": {
-            "name": "Devour"
+            "name": ""
         },
         "consumables": [
             {
@@ -54,15 +36,7 @@
             },
             {
                 "name": "Rope",
-                "count": 1
-            },
-            {
-                "name": "Sol Stone",
-                "count": 3
-            },
-            {
-                "name": "Drill Bomb",
-                "count": 3
+                "count": 5
             }
         ],
         "equippedConsumable1": {
