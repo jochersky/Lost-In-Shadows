@@ -16,9 +16,16 @@ public class WishGranter : MonoBehaviour, IInteractable
             _mapGenerator.OnPlayerPlaced += value => { transform.position = _mapGenerator.GetWishGranterSpawnPos();};
         };
     }
+
+    private void Start()
+    {
+        _wishMenuUI = FindFirstObjectByType<WishMenuUI>();
+    }
     
     public void Interact()
     {
+        if (_wishMenuUI.MenuOpen) return;
+        
         if (!_wishMenuUI)
         {
             _wishMenuUI = FindFirstObjectByType<WishMenuUI>();

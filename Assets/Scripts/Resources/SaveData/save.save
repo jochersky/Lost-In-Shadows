@@ -1,0 +1,67 @@
+{
+    "sessionData": {
+        "characterType": 1,
+        "currentStage": "1",
+        "runSeed": 0,
+        "runTime": 0.0,
+        "enemiesSlain": 0,
+        "damageTaken": 0,
+        "moneyCollected": 0,
+        "moneySpent": 0,
+        "wishesMade": 0,
+        "lastStage": 0,
+        "savedToProfile": false
+    },
+    "playerData": {
+        "healthAmt": 6,
+        "manaAmt": 150,
+        "moneyAmt": 0,
+        "emberAmt": 0,
+        "healthWishCount": 0,
+        "manaWishCount": 0
+    },
+    "inventoryData": {
+        "spells": [
+            {
+                "name": "Dragon's Fury"
+            }
+        ],
+        "equippedSpell1": {
+            "name": "Dragon's Fury"
+        },
+        "equippedSpell2": {
+            "name": ""
+        },
+        "consumables": [
+            {
+                "name": "Rope",
+                "count": 5
+            },
+            {
+                "name": "Bomb",
+                "count": 5
+            }
+        ],
+        "equippedConsumable1": {
+            "name": "Rope",
+            "count": 0
+        },
+        "equippedConsumable2": {
+            "name": "Bomb",
+            "count": 0
+        }
+    },
+    "gameSaveData": {
+        "attemptedRuns": 37,
+        "wardenSuccesses": 0,
+        "pyromancerSuccesses": 2,
+        "houndSuccesses": 0,
+        "totalEmbersDeposited": 28800,
+        "totalPlayTime": 1074.6951904296875,
+        "totalEnemiesSlain": 34,
+        "totalDamageTaken": 145,
+        "totalMoneyCollected": 34,
+        "totalMoneySpent": 42,
+        "totalWishesMade": 4
+    }
+}

@@ -37,6 +37,7 @@ public class SkeletonStateMachine : Entity
     [SerializeField] private int fallChance = 5;
     [SerializeField] private float ledgeCheckDistance = 0.75f;
     [SerializeField] private bool ledgeCheckDebug;
+    [SerializeField] private bool cantFall = false;
     
     [Header("Knock Back")]
     [SerializeField, UnityEngine.Range(0, 1)] private float reduceConst = 0.3f;
@@ -215,7 +216,7 @@ public class SkeletonStateMachine : Entity
         }
         if (!Physics2D.Raycast(start, Vector2.down, 1f, environmentLayer))
         {
-            if (Random.Range(0, fallChance) == 0) _fallIntentionally = true;
+            if (Random.Range(0, fallChance) == 0 && !cantFall) _fallIntentionally = true;
                 
             _moveDir = -_moveDir;
             onDirectionChanged?.Invoke(Mathf.Sign(_moveDir.x));

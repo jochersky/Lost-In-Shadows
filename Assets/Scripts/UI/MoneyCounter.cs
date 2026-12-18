@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using TMPro;
 using UnityEngine;
 
@@ -8,10 +9,11 @@ public class MoneyCounter : MonoBehaviour
     private void Start()
     {
         InventoryManager.Instance.OnMoneyCountChanged += UpdateMoneyCount;
+        text.text = "$ " + InventoryManager.Instance.GetMoneyCount();
     }
     
-    public void UpdateMoneyCount(int amt)
+    private void UpdateMoneyCount(int amt)
     {
-        text.text = "$ " + amt.ToString();
+        text.text = "$ " + amt;
     }
 }

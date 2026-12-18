@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 9011603710481557921}
   m_Layer: 8
   m_Name: Hitbox
-  m_TagString: Untagged
+  m_TagString: Spike
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46,6 +46,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   damageAmt: 1
+  source: 
+  cameraShakeAmt: 0
+  cameraShakeDuration: 0
+  knockBackForce: 0
+  statType: 0
+  operatorType: 0
+  effectAmt: 0
+  effectDuration: 0
+  effectDelay: 0
+  colliders: []
 --- !u!61 &9011603710481557921
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -103,6 +113,7 @@ GameObject:
   - component: {fileID: 8538835650129659697}
   - component: {fileID: 6733792079447504657}
   - component: {fileID: 6026985920407391231}
+  - component: {fileID: 221010770829893750}
   m_Layer: 6
   m_Name: Spikes_prefab
   m_TagString: Untagged
@@ -197,3 +208,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e561b7f558c572540a66be6a1e847d26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spikes
+--- !u!208 &221010770829893750
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7744476860813278961}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.5, y: 0.25, z: 0.1}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: -0.25, z: 0}
+  m_TimeToStationary: 0.5

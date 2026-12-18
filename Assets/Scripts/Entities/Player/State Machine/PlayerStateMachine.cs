@@ -126,6 +126,8 @@ public class PlayerStateMachine : Entity
     private Vector2 _climbDir;
     private float _climbDelayTimer;
     private bool _climbCooldown;
+    private bool _climbingAndTileJustUpdated;
+    private bool _fallAfterTileJustUpdated;
     // private Tilemap _climbingTilemap;
     private bool _isDead;
     private bool _canClimbRope;
@@ -188,6 +190,8 @@ public class PlayerStateMachine : Entity
     public bool IsDodging { get { return _dodging; } set { _dodging = value; } }
     public int NumDodges { get { return _numDodges; } set { _numDodges = value; } }
     public bool CanClimb { get { return _canClimb; } set { _canClimb = value; } }
+    // public bool ClimbingAndTileJustUpdated { get { return _climbingAndTileJustUpdated; } set { _climbingAndTileJustUpdated = value; } }
+    public bool FallAfterTileJustUpdated { get { return _fallAfterTileJustUpdated; } set { _fallAfterTileJustUpdated = value; } }
     public bool WasClimbing { get { return _wasClimbing; } set { _wasClimbing = value; } }
     public Vector2 ClimbPosition { get { return _climbPosition; } set { _climbPosition = value; } }
     public Vector2 ClimbDir { get { return _climbDir; } set { _climbDir = value; } }
@@ -219,6 +223,7 @@ public class PlayerStateMachine : Entity
         health.OnDamageTaken += (dam) => { _tookDamageTimer.Start(); };
         knockBack.OnKnockBackApplied += force => { _knockBackForce = force; }; 
         _lookHoldTimer.OnTimerStop += () => { HandleCamera(); };
+        EventBus.Instance.OnTileMapChanged += CheckForClimbingStateChange; 
         
         // State machine initial state setup
         _states = new PlayerStateDictionary(this);
@@ -507,11 +512,17 @@ public class PlayerStateMachine : Entity
             Vector3 tileCenter = tilemap.GetCellCenterWorld(tilePos);
             Vector3 tileOffset = Vector3.right * (climbDistanceFromWall * -dirSign);
             _climbPosition = tileCenter + tileOffset;
+            _fallAfterTileJustUpdated = false;
             if (climbDebug) Debug.DrawLine(tileCenter, _climbPosition, Color.red);
         }
         else
         {
             _canClimb = false;
+            if (_climbingAndTileJustUpdated)
+            {
+                _fallAfterTileJustUpdated = true;
+                _climbingAndTileJustUpdated = false;
+            }
         }
     }
     
@@ -573,5 +584,10 @@ public class PlayerStateMachine : Entity
             yield return null;
         }
         _climbCooldown = false;
+    }
+
+    private void CheckForClimbingStateChange()
+    {
+        _climbingAndTileJustUpdated = _currentState == States.Climb();
     }
 }

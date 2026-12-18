@@ -20,10 +20,10 @@ public class Health : MonoBehaviour
 
     public bool ignore;
     
-    public int MaxHealth { get => maxHealth; set => maxHealth = value; }
+    public int MaxHealth { get { return maxHealth; } set => maxHealth = value; }
     public int CurrentHealth
     {
-        get => _currentHealth;
+        get { return _currentHealth; }
         set
         { 
             _currentHealth = value;
@@ -66,8 +66,7 @@ public class Health : MonoBehaviour
         maxHealth = amount;
         if (_currentHealth > maxHealth)
         {
-            _currentHealth = maxHealth;
-            OnHealthChanged?.Invoke(_currentHealth);
+            CurrentHealth = maxHealth;
         }
         
         OnMaxHealthChanged?.Invoke(maxHealth);

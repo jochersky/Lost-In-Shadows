@@ -6,10 +6,12 @@ public class ConsumableManager : MonoBehaviour
 {
     [SerializeField] private Transform consumableSpawnTransform;
     [SerializeField] private Transform consumableParentTransform;
-    [Header("Starting Consumable Settings")]
+    [Header("Consumable Settings")]
     [SerializeField] private bool debug;
-    [SerializeField] private ConsumableConfig testConsumableConfig;
-    [SerializeField] private int testStartCount;
+    [SerializeField] private ConsumableConfig testConsumableConfig1;
+    [SerializeField] private int testStartCount1;
+    [SerializeField] private ConsumableConfig testConsumableConfig2;
+    [SerializeField] private int testStartCount2;
     
     private PlayerStateMachine _psm;
     private LayerMask _layerMask;
@@ -32,10 +34,16 @@ public class ConsumableManager : MonoBehaviour
     {
         if (!debug) return;
         
-        // Always want to start run with some bombs.
-        // Only want to add bombs if there aren't any bombs already.
-        AddConsumable(testConsumableConfig, testStartCount);
-        InventoryManager.Instance.EquipConsumableToSlot1(testConsumableConfig);
+        if (testConsumableConfig1)
+        {
+            AddConsumable(testConsumableConfig1, testStartCount1);
+            InventoryManager.Instance.EquipConsumableToSlot1(testConsumableConfig1);
+        }
+        if (testConsumableConfig2)
+        {
+            AddConsumable(testConsumableConfig2, testStartCount2);
+            InventoryManager.Instance.EquipConsumableToSlot2(testConsumableConfig2);
+        }
     }
 
     public int AddConsumable(ConsumableConfig consumableConfig, int count)
@@ -72,6 +80,9 @@ public class ConsumableManager : MonoBehaviour
         consumableConfig1 = consumableConfig;
         if (!_equippedConsumable) 
             _equippedConsumable = consumableConfig1;
+        
+        if (consumableConfig1 == _equippedConsumable) 
+            InventoryManager.Instance.UpdateConsumableEquipped(consumableConfig1, consumableCounts[consumableConfig1.itemName]);
     }
     
     public void EquipConsumable2(ConsumableConfig consumableConfig)
@@ -80,6 +91,9 @@ public class ConsumableManager : MonoBehaviour
         consumableConfig2 = consumableConfig;
         if (!_equippedConsumable)
             _equippedConsumable = consumableConfig2;
+        
+        if (consumableConfig2 == _equippedConsumable) 
+            InventoryManager.Instance.UpdateConsumableEquipped(consumableConfig2, consumableCounts[consumableConfig2.itemName]);
     }
 
     public void UnequipConsumable(int consumableID)

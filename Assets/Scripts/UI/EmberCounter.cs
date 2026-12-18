@@ -1,6 +1,7 @@
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class EmberCounter : MonoBehaviour
 {
@@ -9,10 +10,11 @@ public class EmberCounter : MonoBehaviour
     private void Start()
     {
         GameManager.Instance.Player.OnEmbersUpdated += UpdateEmberCount;
+        text.text = "*~ " + GameManager.Instance.Player.Embers;
     }
     
-    public void UpdateEmberCount(int amt)
+    private void UpdateEmberCount(int amt)
     {
-        text.text = "*~ " + amt.ToString();
+        text.text = "*~ " + amt;
     }
 }

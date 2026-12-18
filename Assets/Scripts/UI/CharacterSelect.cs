@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,7 +10,18 @@ public class CharacterSelect : MonoBehaviour
     private CharacterInfo _characterInfo;
     private CountdownTimer _saveTimer;
     private bool _loadInitiated = false;
-    
+
+    private void OnEnable()
+    {
+        SaveSystem.OnSaveComplete += GoToStartingLevel;
+    }
+
+    private void OnDisable()
+    {
+        // Must manually unsubscribe or else it will run this function every time save completes
+        SaveSystem.OnSaveComplete -= GoToStartingLevel;
+    }
+
     private void Update()
     {
         if (_saveTimer == null) return;
@@ -57,7 +69,10 @@ public class CharacterSelect : MonoBehaviour
         }
         
         SaveSystem.Save();
-        
+    }
+
+    private void GoToStartingLevel()
+    {
         SceneManagement.SwapScene(levelName);
     }
 

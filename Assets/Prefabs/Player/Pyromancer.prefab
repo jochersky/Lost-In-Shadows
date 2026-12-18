@@ -20,6 +20,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -5043617507608983828, guid: d0ff2a806ecad314490780c3ed5ecaf0, type: 3}
+    - target: {fileID: 1853248306100463409, guid: f4bf145e7941ef84287045c891e2563d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2522212241446724644, guid: f4bf145e7941ef84287045c891e2563d, type: 3}
       propertyPath: m_Controller
       value: 
