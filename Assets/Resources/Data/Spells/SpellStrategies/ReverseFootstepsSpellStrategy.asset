@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ReverseFootstepsSpellStrategy
   m_EditorClassIdentifier: Assembly-CSharp::ReverseFootstepsSpellStrategy
   damage: 0
-  prefab: {fileID: 6672644967448070217, guid: 96d20695805960d43a0522faca4dc968, type: 3}
-  psm: {fileID: 0}
+  prefab: {fileID: 6443952786593193710, guid: 9f025b222ed76a947bb73791c658ac1a, type: 3}
+  vignetteColor: {r: 0, g: 0, b: 0, a: 0}
+  vignetteDuration: 0
   spellCancelTime: 5

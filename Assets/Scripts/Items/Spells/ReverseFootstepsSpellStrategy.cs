@@ -18,6 +18,12 @@ public class ReverseFootstepsSpellStrategy : SpellStrategy
     {
         _spellManager = spellManager;
         _psm = playerStateMachine;
+        GameManager.Instance.Player.Health.OnDamageTaken += AvoidDamage;
+    }
+
+    public override void Unequip()
+    {
+        GameManager.Instance.Player.Health.OnDamageTaken -= AvoidDamage;
     }
     
     public override GameObject CastSpell(Transform spawnTransform, Vector3 spawnPosition)
@@ -33,13 +39,27 @@ public class ReverseFootstepsSpellStrategy : SpellStrategy
         }
         else
         {
-            if (_cancelRoutine != null) _spellManager.StopCoroutine(_cancelRoutine);
-            _psm.transform.position = _storedPosition;
-            _storedPosition = Vector2.zero;
-            Destroy(_marker);
+            TeleportBack();
         }
 
         return null;
+    }
+
+    private void TeleportBack()
+    {
+        if (_cancelRoutine != null) _spellManager.StopCoroutine(_cancelRoutine);
+        _psm.transform.position = _storedPosition;
+        _storedPosition = Vector2.zero;
+        Destroy(_marker);
+    }
+
+    private void AvoidDamage(DamageProperties dmgProp)
+    {
+        // should only teleport back when the spell has been cast
+        if (_storedPosition == Vector2.zero) return;
+        
+        GameManager.Instance.Player.Health.Heal(dmgProp.amount);
+        TeleportBack();
     }
 
     public override void Cancel()
