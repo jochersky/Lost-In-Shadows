@@ -57,8 +57,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5553ab261f68f78419e643d8f9b092c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneManagement
-  levelMusic: {fileID: 0}
-  audioManagerPrefab: {fileID: 5894921908654064854}
 --- !u!1001 &302538960299749926
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -249,6 +247,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2414087994258535347}
     m_Modifications:
+    - target: {fileID: 1275822930246508952, guid: cbbfbf996cdfbee44aae7c865fae61ee, type: 3}
+      propertyPath: HUDUI
+      value: 
+      objectReference: {fileID: 4029276485601893619}
     - target: {fileID: 1275822930246508952, guid: cbbfbf996cdfbee44aae7c865fae61ee, type: 3}
       propertyPath: debug
       value: 0
@@ -1385,6 +1387,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 778270c31688e124d896c0b3e39f9119, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!1 &4029276485601893619 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5358736584763142836, guid: e144f097b1003ec409365d73b2a25653, type: 3}
+  m_PrefabInstance: {fileID: 9058096840541531719}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &4237691949952041408 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5150883728859099015, guid: e144f097b1003ec409365d73b2a25653, type: 3}
@@ -1536,14 +1543,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4830272564612570175, guid: 3340f325d3281e04987964f79d55bbcb, type: 3}
   m_PrefabInstance: {fileID: 9166548817745159394}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5894921908654064854 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3384709841963737140, guid: 3340f325d3281e04987964f79d55bbcb, type: 3}
-  m_PrefabInstance: {fileID: 9166548817745159394}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6e1f9055c5f852408e79025be027f3d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AudioManager

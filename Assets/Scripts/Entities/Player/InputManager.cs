@@ -114,6 +114,10 @@ public class InputManager : MonoBehaviour
                 if (disable) action.Disable();
                 else action.Enable();
             }
+            else
+            {
+                action.Enable();
+            }
         }
     }
 }

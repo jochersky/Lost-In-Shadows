@@ -25,8 +25,15 @@ public class PostRunStatsMenuUI : MonoBehaviour
     [SerializeField] private Sprite houndPortrait;
     [SerializeField] private Sprite wardenPortrait;
     
+    private SceneDictionary _sceneDictionary;
+    private StageScenes _lastScene;
+    
+    public StageScenes LastScene { get { return _lastScene; } set { _lastScene = value; } }
+    
     private void Start()
     {
+        _sceneDictionary = new();
+        
         _eventSystem = FindFirstObjectByType<EventSystem>();
         menuUI.SetActive(false);
         
@@ -65,8 +72,12 @@ public class PostRunStatsMenuUI : MonoBehaviour
     public void Load(ref SaveSystem.SaveData data)
     {
         SessionData runData = data.sessionData;
+
+        string stageReached = _lastScene == StageScenes.END
+            ? ""
+            : $"Stage: {_sceneDictionary?.GetPrettyPrintScene(_lastScene)}   ";
         
-        mainStatsText.text = $"Stage: {runData.currentStage}   " +
+        mainStatsText.text = stageReached +
                              $"Total Time: {GetFormattedTime(runData.runTime)}   " +
                              $"Seed: {runData.runSeed}";
         

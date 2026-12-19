@@ -26,6 +26,8 @@ public class Player : MonoBehaviour
     public int Embers { get => _embers; set => _embers = value; }
     public int CostPerWish => embersForWish + emberCostIncrease * _wishesMade;
     public bool CanGetWish => _embers >= CostPerWish;
+    public int HealthWishCount { get => _healthWishCount; set => _healthWishCount = value; }
+    public int ManaWishCount { get => _manaWishCount; set => _manaWishCount = value; }
     
     public delegate void StartDone();
     public event StartDone OnStartDone;
@@ -37,6 +39,8 @@ public class Player : MonoBehaviour
 
     private int _embers;
     private int _wishesMade;
+    private int _healthWishCount;
+    private int _manaWishCount;
     
     private void Awake()
     {
@@ -116,16 +120,24 @@ public class Player : MonoBehaviour
         saveData.emberAmt = _embers;
         sessionData.wishesMade = _wishesMade;
 
-        BasicStatModifier[] wishes = _psm.Stats.Mediator.GetWishModifiers();
-        int newHealthWishCount = 0;
-        int newManaWishCount = 0;
-        foreach (BasicStatModifier wish in wishes)
+        if (_healthWishCount != -1)
         {
-            if (wish.Type == StatType.Health) newHealthWishCount++;
-            if (wish.Type == StatType.Mana) newManaWishCount++;
+            BasicStatModifier[] wishes = _psm.Stats.Mediator.GetWishModifiers();
+            int newHealthWishCount = 0;
+            int newManaWishCount = 0;
+            foreach (BasicStatModifier wish in wishes)
+            {
+                if (wish.Type == StatType.Health) newHealthWishCount++;
+                if (wish.Type == StatType.Mana) newManaWishCount++;
+            }
+            saveData.healthWishCount = newHealthWishCount;
+            saveData.manaWishCount = newManaWishCount;
         }
-        saveData.healthWishCount = newHealthWishCount;
-        saveData.manaWishCount = newManaWishCount;
+        else
+        {
+            saveData.healthWishCount = _healthWishCount;
+            saveData.manaWishCount = _manaWishCount;
+        }
     }
 
     public void Load(ref PlayerSaveData saveData, ref SessionData sessionData)
@@ -153,6 +165,8 @@ public class Player : MonoBehaviour
         OnEmbersUpdated?.Invoke(_embers);
         SaveSystem.OnLoadComplete += () => { OnEmbersUpdated?.Invoke(_embers); };
         _wishesMade = sessionData.wishesMade;
+        _healthWishCount = saveData.healthWishCount;
+        _manaWishCount = saveData.manaWishCount;
         
         if (HealthBar)
         {

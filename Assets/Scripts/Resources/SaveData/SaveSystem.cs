@@ -94,6 +94,8 @@ public class SaveSystem
         if (GameManager.Instance.Player)
         {
             GameManager.Instance.Player.Embers = 0;
+            GameManager.Instance.Player.HealthWishCount = -1;
+            GameManager.Instance.Player.ManaWishCount = -1;
         }
         
         File.WriteAllText(SaveFileName(), JsonUtility.ToJson(_saveData, true));

@@ -35,6 +35,7 @@ public class NPC : MonoBehaviour
     protected Player player;
     protected EventSystem _eventSystem;
     [SerializeField] private string[] activeActions;
+    private string[] interactAction = { "Interact" };
     // current line of dialogue in the list of lines
     int _lineIdx = 0;
     private bool _inRange = false;
@@ -147,6 +148,11 @@ public class NPC : MonoBehaviour
                     GameObject firstDialogueOptionGO = dialogueOptions.transform.GetChild(0).gameObject;
                     _eventSystem.SetSelectedGameObject(firstDialogueOptionGO);
                     EventBus.Instance.HandleDialogueOptionsToggled(true);
+                    InputManager.Instance.ToggleInputsBesides(interactAction, true);
+                }
+                else
+                {
+                    InputManager.Instance.ToggleInputsBesides(activeActions, true);
                 }
             }
         } else
@@ -162,7 +168,7 @@ public class NPC : MonoBehaviour
         {
             _inRange = true;
             outline.enabled = true;
-            EventBus.Instance.HandleNPCNearby(true);
+            if (!_isTalking) EventBus.Instance.HandleNPCNearby(true);
         }
     }
 

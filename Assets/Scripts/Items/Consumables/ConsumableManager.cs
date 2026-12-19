@@ -81,7 +81,7 @@ public class ConsumableManager : MonoBehaviour
         if (!_equippedConsumable) 
             _equippedConsumable = consumableConfig1;
         
-        if (consumableConfig1 == _equippedConsumable) 
+        if (consumableConfig1 == _equippedConsumable && consumableCounts.ContainsKey(consumableConfig1.itemName)) 
             InventoryManager.Instance.UpdateConsumableEquipped(consumableConfig1, consumableCounts[consumableConfig1.itemName]);
     }
     

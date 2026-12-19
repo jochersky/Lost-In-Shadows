@@ -20,7 +20,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private CharacterInfo pyromancerInfo;
     [SerializeField] private CharacterInfo houndInfo;
     [SerializeField] private CharacterInfo wardenInfo;
-    [Header("UI References")]
+
+    [Header("UI References")] 
+    [SerializeField] private GameObject HUDUI;
     [SerializeField] private HUDBar healthBar;
     [SerializeField] private HUDBar manaBar;
     [SerializeField] private FullScreenEffect fullScreenEffect;
@@ -319,8 +321,6 @@ public class GameManager : MonoBehaviour
                 case CharacterType.Pyromancer: gameSaveData.pyromancerSuccesses++; break;
                 case CharacterType.Hound: gameSaveData.houndSuccesses++; break;
             }
-
-            // gameSaveData.totalEmbersDeposited += data.embersDeposited; // TODO: fix this stat
         }
 
         gameSaveData.totalPlayTime += data.runTime;
@@ -371,15 +371,18 @@ public class GameManager : MonoBehaviour
     {
         _playerDied = true;
         _saveTimeForStage = true;
+        postRunStatsMenuUI.LastScene = _lastStage;
         nextStage = StageScenes.END;
         SaveSystem.Save();
         SaveSystem.Load();
+        HUDUI.SetActive(false);
         postRunStatsMenuUI.ShowMenu("YOU FOUND YOUR DEMISE...");
     }
 
     public void WinSequence(string endingMessage)
     {
         nextStage = StageScenes.END;
+        postRunStatsMenuUI.LastScene = nextStage;
         SaveSystem.Save();
         SaveSystem.Load();
         postRunStatsMenuUI.ShowMenu(endingMessage);
