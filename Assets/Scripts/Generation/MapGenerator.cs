@@ -1042,25 +1042,7 @@ public class MapGenerator : MonoBehaviour
         }
         // after traps have been placed, scan again
         GatherDecorationTileInfo();
-        //Loop through NPCS. and place them at their spawn point. If none, spawn at a random floor tile.
-        for (int npcIdx = 0; npcIdx < NPCInstances.Count; npcIdx++)
-        {
-            NPC npc = NPCInstances[npcIdx];
-            if (npc.spawnPoint.x == 0 && npc.spawnPoint.y == 0)
-            {
-                int randIdx = randy.Next(0, emptyFloorSpaces.Count);
-                (int xCoord, int yCoord) = emptyFloorSpaces[randIdx];
-                emptyFloorSpaces.RemoveAt(randIdx);
-                npc.transform.position = new Vector2(xCoord + startingPositionOffset, yCoord + startingPositionOffset);
-            } else
-            {
-                npc.transform.position = npc.spawnPoint;
-            }
-        }
-        // place remnant
-        NPC remnant = Instantiate(levelData.alazinRemnant, transform);
-        remnant.transform.position = GetRemnantSpawnPos();
-        remnant.dialogue = levelData.remnantDialogue;
+        
 
         // place enemies
         for (int enemyIdx = 0; enemyIdx < levelData.enemies.Count; enemyIdx++)
@@ -1105,6 +1087,26 @@ public class MapGenerator : MonoBehaviour
             }
             
         }
+
+        //Loop through NPCS. and place them at their spawn point. If none, spawn at a random floor tile.
+        for (int npcIdx = 0; npcIdx < NPCInstances.Count; npcIdx++)
+        {
+            NPC npc = NPCInstances[npcIdx];
+            if (npc.spawnPoint.x == 0 && npc.spawnPoint.y == 0)
+            {
+                int randIdx = randy.Next(0, emptyFloorSpaces.Count);
+                (int xCoord, int yCoord) = emptyFloorSpaces[randIdx];
+                emptyFloorSpaces.RemoveAt(randIdx);
+                npc.transform.position = new Vector2(xCoord + startingPositionOffset, yCoord + startingPositionOffset);
+            } else
+            {
+                npc.transform.position = npc.spawnPoint;
+            }
+        }
+        // place remnant
+        NPC remnant = Instantiate(levelData.alazinRemnant, transform);
+        remnant.transform.position = GetRemnantSpawnPos();
+        remnant.dialogue = levelData.remnantDialogue;
         
     }
 

@@ -55,7 +55,7 @@ PrefabInstance:
     - target: {fileID: 1547210996231706279, guid: c40bfb5cffedc1f4f82ac1b82bc03e69, type: 3}
       propertyPath: sfx
       value: 
-      objectReference: {fileID: 4015274183289767314}
+      objectReference: {fileID: 0}
     - target: {fileID: 1547210996231706279, guid: c40bfb5cffedc1f4f82ac1b82bc03e69, type: 3}
       propertyPath: vfx
       value: 
@@ -125,11 +125,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c40bfb5cffedc1f4f82ac1b82bc03e69, type: 3}
---- !u!82 &4015274183289767314 stripped
-AudioSource:
-  m_CorrespondingSourceObject: {fileID: 28273889841215533, guid: c40bfb5cffedc1f4f82ac1b82bc03e69, type: 3}
-  m_PrefabInstance: {fileID: 4025492850680528319}
-  m_PrefabAsset: {fileID: 0}
 --- !u!198 &6117000689415296073 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 7151329029004782070, guid: c40bfb5cffedc1f4f82ac1b82bc03e69, type: 3}

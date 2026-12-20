@@ -795,7 +795,7 @@ GameObject:
   - component: {fileID: 688837003396626082}
   - component: {fileID: 3059021496569035490}
   - component: {fileID: 1407518287051957407}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: StaffSprite
   m_TagString: Hitbox
   m_Icon: {fileID: 0}
@@ -935,7 +935,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   damageAmt: 1
-  source: 
   source: 
   cameraShakeAmt: 0
   cameraShakeDuration: 0
@@ -1709,8 +1708,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateMachine
   freezable: 1
   teleportable: 1
-  freezable: 1
-  teleportable: 1
   playerInput: {fileID: 8788688971398276464}
   environmentLayer:
     serializedVersion: 2
@@ -1747,16 +1744,12 @@ MonoBehaviour:
   climbDelayTime: 0.7
   minClimbFallInput: -0.95
   climbWithoutLedge: 0
-  climbWithoutLedge: 0
   climbDebug: 0
   _ropeHandler: {fileID: 7954448484511661488}
   ropeClimbSpeed: 5
   minVerticalInput: 0.95
   dirHoldDuration: 0.3
   reduceConst: 0.75
-  iceSlideMaxSpeed: 3
-  iceReduceConst: 0.95
-  iceCheckDepth: 1
   iceSlideMaxSpeed: 3
   iceReduceConst: 0.95
   iceCheckDepth: 1
@@ -2435,10 +2428,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   lighting: {fileID: 8899097152374815958}
-  lighting: {fileID: 8899097152374815958}
   isLit: 1
   litSound: {fileID: 0}
-  particles: {fileID: 0}
   particles: {fileID: 0}
   torchExp: 25
 --- !u!61 &8656288525767866780
