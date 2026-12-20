@@ -19,6 +19,7 @@ public class SpellDictionary
         _configs["Dodge"] = Resources.Load<SpellConfig>("Data/Spells/SpellConfigs/DodgeSpellConfig");
         _configs["Feathery Dive"] = Resources.Load<SpellConfig>("Data/Spells/SpellConfigs/FeatheryDiveSpellConfig");
         _configs["Light Spear"] = Resources.Load<SpellConfig>("Data/Spells/SpellConfigs/LightSpearSpellConfig");
+        _configs["Instant Immolation"] = Resources.Load<SpellConfig>("Data/Spells/SpellConfigs/InstantImmolationSpellConfig");
     }
 
     public SpellConfig GetConfig(string configName)

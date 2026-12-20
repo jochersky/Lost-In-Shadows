@@ -1,6 +1,8 @@
 using System;
+using Unity.VectorGraphics;
 using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 public class Player : MonoBehaviour
@@ -16,12 +18,14 @@ public class Player : MonoBehaviour
     private PlayerStateMachine _psm;
     [Header("Player Stats")]
     [SerializeField] private int embersForWish;
+    [SerializeField] private int emberCostIncrease = 50;
 
     public HUDBar HealthBar { get; set; }
     public HUDBar ManaBar { get; set; }
     public Health Health => _health;
-    public int Embers => _embers;
-    public bool CanGetWish => _embers >= embersForWish;
+    public int Embers { get => _embers; set => _embers = value; }
+    public int CostPerWish => embersForWish + emberCostIncrease * _wishesMade;
+    public bool CanGetWish => _embers >= CostPerWish;
     
     public delegate void StartDone();
     public event StartDone OnStartDone;
@@ -32,11 +36,10 @@ public class Player : MonoBehaviour
     public event WishMade OnWishMade;
 
     private int _embers;
+    private int _wishesMade;
     
     private void Awake()
     {
-        // GameManager.Instance.Player = this;
-        
         _health = GetComponent<Health>();
         _spellManager = GetComponent<SpellManager>();
         _psm = GetComponent<PlayerStateMachine>();
@@ -46,17 +49,6 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
-        // _health = GetComponent<Health>();
-        // _spellManager = GetComponent<SpellManager>();
-        
-        // GameManager.Instance.PlayerHealth = _health;
-        // GameManager.Instance.SpellManager = _spellManager;
-
-        // _health.CurrentHealth = stats.health;
-        // _health.UpdateMaxHealth(stats.health);
-        // _spellManager.MaxMana = stats.mana;
-        // _spellManager.Mana = _spellManager.MaxMana;
-        
         UpdateHealthAndMana();
 
         float size = stats.lightRadiusSize + passiveSpellAffects.LightRadiusDiff;
@@ -69,17 +61,6 @@ public class Player : MonoBehaviour
         };
 
         playerTorch.OnExpGained += UpdateEmbers;
-
-        if (HealthBar)
-        {
-            HealthBar.InitializeBar(_health.CurrentHealth, _health.MaxHealth);
-            _health.OnHealthChanged += HealthBar.UpdateValue;
-        }
-        if (ManaBar)
-        {
-            ManaBar.InitializeBar(_spellManager.Mana, _spellManager.MaxMana);
-            _spellManager.OnManaChanged += ManaBar.UpdateValue;
-        }
         
         OnStartDone?.Invoke();
     }
@@ -94,11 +75,12 @@ public class Player : MonoBehaviour
     {
         if (CanGetWish)
         {
-            UpdateEmbers(-embersForWish);
+            UpdateEmbers(-CostPerWish);
             BasicStatModifier wishModifier = 
                 new BasicStatModifier(wish.statType, wish.duration, s => s + wish.increaseAmt, "Wish", true);
             _psm.Stats.Mediator.AddModifier(wishModifier);
-            // SyncStats();
+            SyncStats();
+            _wishesMade++;
             OnWishMade?.Invoke();
             return true;
         }
@@ -111,30 +93,28 @@ public class Player : MonoBehaviour
         // Update the max stat values for when they're updated (i.e. when making wish)
         _health.UpdateMaxHealth((int)_psm.Stats.Health);
         _spellManager.UpdateMaxMana((int)_psm.Stats.Mana);
-        
-        // HealthBar.UpdateMaxValue((int)_psm.Stats.Health);
-        // ManaBar.UpdateMaxValue((int)_psm.Stats.Mana);
     }
 
     public void UpdateHealthAndMana()
     {
         _health.CurrentHealth = stats.health;
         _health.UpdateMaxHealth(stats.health);
-        _spellManager.Mana = _spellManager.MaxMana;
+        _spellManager.Mana = stats.mana;
         _spellManager.UpdateMaxMana(stats.mana);
-        _spellManager.MaxMana = stats.mana;
 
         // Connect events
         _health.OnMaxHealthChanged += max => HealthBar.UpdateMaxValue(max);
         _spellManager.OnMaxManaChanged += max => ManaBar.UpdateMaxValue(max);
     }
-
-    public void Save(ref PlayerSaveData data)
+    
+    public void Save(ref PlayerSaveData saveData, ref SessionData sessionData)
     {
-        data.healthAmt = _health.CurrentHealth;
-        data.manaAmt = _spellManager.Mana;
-        data.moneyAmt = InventoryManager.Instance.GetMoneyCount();
-        data.emberAmt = _embers;
+        saveData.healthAmt = _health.CurrentHealth;
+        
+        saveData.manaAmt = _spellManager.Mana;
+        saveData.moneyAmt = InventoryManager.Instance.GetMoneyCount();
+        saveData.emberAmt = _embers;
+        sessionData.wishesMade = _wishesMade;
 
         BasicStatModifier[] wishes = _psm.Stats.Mediator.GetWishModifiers();
         int newHealthWishCount = 0;
@@ -144,31 +124,46 @@ public class Player : MonoBehaviour
             if (wish.Type == StatType.Health) newHealthWishCount++;
             if (wish.Type == StatType.Mana) newManaWishCount++;
         }
-        data.healthWishCount = newHealthWishCount;
-        data.manaWishCount = newManaWishCount;
+        saveData.healthWishCount = newHealthWishCount;
+        saveData.manaWishCount = newManaWishCount;
     }
 
-    public void Load(ref PlayerSaveData data)
+    public void Load(ref PlayerSaveData saveData, ref SessionData sessionData)
     {
         // Wishes loaded first in order to assign max health and max mana before updating current health and current mana
-        for (int i = 0; i < data.healthWishCount; i++)
+        for (int i = 0; i < saveData.healthWishCount; i++)
         {
             BasicStatModifier wishModifier = 
                 new BasicStatModifier(StatType.Health, 0, s => s + 1, "Wish", true);
             _psm.Stats.Mediator.AddModifier(wishModifier);
         }
-        for (int i = 0; i < data.manaWishCount; i++)
+        for (int i = 0; i < saveData.manaWishCount; i++)
         {
             BasicStatModifier wishModifier = 
                 new BasicStatModifier(StatType.Mana, 0, s => s + 20, "Wish", true);
             _psm.Stats.Mediator.AddModifier(wishModifier);
         }
+        
+        _health.CurrentHealth = saveData.healthAmt;
+        _spellManager.Mana = saveData.manaAmt;
         SyncStats();
         
-        _health.CurrentHealth = data.healthAmt;
-        _spellManager.Mana = data.manaAmt;
-        InventoryManager.Instance.UpdateMoney(data.moneyAmt);
-        _embers = data.emberAmt;
+        InventoryManager.Instance.UpdateMoney(saveData.moneyAmt);
+        _embers = saveData.emberAmt;
+        OnEmbersUpdated?.Invoke(_embers);
+        SaveSystem.OnLoadComplete += () => { OnEmbersUpdated?.Invoke(_embers); };
+        _wishesMade = sessionData.wishesMade;
+        
+        if (HealthBar)
+        {
+            HealthBar.InitializeBar(_health.CurrentHealth, _health.MaxHealth);
+            _health.OnHealthChanged += HealthBar.UpdateValue;
+        }
+        if (ManaBar)
+        {
+            ManaBar.InitializeBar(_spellManager.Mana, _spellManager.MaxMana);
+            _spellManager.OnManaChanged += ManaBar.UpdateValue;
+        }
     }
 }
 

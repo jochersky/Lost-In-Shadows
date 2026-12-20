@@ -4,6 +4,7 @@ using UnityEngine;
 public class Hurtbox : MonoBehaviour
 {
     [SerializeField] protected string ignoreTag;
+    [SerializeField] protected string[] otherIgnoreTags;
     
     public delegate void damageTaken(DamageProperties damageProperties);
     public event damageTaken OnDamageTaken;
@@ -12,7 +13,7 @@ public class Hurtbox : MonoBehaviour
     
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (ignoreTag != "" && other.CompareTag(ignoreTag)) return;
+        if (CollidingWithIgnored(other)) return;
         
         if (other.TryGetComponent<Hitbox>(out Hitbox hitbox))
         {
@@ -37,7 +38,7 @@ public class Hurtbox : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (ignoreTag != "" && other.CompareTag(ignoreTag)) return;
+        if (CollidingWithIgnored(other)) return;
         
         if (other.TryGetComponent<Hitbox>(out Hitbox hitbox))
         {
@@ -53,5 +54,17 @@ public class Hurtbox : MonoBehaviour
     public void Stomped(DamageProperties damageProperties)
     {
         OnDamageTaken?.Invoke(damageProperties);
+    }
+
+    private bool CollidingWithIgnored(Collider2D collider)
+    {
+        if (ignoreTag != "" && collider.CompareTag(ignoreTag)) return true;
+
+        foreach (string otherIgnoreTag in otherIgnoreTags)
+        {
+            if (collider.CompareTag(otherIgnoreTag)) return true;
+        }
+        
+        return false;
     }
 }

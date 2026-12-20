@@ -35,6 +35,7 @@ public abstract class PlantBaseState
     {
         ExitState();
         newState.EnterState();
+        SubState = null;
 
         if (_isRootState)
         {

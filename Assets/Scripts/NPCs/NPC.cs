@@ -33,7 +33,7 @@ public class NPC : MonoBehaviour
     public Vector2 spawnPoint;
     protected MapGenerator mapGenerator;
     protected Player player;
-    private EventSystem _eventSystem;
+    protected EventSystem _eventSystem;
     [SerializeField] private string[] activeActions;
     // current line of dialogue in the list of lines
     int _lineIdx = 0;
@@ -44,6 +44,9 @@ public class NPC : MonoBehaviour
     private Coroutine talking;
     private const float FORWARD = 0.0f;
     private const float BACKWARD = 180.0f;
+    
+    public delegate void StoppedTalking();
+    public event StoppedTalking OnStoppedTalking;
 
     void Awake()
     {
@@ -93,6 +96,8 @@ public class NPC : MonoBehaviour
                 sprite.transform.SetPositionAndRotation(transform.position, Quaternion.Euler(new Vector3(0, FORWARD, 0)));
             }
             Talk();
+            
+            EventBus.Instance.HandleNPCNearby(false);
         }
     }
 
@@ -135,6 +140,7 @@ public class NPC : MonoBehaviour
                 {
                     dBox.AddDialogueOption(key, currentDialogueOptions[key]);
                 }
+                EventBus.Instance.HandleDialogueOptionsToggled(false);
                 currentDialogueOptions.Clear();
 
                 // Sets UI selection to first dialogue option
@@ -142,6 +148,7 @@ public class NPC : MonoBehaviour
                 {
                     GameObject firstDialogueOptionGO = dialogueOptions.transform.GetChild(0).gameObject;
                     _eventSystem.SetSelectedGameObject(firstDialogueOptionGO);
+                    EventBus.Instance.HandleDialogueOptionsToggled(true);
                 }
             }
         } else
@@ -157,8 +164,8 @@ public class NPC : MonoBehaviour
         {
             _inRange = true;
             outline.enabled = true;
+            EventBus.Instance.HandleNPCNearby(true);
         }
-        
     }
 
     void OnTriggerExit2D(Collider2D collision)
@@ -178,10 +185,9 @@ public class NPC : MonoBehaviour
             {
                 StopCoroutine(talking);
                 _isTalking = false;
-                
             }
+            EventBus.Instance.HandleNPCNearby(false);
         }
-        
     }
 
     public virtual void CloseDialogue()
@@ -192,6 +198,8 @@ public class NPC : MonoBehaviour
         dialogueBox.SetActive(false);
         
         _lineIdx = 0;
+        EventBus.Instance.HandleDialogueOptionsToggled(false);
+        OnStoppedTalking?.Invoke();
     }
 
     // Define the dialogue options for when the player initiates a conversation
