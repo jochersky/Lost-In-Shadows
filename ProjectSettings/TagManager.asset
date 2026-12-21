@@ -12,6 +12,7 @@ TagManager:
   - Hitbox
   - Snake
   - Spike
+  - Unbreakable
   layers:
   - Default
   - TransparentFX

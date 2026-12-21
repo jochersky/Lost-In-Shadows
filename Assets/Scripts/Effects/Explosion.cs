@@ -26,7 +26,7 @@ public class Explosion : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.TryGetComponent<Tilemap>(out Tilemap tilemap))
+        if (!other.CompareTag("Unbreakable") && other.TryGetComponent<Tilemap>(out Tilemap tilemap))
         {
             for (int x = -explosionSize.x; x <= explosionSize.x; x++)
             {
