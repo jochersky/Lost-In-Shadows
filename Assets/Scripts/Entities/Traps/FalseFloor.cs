@@ -1,5 +1,6 @@
 using Unity.Mathematics;
 using Unity.VisualScripting;
+using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -16,6 +17,7 @@ public class FalseFloor : MonoBehaviour
     readonly float crackSFXVolume = 0.2f;
     readonly string playerFeetTag = "Stomp";
     Tilemap colliderTilemap;
+    Tilemap nonColliderTilemap;
     float maxDurability;
     float durability = 0.5f;
     bool crumbling = false;
@@ -28,9 +30,17 @@ public class FalseFloor : MonoBehaviour
         if (mapGenerator != null)
         {
             colliderTilemap = FindAnyObjectByType<MapGenerator>().getColliderMap();
+            nonColliderTilemap = FindAnyObjectByType<MapGenerator>().getNonColliderMap();
         } else
         {
-            colliderTilemap = FindAnyObjectByType<TilemapCollider2D>().GetComponent<Tilemap>();
+            StaticAreaManager sam = FindAnyObjectByType<StaticAreaManager>();
+            if (sam == null)
+            {
+                Debug.Log("Error: Every level must have either a MapGenerator or StaticAreaManager.");
+                Destroy(gameObject);
+            }
+            colliderTilemap = sam.colliderTilemap;
+            nonColliderTilemap = sam.nonColliderTilemap; 
         }
     }
 
@@ -102,11 +112,26 @@ public class FalseFloor : MonoBehaviour
         else Debug.Log("No AudioManager found");
         if (colliderTilemap.GetTile(pos))
         {
+            DestroyDependantTiles(pos);
             // I guess this 'destroys' the object
             colliderTilemap.SetTile(pos, null);
         }
         
         EventBus.Instance.HandleTileMapChanged();
         //Destroy(gameObject);
+    }
+
+    private void DestroyDependantTiles(Vector3Int position)
+    {
+        // destroy tile above
+        if (nonColliderTilemap.GetTile(new Vector3Int(position.x, position.y + 1)))
+        {
+            nonColliderTilemap.SetTile(new Vector3Int(position.x, position.y + 1), null);
+        }
+        // destroy tile below if there is a space below it
+        if (nonColliderTilemap.GetTile(new Vector3Int(position.x, position.y - 1)) && nonColliderTilemap.GetTile(new Vector3Int(position.x, position.y - 2)))
+        {
+            nonColliderTilemap.SetTile(new Vector3Int(position.x, position.y - 1), null);
+        }
     }
 }

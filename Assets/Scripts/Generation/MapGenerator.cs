@@ -80,6 +80,7 @@ public class MapGenerator : MonoBehaviour
     [SerializeField] int safeSpotsRadius = 4;
     List<Vector2Int> safeSpots = new();
     public Vector2 ExitPosition {get; private set;}
+    public Vector3Int exitCoords;
 
     int numChestRooms = 3;
     List<(int x, int y)> specialRoomCoords = new();
@@ -136,6 +137,13 @@ public class MapGenerator : MonoBehaviour
     {
         return colliderTilemap;
     }
+
+    public Tilemap getNonColliderMap()
+    {
+        return nonColliderTilemap;
+    }
+
+
     void Awake()
     {
         // Seems to be an issue with loading outside of specified folder; need to look into it
@@ -834,6 +842,7 @@ public class MapGenerator : MonoBehaviour
                     {
                         nonColliderTilemap.SetTile(new Vector3Int(xCoord, yCoord, 0), levelData.exitDoor);
                         exitRoomOffsets = new(xOffset, yOffset);
+                        exitCoords = new Vector3Int(xCoord, yCoord);
                         ExitPosition = new Vector2(xCoord + startingPositionOffset, yCoord + startingPositionOffset);
                     }
                 }
