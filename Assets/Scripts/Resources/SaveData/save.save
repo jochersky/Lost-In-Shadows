@@ -2,21 +2,21 @@
     "sessionData": {
         "characterType": 1,
         "currentStage": "1",
-        "runSeed": -2121106409,
-        "runTime": 22.80599594116211,
+        "runSeed": 0,
+        "runTime": 0.0,
         "enemiesSlain": 0,
         "damageTaken": 0,
-        "moneyCollected": 2,
+        "moneyCollected": 0,
         "moneySpent": 0,
         "wishesMade": 0,
-        "lastStage": 1,
+        "lastStage": 0,
         "savedToProfile": false
     },
     "playerData": {
         "healthAmt": 6,
         "manaAmt": 150,
-        "moneyAmt": 2,
-        "emberAmt": 100,
+        "moneyAmt": 0,
+        "emberAmt": 0,
         "healthWishCount": 0,
         "manaWishCount": 0
     },
@@ -39,7 +39,7 @@
             },
             {
                 "name": "Bomb",
-                "count": 3
+                "count": 5
             }
         ],
         "equippedConsumable1": {
