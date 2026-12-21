@@ -6782,7 +6782,7 @@ PrefabInstance:
     - target: {fileID: 7820500967949326517, guid: d83bd775697a21c4091f00193d98f0fc, type: 3}
       propertyPath: sfxSlider
       value: 
-      objectReference: {fileID: 1242061060}
+      objectReference: {fileID: 61171277}
     - target: {fileID: 7820500967949326517, guid: d83bd775697a21c4091f00193d98f0fc, type: 3}
       propertyPath: audioMixer
       value: 

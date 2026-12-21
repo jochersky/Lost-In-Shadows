@@ -116,14 +116,4 @@ public class WishMenuUI : MonoBehaviour
                button.ToggleButton(GameManager.Instance.Player.CanGetWish);
           }
      }
-
-     private IEnumerator PauseButtons()
-     {
-          yield return new WaitForSeconds(0.2f);
-          
-          foreach (WishButton button in wishButtons)
-          {
-               button.ToggleButton(GameManager.Instance.Player.CanGetWish);
-          }
-     }
 }
