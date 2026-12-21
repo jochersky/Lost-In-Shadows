@@ -1,33 +1,33 @@
 {
     "sessionData": {
-        "characterType": 1,
-        "currentStage": "1",
-        "runSeed": 69420,
+        "characterType": 3,
+        "currentStage": "2",
+        "runSeed": -1763825887,
         "runTime": 0.0,
         "enemiesSlain": 0,
         "damageTaken": 0,
         "moneyCollected": 0,
-        "moneySpent": 0,
+        "moneySpent": 16,
         "wishesMade": 0,
-        "lastStage": 0,
-        "savedToProfile": false
+        "lastStage": 6,
+        "savedToProfile": true
     },
     "playerData": {
-        "healthAmt": 6,
-        "manaAmt": 150,
+        "healthAmt": 8,
+        "manaAmt": 75,
         "moneyAmt": 0,
         "emberAmt": 0,
-        "healthWishCount": 0,
-        "manaWishCount": 0
+        "healthWishCount": -1,
+        "manaWishCount": -1
     },
     "inventoryData": {
         "spells": [
             {
-                "name": "Dragon's Fury"
+                "name": "Feathery Dive"
             }
         ],
         "equippedSpell1": {
-            "name": "Dragon's Fury"
+            "name": ""
         },
         "equippedSpell2": {
             "name": ""
@@ -38,7 +38,7 @@
                 "count": 5
             },
             {
-                "name": "Bomb",
+                "name": "Sol Stone",
                 "count": 5
             }
         ],
@@ -47,21 +47,21 @@
             "count": 0
         },
         "equippedConsumable2": {
-            "name": "Bomb",
+            "name": "Sol Stone",
             "count": 0
         }
     },
     "gameSaveData": {
-        "attemptedRuns": 56,
+        "attemptedRuns": 58,
         "wardenSuccesses": 0,
         "pyromancerSuccesses": 3,
         "houndSuccesses": 0,
         "totalEmbersDeposited": 41400,
-        "totalPlayTime": 1636.7984619140625,
-        "totalEnemiesSlain": 52,
-        "totalDamageTaken": 206,
-        "totalMoneyCollected": 74,
-        "totalMoneySpent": 90,
+        "totalPlayTime": 1817.6884765625,
+        "totalEnemiesSlain": 64,
+        "totalDamageTaken": 215,
+        "totalMoneyCollected": 94,
+        "totalMoneySpent": 106,
         "totalWishesMade": 6
     }
 }

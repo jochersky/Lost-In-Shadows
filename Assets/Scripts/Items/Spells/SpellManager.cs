@@ -68,6 +68,8 @@ public class SpellManager : MonoBehaviour
         if (spell1) InventoryManager.Instance.AddItem(spell1, 1);
         if (spell2) InventoryManager.Instance.AddItem(spell2, 1);
         
+        if (debug) InventoryManager.Instance.UpdateEquippedSpellUI();
+        
         // EquipSpell1(spell1);
         // EquipSpell2(spell2);
     }

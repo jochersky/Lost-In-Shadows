@@ -16,10 +16,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject pyromancerPrefab;
     [SerializeField] private GameObject houndPrefab;
     [SerializeField] private GameObject wardenPrefab;
+    [SerializeField] private GameObject tutorialCharacterPrefab;
     [SerializeField] private CharacterInfo baseCharacterInfo;
     [SerializeField] private CharacterInfo pyromancerInfo;
     [SerializeField] private CharacterInfo houndInfo;
     [SerializeField] private CharacterInfo wardenInfo;
+    [SerializeField] private CharacterInfo tutorialInfo;
 
     [Header("UI References")] 
     [SerializeField] private GameObject HUDUI;
@@ -39,6 +41,7 @@ public class GameManager : MonoBehaviour
     [Header("Debugging")]
     [SerializeField] private bool debug;
     [SerializeField] private GameObject debugPlayerObject;
+    [SerializeField] private bool tutorial;
 
     private MapGenerator _mapGenerator;
     
@@ -89,7 +92,7 @@ public class GameManager : MonoBehaviour
             _playerComponentLoaded = value;
             equippedUI?.SubscribeToEvents();
             SubscribeToPlayerInputEvents();
-            LoadPlayerStatsAndItems();
+            if (!tutorial) LoadPlayerStatsAndItems();
             ConnectStatUpdates();
         }
     }
@@ -98,7 +101,7 @@ public class GameManager : MonoBehaviour
         set
         {
             _inventoryManagerLoaded = value;
-            LoadPlayerStatsAndItems();
+            if (!tutorial) LoadPlayerStatsAndItems();
             InventoryManager.Instance.UpdateEquippedSpellUI();
         }
     }
@@ -113,14 +116,26 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
+        
+        if (tutorial)
+        {
+            AssignPlayerAndReferences(debugPlayerObject);
+            SubscribeToPlayerInputEvents();
 
+            Player.OnStartDone += () => { PlayerComponentLoaded = true; };
+            InventoryManager inventoryInstance = Player.GetComponent<InventoryManager>();
+            inventoryInstance.OnStartDone += () => { InventoryManagerLoaded = true; };
+            
+            return;
+        }
+        
         // for character already placed in scene
         if (debug)
         {
             // Create save when playing tutorial for the first time
             if (!SaveSystem.SaveDataExists())
             {
-                CharacterType = CharacterType.Pyromancer;
+                CharacterType = CharacterType.Tutorial;
                 SaveSystem.Save();
             }
             AssignPlayerAndReferences(debugPlayerObject);
@@ -170,6 +185,11 @@ public class GameManager : MonoBehaviour
         Player.HealthBar = healthBar;
         Player.ManaBar = manaBar;
     }
+
+    private void AddItemsToInventory()
+    {
+        
+    }
     
     // handles event subscription for other scripts that need access to the player's PlayerInput input events 
     private void SubscribeToPlayerInputEvents()
@@ -196,6 +216,9 @@ public class GameManager : MonoBehaviour
             case CharacterType.Warden:
                 inventoryUI?.UpdateStatsScreen(wardenInfo.characterStats.health, wardenInfo.characterStats.mana, CharacterType.Warden, wardenInfo.giftDescription);
                 return Instantiate(wardenPrefab, spawnPoint);
+            case CharacterType.Tutorial:
+                inventoryUI?.UpdateStatsScreen(tutorialInfo.characterStats.health, wardenInfo.characterStats.mana, CharacterType.Tutorial, tutorialInfo.giftDescription);
+                return Instantiate(tutorialCharacterPrefab, spawnPoint);
         }
 
         return null;
@@ -216,6 +239,7 @@ public class GameManager : MonoBehaviour
             case CharacterType.Pyromancer: characterInfo = pyromancerInfo; break;
             case CharacterType.Hound: characterInfo = houndInfo; break;
             case CharacterType.Warden: characterInfo = wardenInfo; break;
+            case CharacterType.Tutorial: characterInfo = tutorialInfo; break;
         }
 
         if (characterInfo)
@@ -394,7 +418,8 @@ public enum CharacterType
     Base,
     Pyromancer,
     Hound,
-    Warden
+    Warden,
+    Tutorial
 }
 
 [System.Serializable]
