@@ -17,6 +17,9 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button newGameButton;          //      Play Menu
     [SerializeField] private Button overwriteButton;        //          Overwrite Menu
     [SerializeField] private Button overwriteBackButton;    //          Overwrite Menu
+    [SerializeField] private Button setSeedButton;          //      Play Menu
+    [SerializeField] private Button setSeedBackButton;      //          Set Seed Menu
+    [SerializeField] private Button setSeedNewGameButton;      //          Set Seed Menu
     [SerializeField] private Button tutorialButton;         //      Play Menu
     [SerializeField] private Button playBackButton;         //      Play Menu
     [SerializeField] private Button settingsButton;         // Main Menu
@@ -32,6 +35,7 @@ public class MainMenu : MonoBehaviour
     [Header("Sub Menus")]
     [SerializeField] private GameObject mainMenu;           // Play   Settings    Stats   Quit
     [SerializeField] private GameObject playSubMenu;        // New Game  Load Game  Tutorial
+    [SerializeField] private GameObject setSeedSubMenu;     
     [SerializeField] private GameObject overwritePopUp;     // Play Menu -> Overwrite Menu
     [SerializeField] private GameObject settingsSubMenu;
     [SerializeField] private GameObject creditsSubMenu;     // Settings Menu -> Credits Menu
@@ -40,6 +44,7 @@ public class MainMenu : MonoBehaviour
     [Header("Selected Elements")]
     [SerializeField] private GameObject mainSelected;
     [SerializeField] private GameObject playSubMenuSelected;
+    [SerializeField] private GameObject setSeedSubMenuSelected;
     [SerializeField] private GameObject settingsSubMenuSelected;
     [SerializeField] private GameObject creditsSubMenuSelected;
     [SerializeField] private GameObject statsSubMenuSelected;
@@ -52,6 +57,9 @@ public class MainMenu : MonoBehaviour
     private SceneDictionary _sceneDictionary;
 
     private bool _continueAvailable = false;
+    private static int _customSeed = 0;
+    
+    public int CustomSeed { get => _customSeed; set => _customSeed = value; }
     
     private void Start() 
     {
@@ -80,11 +88,13 @@ public class MainMenu : MonoBehaviour
             newGameButton.onClick.AddListener(OnNewGamePressed);
             tutorialButton.onClick.AddListener(() => OnSceneButtonPressed(tutorialScene));
             playBackButton.onClick.AddListener(() => ShowNewMenu(playSubMenu, mainMenu, mainSelected));
-            
-            overwriteButton.onClick.AddListener(SaveSystem.ResetToStartingSaveState);
-            overwriteButton.onClick.AddListener(() => OnSceneButtonPressed(newGameScene));
+
+            overwriteButton.onClick.AddListener(OnOverwritePressed);
             overwriteBackButton.onClick.AddListener(() => ShowNewMenu(overwritePopUp, playSubMenu, playSubMenuSelected));
 
+            setSeedButton.onClick.AddListener(() => ShowNewMenu(playSubMenu, setSeedSubMenu, setSeedSubMenuSelected));
+            setSeedBackButton.onClick.AddListener(() => ShowNewMenu(setSeedSubMenu, playSubMenu, playSubMenuSelected));
+            setSeedNewGameButton.onClick.AddListener(OnNewGamePressed);
         }
         
         settingsButton.onClick.AddListener(() => ShowNewMenu(mainMenu, settingsSubMenu, settingsSubMenuSelected));
@@ -105,13 +115,24 @@ public class MainMenu : MonoBehaviour
     private void OnNewGamePressed() {
         // No saved game detected
         if (!_continueAvailable) {
-            SaveSystem.ResetToStartingSaveState();
+            SaveSystem.ResetToStartingSaveState(_customSeed);
             OnSceneButtonPressed(newGameScene);
         }
         else {
-            ShowNewMenu(playSubMenu, overwritePopUp, overwriteBackButton.gameObject);
-            // TODO
+            if (playSubMenu.activeInHierarchy)
+            {
+                _customSeed = 0;
+                ShowNewMenu(playSubMenu, overwritePopUp, overwriteBackButton.gameObject);
+            }
+            if (setSeedSubMenu.activeInHierarchy)
+                ShowNewMenu(setSeedSubMenu, overwritePopUp, overwriteBackButton.gameObject);
         }
+    }
+
+    private void OnOverwritePressed()
+    {
+        SaveSystem.ResetToStartingSaveState(_customSeed);
+        OnSceneButtonPressed(newGameScene);
     }
 
     private void SetupContinueButton()

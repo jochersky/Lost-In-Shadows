@@ -201,9 +201,9 @@ public class GameManager : MonoBehaviour
         return null;
     }
 
-    public void ResetStatsAndItems()
+    public void ResetStatsAndItems(int seed = 0)
     {
-        ResetStats();
+        ResetStats(seed);
         
         // Remove items from inventory
         InventoryManager.Instance?.ClearItemData();
@@ -249,14 +249,14 @@ public class GameManager : MonoBehaviour
         InventoryManager.Instance?.UpdateMoney(-InventoryManager.Instance.GetMoneyCount());
     }
 
-    private void ResetStats()
+    private void ResetStats(int seed = 0)
     {
         _enemiesSlain = 0;
         _damageTaken = 0;
         _moneyCollected = 0;
         _moneySpent = 0;
         _wishesMade = 0;
-        _runSeed = 0;
+        _runSeed = seed;
         _runTime = 0;
         _resetTime = true;
         _saveTimeForStage = true;

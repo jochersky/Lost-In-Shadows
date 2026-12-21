@@ -80,7 +80,7 @@ public class SaveSystem
         File.Delete(SaveFileName());
     }
 
-    public static void ResetToStartingSaveState()
+    public static void ResetToStartingSaveState(int seed = 0)
     {
         // Clear items and stats
         _saveData.inventoryData.spells = null;
@@ -101,7 +101,7 @@ public class SaveSystem
         File.WriteAllText(SaveFileName(), JsonUtility.ToJson(_saveData, true));
         
         // Once items and stats cleared, add the starting stats and items for the chosen character
-        if (GameManager.Instance) GameManager.Instance.ResetStatsAndItems();
+        if (GameManager.Instance) GameManager.Instance.ResetStatsAndItems(seed);
         
         _saveData.sessionData.savedToProfile = false;
         
@@ -123,6 +123,13 @@ public class SaveSystem
         _saveData.gameSaveData.totalMoneySpent = 0;
         _saveData.gameSaveData.totalWishesMade = 0;
 
+        Save();
+    }
+
+    public static void SaveSeedToSaveState(int seed)
+    {
+        _saveData.sessionData.runSeed = seed;
+        
         Save();
     }
 }

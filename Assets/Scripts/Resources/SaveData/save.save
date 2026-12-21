@@ -2,23 +2,23 @@
     "sessionData": {
         "characterType": 1,
         "currentStage": "1",
-        "runSeed": -705188379,
+        "runSeed": 69420,
         "runTime": 0.0,
         "enemiesSlain": 0,
         "damageTaken": 0,
         "moneyCollected": 0,
-        "moneySpent": 2,
+        "moneySpent": 0,
         "wishesMade": 0,
-        "lastStage": 6,
-        "savedToProfile": true
+        "lastStage": 0,
+        "savedToProfile": false
     },
     "playerData": {
         "healthAmt": 6,
         "manaAmt": 150,
         "moneyAmt": 0,
         "emberAmt": 0,
-        "healthWishCount": -1,
-        "manaWishCount": -1
+        "healthWishCount": 0,
+        "manaWishCount": 0
     },
     "inventoryData": {
         "spells": [
@@ -27,7 +27,7 @@
             }
         ],
         "equippedSpell1": {
-            "name": ""
+            "name": "Dragon's Fury"
         },
         "equippedSpell2": {
             "name": ""
