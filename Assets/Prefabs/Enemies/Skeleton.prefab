@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 1279074859566068829}
   - component: {fileID: 9217679508664161522}
   - component: {fileID: 5453341268317302074}
+  - component: {fileID: 3970499501983456890}
   m_Layer: 7
   m_Name: Skeleton
   m_TagString: Enemy
@@ -328,6 +329,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnockBack
   yReductionConst: 0.1
+--- !u!114 &3970499501983456890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 819786959015550978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f4dec99ff16c32489c1e3160224623a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
 --- !u!1 &1993294790696264540
 GameObject:
   m_ObjectHideFlags: 0

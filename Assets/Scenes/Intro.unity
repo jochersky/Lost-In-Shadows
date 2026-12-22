@@ -377,6 +377,75 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1017001276}
   m_CullTransparentMesh: 1
+--- !u!1 &1422378702
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1422378704}
+  - component: {fileID: 1422378703}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1422378703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422378702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53a7d55dcdcec084ca98137a9556c606, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  mapGenerator: {fileID: 0}
+  endDoor: {fileID: 0}
+  spawnPoint: {fileID: 0}
+  baseCharacterPrefab: {fileID: 0}
+  pyromancerPrefab: {fileID: 0}
+  houndPrefab: {fileID: 0}
+  wardenPrefab: {fileID: 0}
+  baseCharacterInfo: {fileID: 0}
+  pyromancerInfo: {fileID: 0}
+  houndInfo: {fileID: 0}
+  wardenInfo: {fileID: 0}
+  healthBar: {fileID: 0}
+  manaBar: {fileID: 0}
+  fullScreenEffect: {fileID: 0}
+  inventoryUI: {fileID: 0}
+  equippedUI: {fileID: 0}
+  postRunStatsMenuUI: {fileID: 0}
+  listItemPrefab: {fileID: 0}
+  statsMenu: {fileID: 0}
+  nextStage: 0
+  recordTimeInScene: 1
+  recordSuccessfulRun: 0
+  sceneMusic: {fileID: 8300000, guid: bb8d39d3791fb0e429b17e60c69e8c5e, type: 3}
+  debug: 0
+  debugPlayerObject: {fileID: 0}
+--- !u!4 &1422378704
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422378702}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 205.85146, y: 308.79706, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1799782271
 GameObject:
   m_ObjectHideFlags: 0
@@ -827,3 +896,4 @@ SceneRoots:
   - {fileID: 1810134814}
   - {fileID: 984595725}
   - {fileID: 197083459}
+  - {fileID: 1422378704}
