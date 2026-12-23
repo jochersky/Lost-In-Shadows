@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -11,9 +12,15 @@ public class Portal : Trap
     [SerializeField] SpriteRenderer spriteRenderer;
     [SerializeField] Color activeColor;
     [SerializeField] Color inactiveColor;
+    [SerializeField] private bool startActive;
     private bool isActive = false;
     private readonly int sparkleAnimation = Animator.StringToHash("Sparkle");
     private readonly int inactiveAnimation = Animator.StringToHash("Inactive");
+
+    private void Start()
+    {
+        isActive = startActive;
+    }
 
     public override bool CheckIfValidPosition(TileBase currTile, Vector3Int tileCoords, Tilemap colliderMap, Tilemap nonColliderMap)
     {
@@ -22,14 +29,15 @@ public class Portal : Trap
         return !self && below;
     }
 
-
     void OnTriggerEnter2D(Collider2D collision)
     {
         if (isActive)
         {
+            Debug.Log("entering collider");
             collision.TryGetComponent<Entity>(out Entity entity);
             if (entity != null && entity.teleportable)
             {
+                Debug.Log("teleporting");
                 Deactivate();
                 pair.TeleportTo(collision.transform);
                 StartCoroutine(PortalCooldown()); 
