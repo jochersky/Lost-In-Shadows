@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Data;
 using System.Threading;
 using UnityEngine;
@@ -34,6 +35,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject listItemPrefab;
     [SerializeField] private StatsMenu statsMenu;
     [Header("Settings")] 
+    [SerializeField] private float deathDuration = 1.25f;
     [SerializeField] private StageScenes nextStage;
     [SerializeField] private bool recordTimeInScene = true;
     [SerializeField] private bool recordSuccessfulRun;
@@ -400,7 +402,10 @@ public class GameManager : MonoBehaviour
         SaveSystem.Save();
         SaveSystem.Load();
         HUDUI.SetActive(false);
-        postRunStatsMenuUI.ShowMenu("YOU FOUND YOUR DEMISE...");
+        
+        StartCoroutine(MomentAfterDeath());
+        
+        // postRunStatsMenuUI.ShowMenu("YOU FOUND YOUR DEMISE...");
     }
 
     public void WinSequence(string endingMessage)
@@ -411,6 +416,29 @@ public class GameManager : MonoBehaviour
         SaveSystem.Load();
         postRunStatsMenuUI.ShowMenu(endingMessage);
     }
+
+    private IEnumerator MomentAfterDeath()
+    {
+        string[] activeActions = {}; // to disable all actions briefly
+        InputManager.Instance.ToggleInputsBesides(activeActions, true);
+
+        // AudioManager.instance.
+
+        float time = 0;
+        while (time <= deathDuration)
+        {
+            time += Time.deltaTime;
+            
+            AudioManager.instance.UpdateMusicManagerVolumeByAmt(-0.025f);
+            yield return null;
+        }
+        
+        // yield return new WaitForSeconds(deathDuration);
+
+        InputManager.Instance.ToggleInputsBesides(activeActions, false);
+        postRunStatsMenuUI.ShowMenu("YOU FOUND YOUR DEMISE...");
+    }
+
 }
 
 public enum CharacterType
