@@ -33,11 +33,9 @@ public class Portal : Trap
     {
         if (isActive)
         {
-            Debug.Log("entering collider");
             collision.TryGetComponent<Entity>(out Entity entity);
             if (entity != null && entity.teleportable)
             {
-                Debug.Log("teleporting");
                 Deactivate();
                 pair.TeleportTo(collision.transform);
                 StartCoroutine(PortalCooldown()); 

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8604354100038443533}
   - component: {fileID: 2473614511945578718}
   - component: {fileID: 8828055777149422314}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Exit Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79861ed5a288722429679b67b21a2da8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExitDoor
-  nextLevel: GameWin
+  nextLevel: TransitionArea3
   playerTag: Player
   outline: {fileID: 5218320832325640187}
 --- !u!1 &5218320832325640187
