@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Splines;
@@ -14,6 +15,7 @@ public class Chain : MonoBehaviour
     [SerializeField] private bool equidistantPositioning;
     [SerializeField] private float distance = 0.25f;
     [SerializeField] private float startingProgress = 0.25f;
+    [SerializeField] private float fadeSpeed = 0.05f;
     [SerializeField] private int frontLayer;
     [SerializeField] private int backLayer;
     // goToFrontPercentage < goToBackPercentage
@@ -99,17 +101,101 @@ public class Chain : MonoBehaviour
         _t += Time.fixedDeltaTime;
     }
 
-    public void SyncChain()
+    public void StartFadeOut()
     {
-        foreach (GameObject go in links)
+        StartCoroutine(FadeOut());
+    }
+    
+
+    public void SyncChain(Vector3 newPos)
+    {
+        StartCoroutine(Fade(newPos));
+    }
+
+    private IEnumerator Fade(Vector3 newPos)
+    {
+        // fade out
+        GameObject link = links[links.Count - 1];
+        SpriteRenderer sprite = link.GetComponent<SpriteRenderer>();
+        while (sprite.color.a > 0f)
         {
-            Transform link = go.transform;
-            link.position = spline.EvaluatePosition(0.25f);
-            Vector3 tangent = spline.EvaluateTangent(0.25f);
-            float angle = Mathf.Atan2(tangent.y, tangent.x) * Mathf.Rad2Deg;
-            link.rotation = Quaternion.Euler(0, 0, angle);
-            _progress = 0.25f;
-            _t = 0.25f;
+            link = links[0];
+            sprite = link.GetComponent<SpriteRenderer>();
+            
+            Color c = sprite.color;
+            c.a -= fadeSpeed * Time.deltaTime;
+            sprite.color = c;
+            float prevAlpha = c.a;
+            
+            for (int i = 1; i < links.Count; i++)
+            {
+                link = links[i];
+                sprite = link.GetComponent<SpriteRenderer>();
+                c.a = prevAlpha + i * distance;
+                sprite.color = c;
+            }
+
+            link = links[links.Count - 1];
+            sprite = link.GetComponent<SpriteRenderer>();
+            yield return null;
+        }
+        
+        // update center of patrol path
+        spline.transform.position = newPos;
+        
+        // fade in
+        link = links[links.Count - 1];
+        sprite = link.GetComponent<SpriteRenderer>();
+        while (sprite.color.a < 1f)
+        {
+            link = links[0];
+            sprite = link.GetComponent<SpriteRenderer>();
+            
+            Color c = sprite.color;
+            c.a += fadeSpeed * Time.deltaTime;
+            sprite.color = c;
+            float prevAlpha = c.a;
+            
+            for (int i = 1; i < links.Count; i++)
+            {
+                link = links[i];
+                sprite = link.GetComponent<SpriteRenderer>();
+                c.a = prevAlpha - i * distance;
+                sprite.color = c;
+            }
+
+            link = links[links.Count - 1];
+            sprite = link.GetComponent<SpriteRenderer>();
+            yield return null;
+        }
+    }
+
+    private IEnumerator FadeOut()
+    {
+        // fade out
+        GameObject link = links[links.Count - 1];
+        SpriteRenderer sprite = link.GetComponent<SpriteRenderer>();
+        while (sprite.color.a > 0f)
+        {
+            link = links[0];
+            sprite = link.GetComponent<SpriteRenderer>();
+            
+            Color c = sprite.color;
+            c.a -= fadeSpeed * Time.deltaTime;
+            sprite.color = c;
+            float prevAlpha = c.a;
+            
+            for (int i = 1; i < links.Count; i++)
+            {
+                link = links[i];
+                sprite = link.GetComponent<SpriteRenderer>();
+                c.a = prevAlpha + i * distance;
+                sprite.color = c;
+            }
+
+            link = links[links.Count - 1];
+            sprite = link.GetComponent<SpriteRenderer>();
+            yield return null;
         }
     }
 

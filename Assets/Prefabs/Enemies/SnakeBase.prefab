@@ -887,8 +887,8 @@ MonoBehaviour:
   - {fileID: 5184861388841414011}
   - {fileID: 1759903522081024677}
   chain: {fileID: 2344388653373051453}
-  splineFollowSpeed: 5
-  splineProgressSpeed: 0.01
+  splineFollowSpeed: 10
+  splineProgressSpeed: 0.014
   fallDuration: 8
 --- !u!114 &3935934211721828769
 MonoBehaviour:
@@ -910,7 +910,7 @@ MonoBehaviour:
   - {fileID: 5771699683713392170}
   - {fileID: 5184861388841414011}
   - {fileID: 1759903522081024677}
-  maxHealth: 1
+  maxHealth: 10
   invulnerabilityTime: 0.3
   capHealth: 1
   spawnInvulnerable: 0
@@ -939,6 +939,7 @@ MonoBehaviour:
   equidistantPositioning: 0
   distance: 0.012
   startingProgress: 0.25
+  fadeSpeed: 0.5
   frontLayer: 0
   backLayer: 0
   goToFrontPercentage: 0

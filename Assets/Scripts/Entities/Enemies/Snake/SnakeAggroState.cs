@@ -15,7 +15,7 @@ public class SnakeAggroState : SnakeBaseState
     {
         Context.Spline.transform.position = Context.PlayerPosition;
         _loopCompleted = false;
-        Context.Chain.SyncChain();
+        // Context.Chain.SyncChain();
     }
 
     public override void UpdateState()
@@ -27,8 +27,8 @@ public class SnakeAggroState : SnakeBaseState
         if (Context.Chain.Progress >= 0.25 && !_loopCompleted)
         {
             _loopCompleted = true;
-            Context.Spline.transform.position = Context.PlayerPosition;
-            Context.Chain.SyncChain();
+            // Context.Spline.transform.position = Context.PlayerPosition;
+            Context.Chain.SyncChain(Context.PlayerPosition);
         }
         else if (Context.Chain.Progress < 0.25 && _loopCompleted)
         {

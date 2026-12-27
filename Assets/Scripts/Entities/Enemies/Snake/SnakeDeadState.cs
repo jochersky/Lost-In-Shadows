@@ -3,6 +3,7 @@ using UnityEngine;
 public class SnakeDeadState : SnakeBaseState
 {
     private float _t;
+    private bool _startedFadeOut;
     
     public SnakeDeadState(SnakeStateMachine currentContext, SnakeStateDictionary ratStateDictionary) 
         : base(currentContext, ratStateDictionary)
@@ -22,6 +23,11 @@ public class SnakeDeadState : SnakeBaseState
         Context.Chain.UpdateChainFollowingHead(fallDirection, 1f);
         
         _t += Time.deltaTime;
+        if (!_startedFadeOut)
+        {
+            Context.Chain.StartFadeOut();
+            _startedFadeOut = true;
+        }
         if (_t >= Context.FallDuration)
             Context.Destroy();
     }
