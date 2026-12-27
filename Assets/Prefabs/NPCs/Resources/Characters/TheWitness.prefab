@@ -290,6 +290,7 @@ MonoBehaviour:
   activeActions:
   - Interact
   - Move
+  talkSFX: {fileID: 8300000, guid: 90a6a4b51d4ad564ca0f4bbeb357305b, type: 3}
   firstMeetLines:
   - Greetings. I am known as the Witness.
   - I oversee deals with dark forces of this world.

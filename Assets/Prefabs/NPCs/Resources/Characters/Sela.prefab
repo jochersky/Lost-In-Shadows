@@ -255,6 +255,7 @@ MonoBehaviour:
   activeActions:
   - Interact
   - Move
+  talkSFX: {fileID: 8300000, guid: 90a6a4b51d4ad564ca0f4bbeb357305b, type: 3}
 --- !u!1001 &3826468038402518173
 PrefabInstance:
   m_ObjectHideFlags: 0

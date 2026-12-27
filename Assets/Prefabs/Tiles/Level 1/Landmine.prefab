@@ -233,12 +233,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Landmine
   trapTile: {fileID: 11400000, guid: 3cbd86410f7134a4a9318bb0959147d0, type: 2}
   levelSpawnRates:
-  - 0.03
+  - 0.02
   - 0
   - 0
   isCollider: 0
   clickEffect: {fileID: 8218281474062226713, guid: 1462288405aa35049a451859ef0d9bc5, type: 3}
-  boomEffect: {fileID: 972232029763160173, guid: ce1ce37bcb7fc304ea6bfd9e5427563f, type: 3}
+  boomSFX: {fileID: 8300000, guid: d6c7924ec7a94b44aaee63ea8f4e6ff4, type: 3}
   explosionHitbox: {fileID: 685436042393540528}
   damageHitbox: {fileID: 5685249076465957247}
   sprite: {fileID: 6039706879949855686}

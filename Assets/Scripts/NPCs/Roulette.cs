@@ -21,6 +21,14 @@ public class Roulette : NPC
     [SerializeField] string wager5;
     [SerializeField] string wager10;
     [SerializeField] float teleportDelay;
+    [SerializeField] AudioClip fiveKindSFX;
+    [SerializeField] AudioClip fourKindSFX;
+    [SerializeField] AudioClip threeKindSFX;
+    [SerializeField] AudioClip twoPairSFX;
+    [SerializeField] AudioClip onePairSFX;
+    [SerializeField] AudioClip fullHouseSFX;
+    [SerializeField] AudioClip straightSFX;
+    [SerializeField] AudioClip bustSFX;
 
     // player managers
     InventoryManager inventoryManager;
@@ -80,6 +88,8 @@ public class Roulette : NPC
         int roll = randy.Next(0, 10000);
         if (roll <= 617)
         {
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlayAudio(bustSFX, bustSFX.length);
             PlayNewLines(bustLines);
             if (playerHealth == null)
             {
@@ -90,22 +100,32 @@ public class Roulette : NPC
             }
         } else if (roll <= 5247)
         {
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlayAudio(onePairSFX, onePairSFX.length);
             PlayNewLines(onePairLines);
         } else if (roll <= 7562)
         {
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlayAudio(twoPairSFX, twoPairSFX.length);
             PlayNewLines(twoPairLines);
             inventoryManager.UpdateMoney(TWO_PAIR_PAYOUT * wager);
         } else if (roll <= 9105)
         {
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlayAudio(threeKindSFX, threeKindSFX.length);
             PlayNewLines(threeKindLines);
             inventoryManager.UpdateMoney(THREE_KIND_PAYOUT * wager);
         } else if (roll <= 9414)
         {
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlayAudio(straightSFX, straightSFX.length);
             PlayNewLines(straightLines);
             inventoryManager.UpdateMoney(wager);
             StartCoroutine(TeleportPlayerToExit());
         } else if (roll <= 9800)
         {
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlayAudio(fullHouseSFX, fullHouseSFX.length);
             PlayNewLines(fullHouseLines);
             inventoryManager.UpdateMoney(wager);
             if (playerHealth == null || spellManager == null)
@@ -118,10 +138,14 @@ public class Roulette : NPC
             }
         } else if (roll <= 9993)
         {
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlayAudio(fourKindSFX, fourKindSFX.length, 0.75f);
             PlayNewLines(fourKindLines);
             inventoryManager.UpdateMoney(FOUR_KIND_PAYOUT * wager);
         } else
         {
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlayAudio(fiveKindSFX, fiveKindSFX.length);
             PlayNewLines(fiveKindLines);
             inventoryManager.UpdateMoney(FIVE_KIND_PAYOUT * wager);
         }

@@ -46,6 +46,7 @@ public class MainMenu : MonoBehaviour
     [Header("Scenes")]
     [SerializeField] private string newGameScene;
     [SerializeField] private string tutorialScene;
+    [SerializeField] private string introScene;
     [Header("Debug")]
     [SerializeField] private bool skipTutorial;
 
@@ -69,7 +70,7 @@ public class MainMenu : MonoBehaviour
         // First start 
         if (goToTutorial)
         {
-            playButton.onClick.AddListener(() => OnSceneButtonPressed(tutorialScene));
+            playButton.onClick.AddListener(() => OnSceneButtonPressed(introScene));
         }
         // Standard start
         else

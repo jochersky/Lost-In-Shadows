@@ -6,7 +6,7 @@ using UnityEngine.Tilemaps;
 public class Landmine : Trap
 {
     [SerializeField] TemporaryEffect clickEffect;
-    [SerializeField] TemporaryEffect boomEffect;
+    [SerializeField] AudioClip boomSFX;
     [SerializeField] Collider2D explosionHitbox;
     [SerializeField] Collider2D damageHitbox;
     [SerializeField] SpriteRenderer sprite;
@@ -59,7 +59,9 @@ public class Landmine : Trap
         explosionRadius.Play();
         explosionParticles.Play();
         _particleLifetimeTimer.Start();
-        Instantiate(boomEffect, transform.position, Quaternion.identity);
+        
+        if (AudioManager.instance != null)
+            AudioManager.instance.PlayAudio(boomSFX, boomSFX.length);
 
         yield return new WaitForSeconds(0.1f);
         

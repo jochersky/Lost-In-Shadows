@@ -2,15 +2,15 @@
     "sessionData": {
         "characterType": 1,
         "currentStage": "1",
-        "runSeed": 0,
+        "runSeed": -820006097,
         "runTime": 0.0,
         "enemiesSlain": 0,
         "damageTaken": 0,
         "moneyCollected": 0,
         "moneySpent": 0,
         "wishesMade": 0,
-        "lastStage": 0,
-        "savedToProfile": false
+        "lastStage": 6,
+        "savedToProfile": true
     },
     "playerData": {
         "healthAmt": 6,
@@ -27,7 +27,7 @@
             }
         ],
         "equippedSpell1": {
-            "name": "Dragon's Fury"
+            "name": ""
         },
         "equippedSpell2": {
             "name": ""
@@ -57,11 +57,11 @@
         "pyromancerSuccesses": 0,
         "houndSuccesses": 0,
         "totalEmbersDeposited": 0,
-        "totalPlayTime": 211.82284545898438,
-        "totalEnemiesSlain": 4,
-        "totalDamageTaken": 11,
-        "totalMoneyCollected": 6,
-        "totalMoneySpent": 8,
+        "totalPlayTime": 257.61248779296877,
+        "totalEnemiesSlain": 12,
+        "totalDamageTaken": 15,
+        "totalMoneyCollected": 4,
+        "totalMoneySpent": 9,
         "totalWishesMade": 0
     }
 }

@@ -129,7 +129,7 @@ public class FalseFloor : MonoBehaviour
             nonColliderTilemap.SetTile(new Vector3Int(position.x, position.y + 1), null);
         }
         // destroy tile below if there is a space below it
-        if (nonColliderTilemap.GetTile(new Vector3Int(position.x, position.y - 1)) && nonColliderTilemap.GetTile(new Vector3Int(position.x, position.y - 2)))
+        if (nonColliderTilemap.GetTile(new Vector3Int(position.x, position.y - 1)) && !colliderTilemap.GetTile(new Vector3Int(position.x, position.y - 2)))
         {
             nonColliderTilemap.SetTile(new Vector3Int(position.x, position.y - 1), null);
         }

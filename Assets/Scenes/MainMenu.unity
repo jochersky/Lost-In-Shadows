@@ -1929,6 +1929,7 @@ MonoBehaviour:
   statsSubMenuSelected: {fileID: 770015291}
   newGameScene: CharacterSelect
   tutorialScene: Tutorial
+  introScene: Intro
   skipTutorial: 0
 --- !u!114 &415035522
 MonoBehaviour:

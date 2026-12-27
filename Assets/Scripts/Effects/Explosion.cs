@@ -56,7 +56,7 @@ public class Explosion : MonoBehaviour
                     Vector3Int pos = tilemap.WorldToCell(worldPos);
                     if (tilemap.GetTile(pos))
                     {
-                        DestroyDependantTiles(pos);
+                        DestroyDependantTiles(pos, tilemap);
                         tilemap.SetTile(pos, null);
                     }
                 }
@@ -66,7 +66,7 @@ public class Explosion : MonoBehaviour
         }
     }
 
-    private void DestroyDependantTiles(Vector3Int position)
+    private void DestroyDependantTiles(Vector3Int position, Tilemap colliderMap)
     {
         // destroy tile above
         Vector3Int above = new(position.x, position.y + 1);
@@ -75,7 +75,7 @@ public class Explosion : MonoBehaviour
             nonColliderTilemap.SetTile(above, null);
         }
         // destroy tile below if there is a space below it
-        if (nonColliderTilemap.GetTile(new Vector3Int(position.x, position.y - 1)) && nonColliderTilemap.GetTile(new Vector3Int(position.x, position.y - 2)))
+        if (nonColliderTilemap.GetTile(new Vector3Int(position.x, position.y - 1)) && !colliderMap.GetTile(new Vector3Int(position.x, position.y - 2)))
         {
             nonColliderTilemap.SetTile(new Vector3Int(position.x, position.y - 1), null);
         }

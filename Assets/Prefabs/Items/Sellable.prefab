@@ -571,6 +571,8 @@ MonoBehaviour:
   count: 3
   itemConfigPath: Data/Consumables/Configs
   spellConfigPath: Data/Spells/SpellConfigs
+  chanceForSpell: 50
+  sellAudio: {fileID: 8300000, guid: 249a59876ae6e8a4e97d0b2174e75fa2, type: 3}
 --- !u!58 &252324822991949042
 CircleCollider2D:
   m_ObjectHideFlags: 0

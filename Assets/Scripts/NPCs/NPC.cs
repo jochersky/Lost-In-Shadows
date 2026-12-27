@@ -35,6 +35,7 @@ public class NPC : MonoBehaviour
     protected Player player;
     protected EventSystem _eventSystem;
     [SerializeField] private string[] activeActions;
+    [SerializeField] AudioClip talkSFX;
     // current line of dialogue in the list of lines
     int _lineIdx = 0;
     private bool _inRange = false;
@@ -105,6 +106,8 @@ public class NPC : MonoBehaviour
     {
         if (!_isTalking)
         {
+            if (AudioManager.instance != null && _dialogue_open == false)
+                AudioManager.instance.PlayAudio(talkSFX, talkSFX.length, 3f);
             _dialogue_open = true;
             InputManager.Instance.ToggleInputsBesides(activeActions, true);
             talking = StartCoroutine(AnimateText());
