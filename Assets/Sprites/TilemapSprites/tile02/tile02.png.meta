@@ -2182,6 +2182,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: tile02_90
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44440c4c84636c045b2d2016971f684e
+      internalID: -673294948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -2288,6 +2310,7 @@ TextureImporter:
       tile02_88: -620251935
       tile02_89: 1896371735
       tile02_9: 1285136080899088746
+      tile02_90: -673294948
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

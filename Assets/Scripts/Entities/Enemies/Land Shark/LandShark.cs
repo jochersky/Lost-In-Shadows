@@ -20,7 +20,9 @@ public class LandShark : MonoBehaviour
     [SerializeField] private float diveSpeed = 1f;
     private Rigidbody2D _rb;
     private Health _health;
-    
+
+    private bool _floorJustWentMissing;
+    private Vector2 _floorCheckDir = Vector2.down;
     private Vector2 _hitPoint;
     private Vector2 _prevNormal = Vector2.zero;
     private Vector2 _normal = Vector2.up;
@@ -73,6 +75,7 @@ public class LandShark : MonoBehaviour
             Normal = hit.normal;
             
             if (debug) Debug.DrawRay(hit.point, hit.normal, Color.purple, 3);
+            return;
         }
         
         // Wall missing below
@@ -86,7 +89,21 @@ public class LandShark : MonoBehaviour
             {
                 _hitPoint = hit.point;
                 Normal = hit.normal;
+                return;
             }
+        }
+        
+        // floor missing below
+        hit = Physics2D.Raycast(pos, _floorCheckDir, 1f, layerMask);
+        if (debug) Debug.DrawRay(pos, _floorCheckDir * 1f, Color.red, 3f);
+        if (!hit)
+        {
+            hit = Physics2D.Raycast(pos, _floorCheckDir, 100, layerMask);
+            if (debug) Debug.DrawRay(pos, _floorCheckDir * 100, Color.green, 3f);
+            _hitPoint = hit.point;
+            transform.position = hit.point + hit.normal * 0.5f;
+            Normal = hit.normal;
+            return;
         }
     }
 
@@ -132,6 +149,8 @@ public class LandShark : MonoBehaviour
         lowerWallCheckDir = newLowerWallCheckDir;
         Vector2 newLowerWallCheckOffset = rot * lowerWallCheckOffset;
         lowerWallCheckOffset = newLowerWallCheckOffset;
+        Vector2 newFloorCheckDir = rot * _floorCheckDir;
+        _floorCheckDir = newFloorCheckDir;
 
         _isRotating = false;
     }

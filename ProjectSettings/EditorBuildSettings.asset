@@ -37,7 +37,7 @@ EditorBuildSettings:
     guid: 3343454b4e502de42a128f7a11f10cb8
   - enabled: 1
     path: Assets/Scenes/TransitionArea1.unity
-    guid: 9e8e56b0f03758b4996ae1980c803569
+    guid: 2fe7c0ab85c2eb34db92482ac6e4a70d
   - enabled: 1
     path: Assets/Scenes/TransitionArea2.unity
     guid: e555a0f27a99e9d41a3e3ee98f4296e6
@@ -47,12 +47,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TrueEndingScene.unity
     guid: 684812c94fa8a3949b2be964f0060b84
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/PostRunStatsScene.unity
     guid: fe7b4d7149241684d91f0ea349e2636f
   - enabled: 1
     path: Assets/Scenes/Tutorial.unity
     guid: 13de5c30bf424f4469dd3d7659a15cb1
+  - enabled: 1
+    path: Assets/Scenes/TransitionArea3.unity
+    guid: f90a9c8f4b939d746a30c5dc7787dc91
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

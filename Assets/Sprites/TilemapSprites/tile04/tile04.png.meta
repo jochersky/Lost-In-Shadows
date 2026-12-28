@@ -1779,6 +1779,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: tile04_74
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9fc82afee659724bae5876e5a5102c1
+      internalID: 1388322597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -1867,6 +1889,7 @@ TextureImporter:
       tile04_71: -215242872
       tile04_72: 1887131606
       tile04_73: 2055146664
+      tile04_74: 1388322597
       tile04_8: 1548102596345660290
       tile04_9: 2526229400950836088
   mipmapLimitGroupName: 

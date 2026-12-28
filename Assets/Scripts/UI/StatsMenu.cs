@@ -11,8 +11,6 @@ public class StatsMenu : MonoBehaviour
     {
         GameSaveData profileData = data.gameSaveData;
         
-        // TODO: save these values at the end of a run
-        
         runStatsText.text = "";
         runStatsText.text += $"~ Attempted: {profileData.attemptedRuns}\n";
         runStatsText.text += "~ Successful: \n";
