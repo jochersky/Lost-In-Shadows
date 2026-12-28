@@ -94,6 +94,13 @@ public class AudioManager : MonoBehaviour
             
     }
 
+    // public void ForcePlayAudio(AudioClip audio, float duration, float volume)
+    // {
+    //     audioSource.clip = audio;
+    //     audioSource.volume = volume;
+    //     StartCoroutine(PlayAudioClip(duration));
+    // }
+
     private IEnumerator PlayAudioClip(float duration)
     {
         playingAudio = true;

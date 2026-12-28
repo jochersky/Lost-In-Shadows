@@ -146,6 +146,9 @@ MonoBehaviour:
   freezable: 0
   teleportable: 1
   speed: 12
+  impactVFX: {fileID: 7937684726262993861, guid: 82eda9ba72034b04b922c1795e39a181, type: 3}
+  castSFX: {fileID: 8300000, guid: ebd636e6930f43946b48e5e9999de11a, type: 3}
+  impactSFX: {fileID: 8300000, guid: f653131881c27b54bb091e69f1687376, type: 3}
 --- !u!212 &703598685739847293
 SpriteRenderer:
   serializedVersion: 2
