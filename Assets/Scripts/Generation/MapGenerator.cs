@@ -1,15 +1,9 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
-using NUnit.Framework;
 using Unity.Mathematics;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem.EnhancedTouch;
-using UnityEngine.LightTransport.PostProcessing;
 using UnityEngine.Tilemaps;
-using UnityEngine.UIElements;
 
 public class MapGenerator : MonoBehaviour
 {

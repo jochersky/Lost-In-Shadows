@@ -1,15 +1,8 @@
 using System;
 using System.Collections;
-using System.Data;
-using System.Runtime.CompilerServices;
-using System.Threading;
-using NUnit.Framework;
-using Unity.VisualScripting;
-using UnityEditor.Rendering.LookDev;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Controls;
 using UnityEngine.Tilemaps;
 
 [RequireComponent(typeof(Rigidbody2D))]

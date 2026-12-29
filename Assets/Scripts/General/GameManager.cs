@@ -5,12 +5,14 @@ using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.TextCore.Text;
+using UnityEngine.Tilemaps;
 
 public class GameManager : MonoBehaviour
 {
     [Header("Level References")]
     [SerializeField] private MapGenerator mapGenerator;
     [SerializeField] private EndDoor endDoor;
+    [SerializeField] private Tilemap colliderTileMap;
     [Header("Player References")]
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private GameObject baseCharacterPrefab;
@@ -71,6 +73,7 @@ public class GameManager : MonoBehaviour
     // References
     public static GameManager Instance { get; private set; }
     public EndDoor EndDoor { get { return endDoor; } }
+    public Tilemap ColliderTileMap => colliderTileMap;
     public Player Player { get; set; }
     public Health PlayerHealth => Player.Health;
     public SpellManager SpellManager { get; set; }
@@ -95,6 +98,7 @@ public class GameManager : MonoBehaviour
             equippedUI?.SubscribeToEvents();
             SubscribeToPlayerInputEvents();
             if (!tutorial) LoadPlayerStatsAndItems();
+            else Player.InitializeBars();
             ConnectStatUpdates();
         }
     }
@@ -122,7 +126,8 @@ public class GameManager : MonoBehaviour
         if (tutorial)
         {
             AssignPlayerAndReferences(debugPlayerObject);
-            SubscribeToPlayerInputEvents();
+            // InitializeBars();
+            // SubscribeToPlayerInputEvents();
 
             Player.OnStartDone += () => { PlayerComponentLoaded = true; };
             InventoryManager inventoryInstance = Player.GetComponent<InventoryManager>();
@@ -186,11 +191,6 @@ public class GameManager : MonoBehaviour
         Player = playerGO.GetComponent<Player>();
         Player.HealthBar = healthBar;
         Player.ManaBar = manaBar;
-    }
-
-    private void AddItemsToInventory()
-    {
-        
     }
     
     // handles event subscription for other scripts that need access to the player's PlayerInput input events 

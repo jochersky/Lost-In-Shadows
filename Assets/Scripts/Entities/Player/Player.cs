@@ -28,6 +28,7 @@ public class Player : MonoBehaviour
     public bool CanGetWish => _embers >= CostPerWish;
     public int HealthWishCount { get => _healthWishCount; set => _healthWishCount = value; }
     public int ManaWishCount { get => _manaWishCount; set => _manaWishCount = value; }
+    public Stats Stats => _psm.Stats;
     
     public delegate void StartDone();
     public event StartDone OnStartDone;
@@ -98,6 +99,14 @@ public class Player : MonoBehaviour
         _health.UpdateMaxHealth((int)_psm.Stats.Health);
         _spellManager.UpdateMaxMana((int)_psm.Stats.Mana);
     }
+    
+    public void InitializeBars()
+    {
+        HealthBar.InitializeBar((int)Stats.Health, (int)Stats.Health);
+        ManaBar.InitializeBar((int)Stats.Mana,(int)Stats.Mana);
+        _health.OnHealthChanged += HealthBar.UpdateValue;
+        _spellManager.OnManaChanged += ManaBar.UpdateValue;
+    }
 
     public void UpdateHealthAndMana()
     {
@@ -109,6 +118,7 @@ public class Player : MonoBehaviour
         // Connect events
         _health.OnMaxHealthChanged += max => HealthBar.UpdateMaxValue(max);
         _spellManager.OnMaxManaChanged += max => ManaBar.UpdateMaxValue(max);
+        
     }
     
     public void Save(ref PlayerSaveData saveData, ref SessionData sessionData)

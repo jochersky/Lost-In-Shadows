@@ -30,7 +30,7 @@ public class FalseFloor : MonoBehaviour
             colliderTilemap = FindAnyObjectByType<MapGenerator>().getColliderMap();
         } else
         {
-            colliderTilemap = FindAnyObjectByType<TilemapCollider2D>().GetComponent<Tilemap>();
+            colliderTilemap = GameManager.Instance.ColliderTileMap;
         }
     }
 

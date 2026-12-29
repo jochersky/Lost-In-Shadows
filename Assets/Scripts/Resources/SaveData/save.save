@@ -1,22 +1,22 @@
 {
     "sessionData": {
-        "characterType": 1,
-        "currentStage": "3",
-        "runSeed": 1187969666,
-        "runTime": 264.4453125,
-        "enemiesSlain": 2,
-        "damageTaken": 11,
+        "characterType": 0,
+        "currentStage": "",
+        "runSeed": 0,
+        "runTime": 4.377984523773193,
+        "enemiesSlain": 0,
+        "damageTaken": 0,
         "moneyCollected": 0,
         "moneySpent": 0,
         "wishesMade": 0,
         "lastStage": 6,
-        "savedToProfile": true
+        "savedToProfile": false
     },
     "playerData": {
-        "healthAmt": 0,
+        "healthAmt": 6,
         "manaAmt": 150,
         "moneyAmt": 0,
-        "emberAmt": 825,
+        "emberAmt": 100,
         "healthWishCount": 0,
         "manaWishCount": 0
     },
@@ -34,34 +34,34 @@
         },
         "consumables": [
             {
-                "name": "Rope",
+                "name": "Sol Stone",
                 "count": 5
             },
             {
-                "name": "Bomb",
+                "name": "Rope",
                 "count": 5
             }
         ],
         "equippedConsumable1": {
-            "name": "Rope",
+            "name": "Sol Stone",
             "count": 0
         },
         "equippedConsumable2": {
-            "name": "Bomb",
+            "name": "Rope",
             "count": 0
         }
     },
     "gameSaveData": {
-        "attemptedRuns": 77,
+        "attemptedRuns": 0,
         "wardenSuccesses": 0,
-        "pyromancerSuccesses": 3,
+        "pyromancerSuccesses": 0,
         "houndSuccesses": 0,
-        "totalEmbersDeposited": 41400,
-        "totalPlayTime": 2444.054443359375,
-        "totalEnemiesSlain": 82,
-        "totalDamageTaken": 264,
-        "totalMoneyCollected": 102,
-        "totalMoneySpent": 120,
-        "totalWishesMade": 6
+        "totalEmbersDeposited": 0,
+        "totalPlayTime": 0.0,
+        "totalEnemiesSlain": 0,
+        "totalDamageTaken": 0,
+        "totalMoneyCollected": 0,
+        "totalMoneySpent": 0,
+        "totalWishesMade": 0
     }
 }
