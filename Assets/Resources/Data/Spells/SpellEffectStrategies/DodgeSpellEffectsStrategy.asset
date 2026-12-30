@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: DodgeSpellEffectsStrategy
   m_EditorClassIdentifier: Assembly-CSharp::DodgeSpellEffectsStrategy
   prefab: {fileID: 1520654259017512536, guid: 928eae153f26e2049bb640dd20911d79, type: 3}
+  spellCastSFX: {fileID: 0}
   numDodgesGranted: 1

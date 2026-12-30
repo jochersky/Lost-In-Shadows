@@ -544,6 +544,8 @@ public class PlayerStateMachine : Entity
     public void InvokeDoubleJumpComplete()
     {
         OnDoubleJumpComplete?.Invoke();
+        if (AudioManager.instance != null)
+                AudioManager.instance.PlayClipAt(doubleJumpSFX, transform, 1f);
     }
 
     public void StartDodgeAndCooldown()

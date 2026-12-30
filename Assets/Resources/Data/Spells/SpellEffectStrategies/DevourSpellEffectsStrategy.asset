@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: DevourSpellEffectsStrategy
   m_EditorClassIdentifier: Assembly-CSharp::DevourSpellEffectsStrategy
   prefab: {fileID: 0}
+  spellCastSFX: {fileID: 0}
