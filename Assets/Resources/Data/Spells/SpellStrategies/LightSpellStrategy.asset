@@ -16,4 +16,4 @@ MonoBehaviour:
   prefab: {fileID: 2925046190798210206, guid: 9251c340a02cdc34e8708fea0b1f496b, type: 3}
   vignetteColor: {r: 0, g: 0, b: 0, a: 0}
   vignetteDuration: 0
-  spellCastSFX: {fileID: 0}
+  spellCastSFX: {fileID: 8300000, guid: fae578d239a011a429c5ee59275521a2, type: 3}
