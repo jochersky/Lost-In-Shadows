@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using Unity.Mathematics;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class Bomb : Consumable
 {
@@ -15,6 +16,8 @@ public class Bomb : Consumable
     [SerializeField] private ParticleSystem explosionParticles;
     [SerializeField, Range(0, 10)] private float explodeTime = 1;
     [SerializeField] TemporaryEffect explosionEffect;
+    [SerializeField] private AudioClip fuseSound;
+    [SerializeField] private AudioSource fuseAudioSource;
 
     private CountdownTimer _particleLifetimeTimer;
 
@@ -25,6 +28,10 @@ public class Bomb : Consumable
     
     private void Start()
     {
+        fuseAudioSource.clip = fuseSound;
+        fuseAudioSource.loop = true;
+        fuseAudioSource.pitch = Random.Range(0.9f, 0.95f);
+        
         if (damageFlash) damageFlash.OnDamageFlashComplete += () => damageFlash.StartFlash();
         
         _particleLifetimeTimer = new CountdownTimer(explosionRadius.main.startLifetime.constantMax);
@@ -55,12 +62,17 @@ public class Bomb : Consumable
 
     private IEnumerator InitiateExplode()
     {
+        fuseAudioSource.Play();
+        
         timer = 0f;
         while (timer < explodeTime)
         {
             timer += Time.deltaTime;
             yield return null;
         }
+
+        fuseAudioSource.Stop();
+        
         hitboxCollider.enabled = true;
         explosionCollider.enabled = true;
         

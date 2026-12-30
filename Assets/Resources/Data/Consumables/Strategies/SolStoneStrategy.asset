@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: SolStoneStrategy
   m_EditorClassIdentifier: Assembly-CSharp::ThrowableConsumableStrategy
   prefab: {fileID: 3863092854355046777, guid: 5bd541c03b1c26f4cb59346ca35ecfad, type: 3}
+  useSound: {fileID: 8300000, guid: 824d6cbc2b6333f48a3e659fc3a8e3c1, type: 3}
   horizontalThrowForce: 3
   verticalThrowForce: 2

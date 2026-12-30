@@ -10,6 +10,8 @@ public class ThrowableConsumableStrategy : ConsumableStrategy
     {
         // using spawn transform lets consumable be flipped
         GameObject inst = Instantiate(prefab, spawnTransform);
+        AudioManager.instance.PlayClipAt(useSound, spawnTransform, 1f, Random.Range(0.95f, 1.05f));
+        
         inst.transform.position = spawnPosition;
         // null so that it won't follow the player's movement 
         inst.transform.parent = null;

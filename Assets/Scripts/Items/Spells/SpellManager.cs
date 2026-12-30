@@ -50,6 +50,8 @@ public class SpellManager : MonoBehaviour
     public event MaxManaChanged OnMaxManaChanged;
     public delegate void ManaChange(int newMana);
     public event ManaChange OnManaChanged;
+    public delegate void ManaRegened();
+    public event ManaRegened OnManaRegened;
 
     public delegate void Spell1Casted(float cooldown);
     public event Spell1Casted OnSpell1Casted;
@@ -98,6 +100,8 @@ public class SpellManager : MonoBehaviour
 
     public void UpdateMana(int amount)
     {
+        if (amount > 0) OnManaRegened?.Invoke();
+        
         Mana = Mathf.Clamp(_mana + amount, 0, maxMana);
     }
 

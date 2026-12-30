@@ -326,6 +326,7 @@ MonoBehaviour:
   equidistantPositioning: 1
   distance: 0
   startingProgress: 0
+  fadeSpeed: 0.05
   frontLayer: 3
   backLayer: 1
   goToFrontPercentage: 40
@@ -1696,6 +1697,9 @@ MonoBehaviour:
   playerTorch: {fileID: 4005721168106876118}
   embersForWish: 100
   emberCostIncrease: 50
+  healSound: {fileID: 8300000, guid: c02d15ac585b5e644936009984a3c365, type: 3}
+  manaSound: {fileID: 8300000, guid: af498f13e02e6c24cbb393e8cf2ea0c4, type: 3}
+  moneySound: {fileID: 8300000, guid: fe65dfae235fd0248be7b91a37859c79, type: 3}
 --- !u!114 &1389070659067755822
 MonoBehaviour:
   m_ObjectHideFlags: 0

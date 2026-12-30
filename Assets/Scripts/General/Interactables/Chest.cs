@@ -10,6 +10,9 @@ public class Chest : MonoBehaviour, IInteractable
     [SerializeField] private Transform itemFrameTransform;
     [SerializeField] private SpriteRenderer outline;
     [SerializeField] bool randomSpell = false;
+    [Header("Other")] 
+    [SerializeField] private AudioClip openingSound;
+    [SerializeField] private AudioClip collectSound;
     
     private Animator _animator;
     private BoxCollider2D _boxCollider2D;
@@ -64,6 +67,12 @@ public class Chest : MonoBehaviour, IInteractable
             _itemFramePrefabInstance.SetActive(false);
             _itemTaken = true;
             outline.enabled = false;
+            AudioManager.instance.PlayClipAt(collectSound, transform, 1, Random.Range(0.8f, 1f));
+        }
+
+        if (!_chestOpened)
+        {
+            AudioManager.instance.PlayClipAt(openingSound, transform, 1, Random.Range(0.7f, 0.9f));
         }
         
         // only let item be added with extra button press

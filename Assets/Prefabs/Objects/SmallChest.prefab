@@ -301,6 +301,8 @@ MonoBehaviour:
   itemFrameTransform: {fileID: 2092379524208870279}
   outline: {fileID: 6671383170070006614}
   randomSpell: 0
+  openingSound: {fileID: 8300000, guid: ec20deb5c95670543990e8162f50e148, type: 3}
+  collectSound: {fileID: 8300000, guid: c80b70f2e82f3754f8020707ce22eab8, type: 3}
 --- !u!1 &7254057201699808551
 GameObject:
   m_ObjectHideFlags: 0

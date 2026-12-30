@@ -4,6 +4,7 @@ using UnityEngine;
 public class ConsumableStrategy : ScriptableObject
 {
     public GameObject prefab;
+    public AudioClip useSound;
 
     public virtual void UseConsumable(Transform spawnTransform, Vector3 spawnPosition)
     {

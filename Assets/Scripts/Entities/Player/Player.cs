@@ -1,9 +1,4 @@
-using System;
-using Unity.VectorGraphics;
-using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.Serialization;
 
 public class Player : MonoBehaviour
 {
@@ -19,6 +14,10 @@ public class Player : MonoBehaviour
     [Header("Player Stats")]
     [SerializeField] private int embersForWish;
     [SerializeField] private int emberCostIncrease = 50;
+    [Header("SFX")] 
+    [SerializeField] private AudioClip healSound;
+    [SerializeField] private AudioClip manaSound;
+    [SerializeField] private AudioClip moneySound;
 
     public HUDBar HealthBar { get; set; }
     public HUDBar ManaBar { get; set; }
@@ -118,7 +117,12 @@ public class Player : MonoBehaviour
         // Connect events
         _health.OnMaxHealthChanged += max => HealthBar.UpdateMaxValue(max);
         _spellManager.OnMaxManaChanged += max => ManaBar.UpdateMaxValue(max);
-        
+        _health.OnHealed += () => AudioManager.instance.PlayClipAt(healSound, transform, 1, Random.Range(0.8f, 1f));
+        _spellManager.OnManaRegened += () => AudioManager.instance.PlayClipAt(manaSound, transform, 1, Random.Range(0.8f, 1f));
+        InventoryManager.Instance.OnMoneyUpdated += (amt) =>
+        {
+            if (amt > 0) AudioManager.instance.PlayClipAt(moneySound, transform, 1, Random.Range(0.8f, 1f));
+        };
     }
     
     public void Save(ref PlayerSaveData saveData, ref SessionData sessionData)

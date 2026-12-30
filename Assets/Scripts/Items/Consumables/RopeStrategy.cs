@@ -45,6 +45,7 @@ public class RopeStrategy : PlaceableConsumableStrategy
         _interactHits.Clear();
 
         GameObject inst = Instantiate(prefab, spawnTransform);
+        AudioManager.instance.PlayClipAt(useSound, spawnTransform, 1f, Random.Range(0.95f, 1.05f));
         inst.transform.position = spawnPosition;
         inst.transform.parent = null;
 

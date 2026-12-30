@@ -13,3 +13,6 @@ MonoBehaviour:
   m_Name: BombStrategy
   m_EditorClassIdentifier: Assembly-CSharp::ThrowableConsumableStrategy
   prefab: {fileID: 6415621097088706008, guid: 4fca7f1e70ac3564caeeb5f7bf24a375, type: 3}
+  useSound: {fileID: 8300000, guid: 824d6cbc2b6333f48a3e659fc3a8e3c1, type: 3}
+  horizontalThrowForce: 15
+  verticalThrowForce: 2

@@ -26,6 +26,8 @@ public class ConsumableManager : MonoBehaviour
 
     private void Start()
     {
+        if (!consumableParentTransform) consumableParentTransform = FindFirstObjectByType<GameManager>().transform;
+            
         _psm = GetComponent<PlayerStateMachine>();
         _layerMask = LayerMask.GetMask("Environment");
     }
@@ -133,7 +135,7 @@ public class ConsumableManager : MonoBehaviour
         else if (_equippedConsumable.type == ConsumableType.Placeable)
         {
             if (placeAtCenter || _equippedConsumable.snapToGrid) consumedItem = strategy.UsePlaceableConsumable(_psm.transform, _psm.transform.position);
-            else strategy.UsePlaceableConsumable(consumableParentTransform, consumableSpawnTransform.position);
+            else strategy.UsePlaceableConsumable(consumableSpawnTransform, consumableSpawnTransform.position);
         }
         else if (_equippedConsumable.type == ConsumableType.Throwable)
         {

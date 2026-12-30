@@ -42,6 +42,8 @@ public class Health : MonoBehaviour
     public event Death OnDeath;
     public delegate void Destroyed();
     public event Destroyed OnDestroyed;
+    public delegate void Healed();
+    public event Healed OnHealed;
     
     private void Awake()
     {
@@ -103,6 +105,7 @@ public class Health : MonoBehaviour
         _currentHealth = Mathf.Clamp(_currentHealth + healAmt, 0, maxHealth);
         
         OnHealthChanged?.Invoke(_currentHealth);
+        OnHealed?.Invoke();
     }
 
     public void ActivateInvulnerability()

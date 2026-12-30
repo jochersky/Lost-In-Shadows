@@ -13,14 +13,9 @@ MonoBehaviour:
   m_Name: LongRopeStrategy
   m_EditorClassIdentifier: Assembly-CSharp::RopeStrategy
   prefab: {fileID: 1273978203993603500, guid: c19444dc5cf344c46b261a6908193c18, type: 3}
-  environmentLayer:
+  useSound: {fileID: 8300000, guid: 50f5e3f1e8e77dd4da2a133a99187cd0, type: 3}
+  interactLayer:
     serializedVersion: 2
-    m_Bits: 64
-  maxHeight: 10
-  yMaxMargin: 0.5
-  yMinMargin: 0.75
-  topSprite: {fileID: 8662384261516989540, guid: 036380db571df32489dba6df13ee9654, type: 3}
-  topEndSprite: {fileID: -101285690, guid: 036380db571df32489dba6df13ee9654, type: 3}
-  midSprite: {fileID: 973116412, guid: 036380db571df32489dba6df13ee9654, type: 3}
-  botSprite: {fileID: 1847636002, guid: 036380db571df32489dba6df13ee9654, type: 3}
+    m_Bits: 0
+  overlapWidth: 2
   debug: 0

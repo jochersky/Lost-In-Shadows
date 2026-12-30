@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: DrillBombStrategy
   m_EditorClassIdentifier: Assembly-CSharp::PlaceableConsumableStrategy
   prefab: {fileID: 7507962092963945484, guid: 45106a8793d712243a7fa4fe0f14a39c, type: 3}
+  useSound: {fileID: 8300000, guid: 824d6cbc2b6333f48a3e659fc3a8e3c1, type: 3}
