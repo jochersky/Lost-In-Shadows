@@ -176,7 +176,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 4184d46c5be5e3d499621870e9c66f7a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -219,6 +219,7 @@ MonoBehaviour:
   activeActions:
   - Interact
   - Move
+  talkSFX: {fileID: 8300000, guid: 90a6a4b51d4ad564ca0f4bbeb357305b, type: 3}
   greetingLines:
   - Hey there, hotshot. Care to roll the dice?
   declineLines:
@@ -247,6 +248,14 @@ MonoBehaviour:
   wager5: Wager $5
   wager10: Wager $10
   teleportDelay: 1.75
+  fiveKindSFX: {fileID: 8300000, guid: d3f6272f29a09c6479f81e2bfce137f0, type: 3}
+  fourKindSFX: {fileID: 8300000, guid: e4e549abb9cdf244288302a68b850bfc, type: 3}
+  threeKindSFX: {fileID: 8300000, guid: db37717b4d4adb9478bcc53acb63f1f9, type: 3}
+  twoPairSFX: {fileID: 8300000, guid: 49094021961be6142b73792b0c3afd3b, type: 3}
+  onePairSFX: {fileID: 8300000, guid: 6c5455faf7200e44e976250852b90e14, type: 3}
+  fullHouseSFX: {fileID: 8300000, guid: 956c9af55ce18cb4385a5d1a8f47ca09, type: 3}
+  straightSFX: {fileID: 8300000, guid: b0d643c9fdf0d49478892549ca8ebcd2, type: 3}
+  bustSFX: {fileID: 8300000, guid: 06bc7c0748f36ca43b9c7a10b9a5e7ac, type: 3}
   exitLocation: {x: 0, y: 0}
 --- !u!58 &5571677412062376373
 CircleCollider2D:

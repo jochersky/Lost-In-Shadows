@@ -35,10 +35,12 @@ public class NPC : MonoBehaviour
     protected Player player;
     protected EventSystem _eventSystem;
     [SerializeField] private string[] activeActions;
+    [SerializeField] AudioClip talkSFX;
     // current line of dialogue in the list of lines
     int _lineIdx = 0;
     private bool _inRange = false;
     private bool _isTalking = false;
+    private bool _dialogue_open = false;
     private PlayerInput _input;
     private Coroutine talking;
     private const float FORWARD = 0.0f;
@@ -104,6 +106,9 @@ public class NPC : MonoBehaviour
     {
         if (!_isTalking)
         {
+            if (AudioManager.instance != null && _dialogue_open == false)
+                AudioManager.instance.PlayAudio(talkSFX, talkSFX.length, 3f);
+            _dialogue_open = true;
             InputManager.Instance.ToggleInputsBesides(activeActions, true);
             talking = StartCoroutine(AnimateText());
         }
@@ -173,7 +178,12 @@ public class NPC : MonoBehaviour
             _inRange = false;
             outline.enabled = false;
             text.text = string.Empty;
-            CloseDialogue();
+            if (_dialogue_open)
+            {
+                _dialogue_open = false;
+                CloseDialogue();
+            }
+            
             if (talking != null)
             {
                 StopCoroutine(talking);

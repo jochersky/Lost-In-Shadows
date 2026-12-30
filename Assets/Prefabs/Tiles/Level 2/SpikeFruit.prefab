@@ -114,6 +114,8 @@ MonoBehaviour:
   isCollider: 0
   spike: {fileID: 1025555446283719436, guid: 6ea962f97a216204397c1d6effb71ef9, type: 3}
   rb: {fileID: 8722985402832975373}
+  boxCollider: {fileID: 7914092648601600764}
+  splatSFX: {fileID: 8300000, guid: 2e54c13cf0d0c9a46b1c4b82ab346cf6, type: 3}
   burstEffect: {fileID: 2496577900146846488, guid: c16a18501c0dd8d409fec2cccc674649, type: 3}
   fallingSpeed: 1
   spikeSpawnVerticalOffset: 0.1
@@ -160,7 +162,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 12023
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2

@@ -44,6 +44,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeBreak
       objectReference: {fileID: 0}
+    - target: {fileID: 7937684726262993861, guid: bd96a9c745a72ef4ba08691cfc312303, type: 3}
+      propertyPath: sfx
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 8877981298328370511, guid: bd96a9c745a72ef4ba08691cfc312303, type: 3}
       propertyPath: m_Resource
       value: 

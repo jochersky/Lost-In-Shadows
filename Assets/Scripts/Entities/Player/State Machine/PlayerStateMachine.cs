@@ -41,11 +41,13 @@ public class PlayerStateMachine : Entity
     [SerializeField] private Vector2 jumpCheckSize = new Vector2(1f, 0.25f);
     [SerializeField] private float justJumpedGracePeriod = 0.05f;
     [SerializeField] private float coyoteJumpTimer = 0.1f;
+    [SerializeField] AudioClip doubleJumpSFX;
     
     [Header("Dodge")]
     [SerializeField] private float maxDodgeSpeed = 20f;
     [SerializeField] private float dodgeDuration = 0.2f;
     [SerializeField] private float dodgeCooldown = 0.4f;
+    [SerializeField] AudioClip dodgeSFX;
     
     [Header("Airborne")]
     [SerializeField] private float maxAirborneMoveSpeed = 1f;
@@ -542,6 +544,8 @@ public class PlayerStateMachine : Entity
     public void InvokeDoubleJumpComplete()
     {
         OnDoubleJumpComplete?.Invoke();
+        if (AudioManager.instance != null)
+                AudioManager.instance.PlayClipAt(doubleJumpSFX, transform, 1f);
     }
 
     public void StartDodgeAndCooldown()
@@ -554,6 +558,10 @@ public class PlayerStateMachine : Entity
         _canDodge = false;
         _dodgeInCooldown = true;
         _dodging = true;
+
+        // play dodge SFX
+        if (AudioManager.instance != null)
+                AudioManager.instance.PlayClipAt(dodgeSFX, transform, 1f);
         
         // apply dodge movement
         _horizontalMovement = _previousDirection.x * maxDodgeSpeed;

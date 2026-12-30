@@ -796,7 +796,7 @@ GameObject:
   - component: {fileID: 688837003396626082}
   - component: {fileID: 3059021496569035490}
   - component: {fileID: 1407518287051957407}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: StaffSprite
   m_TagString: Hitbox
   m_Icon: {fileID: 0}
@@ -1729,9 +1729,11 @@ MonoBehaviour:
   jumpCheckSize: {x: 0.54, y: 0.06}
   justJumpedGracePeriod: 0.05
   coyoteJumpTimer: 0.1
+  doubleJumpSFX: {fileID: 8300000, guid: 8e5af1549b2129a45938d704ff5e977e, type: 3}
   maxDodgeSpeed: 15
   dodgeDuration: 0.2
   dodgeCooldown: 1.5
+  dodgeSFX: {fileID: 8300000, guid: ce99e43434fb8a542afc3ac54436f71a, type: 3}
   maxAirborneMoveSpeed: 8
   baseGravity: 3
   maxFallSpeed: 18

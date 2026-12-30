@@ -32,6 +32,10 @@ PrefabInstance:
       propertyPath: color.r
       value: 0.36862746
       objectReference: {fileID: 0}
+    - target: {fileID: 7316081026375825453, guid: 3bdec0d7a02cbfc49b32eb3888e14d25, type: 3}
+      propertyPath: munchSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 7a03c65e10093ad459a0031f28a61908, type: 3}
     - target: {fileID: 8569152164329396093, guid: 3bdec0d7a02cbfc49b32eb3888e14d25, type: 3}
       propertyPath: m_Color.b
       value: 0.09411763

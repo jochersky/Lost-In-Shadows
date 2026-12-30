@@ -47,6 +47,7 @@ MonoBehaviour:
   mapDimensions: 10
   roomDimensions: 8
   level: 1
+  seed: 0
   tilemapPrefab: {fileID: 4810154845123462041, guid: 8d3b4eb85d948bd44b5b79778c121f29, type: 3}
   guaranteeSquareColor:
     serializedVersion: 2
@@ -69,9 +70,12 @@ MonoBehaviour:
   spikeOrSpaceColor:
     serializedVersion: 2
     rgba: 4287138024
-  falseFloorColor:
+  falseFloorColorH:
     serializedVersion: 2
     rgba: 4294466048
+  falseFloorColorV:
+    serializedVersion: 2
+    rgba: 4294443064
   flamethrowerColor:
     serializedVersion: 2
     rgba: 4278210559
@@ -108,3 +112,4 @@ MonoBehaviour:
   levelData: {fileID: 0}
   player: {fileID: 0}
   startingPositionOffset: 0.5
+  safeSpotsRadius: 4

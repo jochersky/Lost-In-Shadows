@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FeatheryDiveSpellStrategy
   damage: 0
   prefab: {fileID: 0}
+  vignetteColor: {r: 0, g: 0, b: 0, a: 0}
+  vignetteDuration: 0
+  spellCastSFX: {fileID: 8300000, guid: 10fe3b9d0c93b14448946bc2c5e8fe96, type: 3}
   operatorType: 1
   gravityFactor: 0.2
   duration: 10

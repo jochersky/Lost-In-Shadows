@@ -24,6 +24,8 @@ public class ReverseFootstepsSpellStrategy : SpellStrategy
     {
         if (_storedPosition == Vector2.zero)
         {
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlayClipAt(spellCastSFX, spawnTransform, 1f);
             _storedPosition = spawnPosition;
             _marker = Instantiate(prefab, spawnTransform);
             _marker.transform.position = spawnPosition;

@@ -25,7 +25,8 @@ public class MapGenerator : MonoBehaviour
     [SerializeField] Color32 entryExitColor;
     [SerializeField] Color32 spikeOrBlockColor;
     [SerializeField] Color32 spikeOrSpaceColor;
-    [SerializeField] Color32 falseFloorColor; 
+    [SerializeField] Color32 falseFloorColorH; 
+    [SerializeField] Color32 falseFloorColorV; 
     [SerializeField] Color32 flamethrowerColor;
     [SerializeField] Color32 decorationColor;
     [SerializeField] Color32 torchColor;
@@ -66,6 +67,7 @@ public class MapGenerator : MonoBehaviour
     List<(int x, int y)> emptyFloorSpaces = new();
     List<(int x, int y)> emptyCeilingSpaces = new();
     private Vector2Int exitRoomOffsets;
+    private Vector2Int entryRoomOffsets;
 
     int entranceCol;
     int exitCol;
@@ -75,7 +77,10 @@ public class MapGenerator : MonoBehaviour
     [SerializeField] float startingPositionOffset;
     Vector2 startingPosition;
     bool startingPositionAssigned = false;
+    [SerializeField] int safeSpotsRadius = 4;
+    List<Vector2Int> safeSpots = new();
     public Vector2 ExitPosition {get; private set;}
+    public Vector3Int exitCoords;
 
     int numChestRooms = 3;
     List<(int x, int y)> specialRoomCoords = new();
@@ -132,6 +137,13 @@ public class MapGenerator : MonoBehaviour
     {
         return colliderTilemap;
     }
+
+    public Tilemap getNonColliderMap()
+    {
+        return nonColliderTilemap;
+    }
+
+
     void Awake()
     {
         // Seems to be an issue with loading outside of specified folder; need to look into it
@@ -212,12 +224,12 @@ public class MapGenerator : MonoBehaviour
             foundExit = Pathfind();
         }
         AgeMap();
-        //DebugPrintMap();
+        DebugPrintMap();
         PlaceSpecialRooms();
         Debug.Log("Generation complete!");
 
         // Potentially print array here for debugging porpoises
-        // DebugPrintMap();
+        DebugPrintMap();
     }
 
     private bool Pathfind()
@@ -228,10 +240,12 @@ public class MapGenerator : MonoBehaviour
         if (direction == 1 || direction == 2)
         {
             // if left is not the edge of the map AND we haven't been there yet, we are good
-            if (col - 1 >= 0 && map[row, col-1].roomStyle == ROOM_STYLE.UNSPECIFIED)
+            if (col - 1 >= 0 && map[row, col-1].CalculateRoomStyle() == ROOM_STYLE.UNSPECIFIED)
             {
                 LabelRoomNum(MOVING_TO.LEFT);
                 col -= 1;
+                // label next room so that it connects to this one
+                LabelRoomNum(MOVING_TO.RIGHT);
                 return false;
             }
             // if left is an edge or already visited, we fall through and go down (lol)
@@ -239,10 +253,12 @@ public class MapGenerator : MonoBehaviour
         if (direction == 3 || direction == 4)
         {
             // if right is not the edge of the map AND we haven't been there yet, we are good
-            if (col + 1 < map.GetLength(0) && map[row, col+1].roomStyle == ROOM_STYLE.UNSPECIFIED)
+            if (col + 1 < map.GetLength(0) && map[row, col+1].CalculateRoomStyle() == ROOM_STYLE.UNSPECIFIED)
             {
                 LabelRoomNum(MOVING_TO.RIGHT);
                 col += 1;
+                // label next room so that it connects to this one
+                LabelRoomNum(MOVING_TO.LEFT);
                 return false;
             }
             // fall through (aaaaaahhh)
@@ -261,6 +277,8 @@ public class MapGenerator : MonoBehaviour
           // standard case, actually move down a floor
           LabelRoomNum(MOVING_TO.BELOW);
           row += 1;
+          // label next room so that it connects to this one
+          LabelRoomNum(MOVING_TO.UP);
           return false;  
         }
     }
@@ -364,7 +382,7 @@ public class MapGenerator : MonoBehaviour
         {
             for (int col = 0; col < map.GetLength(1); col++)
             {
-                if (map[row, col].roomStyle == ROOM_STYLE.UNSPECIFIED)
+                if (map[row, col].CalculateRoomStyle() == ROOM_STYLE.UNSPECIFIED)
                 {
                     unlabeled_rooms.Add(new Vector2Int(row, col));
                 }
@@ -382,7 +400,7 @@ public class MapGenerator : MonoBehaviour
         {
             for (int col = 0; col < map.GetLength(1); col++)
             {
-                if (map[row, col].roomStyle != ROOM_STYLE.UNSPECIFIED)
+                if (map[row, col].CalculateRoomStyle() != ROOM_STYLE.UNSPECIFIED)
                 {
                     labeled_rooms.Add(new Vector2Int(row, col));
                 }
@@ -408,7 +426,7 @@ public class MapGenerator : MonoBehaviour
         if (direction == 0)
         {
             // if up is off the map or already a part of path, remove direction and retry
-            if (row - 1 < 0 || map[row - 1, col].roomStyle != ROOM_STYLE.UNSPECIFIED)
+            if (row - 1 < 0 || map[row - 1, col].CalculateRoomStyle() != ROOM_STYLE.UNSPECIFIED)
             {
                 directions.RemoveAt(random_index);
                 return ConnectedPathfind(directions, out coordinates);
@@ -425,7 +443,7 @@ public class MapGenerator : MonoBehaviour
         else if (direction == 2)
         {
             // if below is off the map or already a part of this path, remove direction and retry
-            if (row + 1 >= mapDimensions || map[row + 1, col].roomStyle != ROOM_STYLE.UNSPECIFIED)
+            if (row + 1 >= mapDimensions || map[row + 1, col].CalculateRoomStyle() != ROOM_STYLE.UNSPECIFIED)
             {
                 directions.RemoveAt(random_index);
                 return ConnectedPathfind(directions, out coordinates);
@@ -442,7 +460,7 @@ public class MapGenerator : MonoBehaviour
         else if (direction == 1)
         {
             // if right is off the map or already a part of this path, remove direction and retry
-            if (col + 1 >= mapDimensions || map[row, col + 1].roomStyle != ROOM_STYLE.UNSPECIFIED)
+            if (col + 1 >= mapDimensions || map[row, col + 1].CalculateRoomStyle() != ROOM_STYLE.UNSPECIFIED)
             {
                 directions.RemoveAt(random_index);
                 return ConnectedPathfind(directions, out coordinates);
@@ -459,7 +477,7 @@ public class MapGenerator : MonoBehaviour
         else if (direction == 3)
         {
             // if left is off the map or already a part of this path, remove direction and retry
-            if (col - 1 < 0 || map[row, col - 1].roomStyle != ROOM_STYLE.UNSPECIFIED)
+            if (col - 1 < 0 || map[row, col - 1].CalculateRoomStyle() != ROOM_STYLE.UNSPECIFIED)
             {
                 directions.RemoveAt(random_index);
                 return ConnectedPathfind(directions, out coordinates);
@@ -488,93 +506,108 @@ public class MapGenerator : MonoBehaviour
     // Room type 4 has exits on the left, right, top, and bottom
     private void LabelRoomNum(MOVING_TO direction)
     {
-        // ensure that the room is labeled as recent so that it is known to be part of the current path
-        //map[row, col].recent = true;
-        // if we are moving up, then we are either type 3 or 4
-        if (direction == MOVING_TO.UP)
+        switch(direction)
         {
-            // nothing below us
-            if (row + 1 >= mapDimensions)
-            {
-                map[row, col].roomStyle = ROOM_STYLE.TOP_LEFT_RIGHT;
-                return;
-            }
-            MapRoom room = map[row + 1, col];
-            // if below us is offscreen, or a room of type 0, 1 or 2, then we are 3
-            if (room.roomStyle == ROOM_STYLE.UNSPECIFIED || room.roomStyle == ROOM_STYLE.LEFT_RIGHT || room.roomStyle == ROOM_STYLE.BOTTOM_LEFT_RIGHT)
-            {
-                map[row, col].roomStyle = ROOM_STYLE.TOP_LEFT_RIGHT;
-            } else
-            {
-                map[row, col].roomStyle = ROOM_STYLE.CROSS;
-            }
+            case MOVING_TO.UP: map[row, col].upper = true; break;
+            case MOVING_TO.LEFT: map[row, col].leftRight = true; break;
+            case MOVING_TO.RIGHT: map[row, col].leftRight = true; break;
+            case MOVING_TO.BELOW: map[row, col].lower = true; break;
         }
-        // if we are moving left or right, then we are either 1, 2 or 3.
-        // if the room above us is offscreen, or is of type 0, 1, or 3, then we are type 1 or 2.
-        //  if the room below is type 3 or 4, we are type 2, otherwise type 1
-        // otherwise the room above us is type 2 or 4 which means we need a top exit and are type 3.
-        if (direction == MOVING_TO.LEFT || direction == MOVING_TO.RIGHT)
-        {
-            MapRoom room;
-            // nothing above us
-            if (row - 1 < 0)
-            {
-                // check below. Shouldn't need to bounds check
-                room = map[row + 1, col];
-                // connection below, we are type 2
-                if (room.roomStyle == ROOM_STYLE.TOP_LEFT_RIGHT || room.roomStyle == ROOM_STYLE.CROSS)
-                {
-                    map[row, col].roomStyle = ROOM_STYLE.BOTTOM_LEFT_RIGHT;
-                } else
-                {
-                    map[row, col].roomStyle = ROOM_STYLE.LEFT_RIGHT;
-                }
-                return;
-            }
-            // there is a room above
-            room = map[row - 1, col];
-            if (room.roomStyle == ROOM_STYLE.UNSPECIFIED  || room.roomStyle == ROOM_STYLE.LEFT_RIGHT || room.roomStyle == ROOM_STYLE.TOP_LEFT_RIGHT)
-            {
-                if (row + 1 >= mapDimensions)
-                {
-                    map[row, col].roomStyle = ROOM_STYLE.LEFT_RIGHT;
-                } else
-                {
-                    room = map[row + 1, col];
-                    if (room.roomStyle == ROOM_STYLE.TOP_LEFT_RIGHT || room.roomStyle == ROOM_STYLE.CROSS)
-                    {
-                        map[row, col].roomStyle = ROOM_STYLE.BOTTOM_LEFT_RIGHT;
-                    } else
-                    {
-                        map[row, col].roomStyle = ROOM_STYLE.LEFT_RIGHT;
-                    }
-                }
-                
-            } else
-            {
-                map[row, col].roomStyle = ROOM_STYLE.TOP_LEFT_RIGHT;
-            }
 
-        }
-        // otherwise, we are moving down
-        // if the room above us is offscreen, or is of type 0, 1, or 3, then we are type 2.
-        // otherwise the room above us is type 2 or 4 which means we need a top exit and are type 4.
-        else
-        {
-            if (row - 1 < 0)
-            {
-                map[row, col].roomStyle = ROOM_STYLE.BOTTOM_LEFT_RIGHT;
-                return;
-            }
-            MapRoom room = map[row - 1, col];
-            if (room.roomStyle == ROOM_STYLE.UNSPECIFIED || room.roomStyle == ROOM_STYLE.LEFT_RIGHT || room.roomStyle == ROOM_STYLE.TOP_LEFT_RIGHT)
-            {
-                map[row, col].roomStyle = ROOM_STYLE.BOTTOM_LEFT_RIGHT;
-            } else
-            {
-                map[row, col].roomStyle = ROOM_STYLE.CROSS;
-            }
-        }
+
+        // // ensure that the room is labeled as recent so that it is known to be part of the current path
+        // //map[row, col].recent = true;
+        // // if we are moving up, then we are either type 3 or 4
+        // if (direction == MOVING_TO.UP)
+        // {
+        //     map[row, col].upper = true;
+        //     // // nothing below us
+        //     // if (row + 1 >= mapDimensions)
+        //     // {
+        //     //     map[row, col].roomStyle = ROOM_STYLE.TOP_LEFT_RIGHT;
+        //     //     return;
+        //     // }
+        //     // MapRoom room = map[row + 1, col];
+        //     // ROOM_STYLE roomStyle = room.CalculateRoomStyle();
+        //     // // if below us is offscreen, or a room of type 0, 1 or 2, then we are 3
+        //     // if (roomStyle == ROOM_STYLE.UNSPECIFIED || roomStyle == ROOM_STYLE.LEFT_RIGHT || roomStyle == ROOM_STYLE.BOTTOM_LEFT_RIGHT)
+        //     // {
+        //     //     map[row, col].roomStyle = ROOM_STYLE.TOP_LEFT_RIGHT;
+        //     // } else
+        //     // {
+        //     //     map[row, col].roomStyle = ROOM_STYLE.CROSS;
+        //     // }
+        // }
+        // // if we are moving left or right, then we are either 1, 2 or 3.
+        // // if the room above us is offscreen, or is of type 0, 1, or 3, then we are type 1 or 2.
+        // //  if the room below is type 3 or 4, we are type 2, otherwise type 1
+        // // otherwise the room above us is type 2 or 4 which means we need a top exit and are type 3.
+        // if (direction == MOVING_TO.LEFT || direction == MOVING_TO.RIGHT)
+        // {
+        //     map[row, col].leftRight = true;
+        //     // MapRoom room;
+        //     // // nothing above us
+        //     // if (row - 1 < 0)
+        //     // {
+        //     //     // check below. Shouldn't need to bounds check
+        //     //     room = map[row + 1, col];
+        //     //     ROOM_STYLE roomStyle = room.CalculateRoomStyle();
+        //     //     // connection below, we are type 2
+        //     //     if (roomStyle == ROOM_STYLE.TOP_LEFT_RIGHT || roomStyle == ROOM_STYLE.CROSS)
+        //     //     {
+        //     //         map[row, col].roomStyle = ROOM_STYLE.BOTTOM_LEFT_RIGHT;
+        //     //     } else
+        //     //     {
+        //     //         map[row, col].roomStyle = ROOM_STYLE.LEFT_RIGHT;
+        //     //     }
+        //     //     return;
+        //     // }
+        //     // // there is a room above
+        //     // room = map[row - 1, col];
+        //     // ROOM_STYLE roomStyle = room.CalculateRoomStyle();
+        //     // if (roomStyle == ROOM_STYLE.UNSPECIFIED  || roomStyle == ROOM_STYLE.LEFT_RIGHT || roomStyle == ROOM_STYLE.TOP_LEFT_RIGHT)
+        //     // {
+        //     //     if (row + 1 >= mapDimensions)
+        //     //     {
+        //     //         map[row, col].roomStyle = ROOM_STYLE.LEFT_RIGHT;
+        //     //     } else
+        //     //     {
+        //     //         room = map[row + 1, col];
+        //     //         if (roomStyle == ROOM_STYLE.TOP_LEFT_RIGHT || roomStyle == ROOM_STYLE.CROSS)
+        //     //         {
+        //     //             map[row, col].roomStyle = ROOM_STYLE.BOTTOM_LEFT_RIGHT;
+        //     //         } else
+        //     //         {
+        //     //             map[row, col].roomStyle = ROOM_STYLE.LEFT_RIGHT;
+        //     //         }
+        //     //     }
+                
+        //     // } else
+        //     // {
+        //     //     map[row, col].roomStyle = ROOM_STYLE.TOP_LEFT_RIGHT;
+        //     // }
+
+        // }
+        // // otherwise, we are moving down
+        // // if the room above us is offscreen, or is of type 0, 1, or 3, then we are type 2.
+        // // otherwise the room above us is type 2 or 4 which means we need a top exit and are type 4.
+        // else
+        // {
+        //     if (row - 1 < 0)
+        //     {
+        //         map[row, col].roomStyle = ROOM_STYLE.BOTTOM_LEFT_RIGHT;
+        //         return;
+        //     }
+        //     MapRoom room = map[row - 1, col];
+        //     ROOM_STYLE roomStyle = room.CalculateRoomStyle();
+        //     if (roomStyle == ROOM_STYLE.UNSPECIFIED || roomStyle == ROOM_STYLE.LEFT_RIGHT || roomStyle == ROOM_STYLE.TOP_LEFT_RIGHT)
+        //     {
+        //         map[row, col].roomStyle = ROOM_STYLE.BOTTOM_LEFT_RIGHT;
+        //     } else
+        //     {
+        //         map[row, col].roomStyle = ROOM_STYLE.CROSS;
+        //     }
+        // }
     }
 
     // scans map and removes the recent status from all rooms
@@ -623,7 +656,7 @@ public class MapGenerator : MonoBehaviour
                         InstantiateRoom(roomArray, x, y, room.roomQuality, room.NPCIdx);
                     } else
                     {
-                        ROOM_STYLE roomNum = room.roomStyle;
+                        ROOM_STYLE roomNum = room.CalculateRoomStyle();
                         switch (roomNum)
                         {
                             case ROOM_STYLE.LEFT_RIGHT: InstantiateRoom(room1s, x, y, room.roomQuality, -1); break;
@@ -723,9 +756,12 @@ public class MapGenerator : MonoBehaviour
                 } else if (color.Equals(spikeOrSpaceColor))
                 {
                     roomProbs[row * roomDimensions + col] = -25;
-                } else if (color.Equals(falseFloorColor))
+                } else if (color.Equals(falseFloorColorH))
                 {
                     roomProbs[row * roomDimensions + col] = -88;
+                } else if (color.Equals(falseFloorColorV))
+                {
+                    roomProbs[row * roomDimensions + col] = -89;
                 } else if (color.Equals(flamethrowerColor))
                 {
                     roomProbs[row * roomDimensions + col] = -55;
@@ -793,11 +829,20 @@ public class MapGenerator : MonoBehaviour
                     {
                         nonColliderTilemap.SetTile(new Vector3Int(xCoord, yCoord, 0), entryDoor);
                         startingPosition = new Vector2(xCoord + startingPositionOffset, yCoord + startingPositionOffset);
+                        entryRoomOffsets = new(xOffset, yOffset);
                         startingPositionAssigned = true;
+                        for (int safeRow = -safeSpotsRadius; safeRow < safeSpotsRadius + 1; safeRow++)
+                        {
+                            for (int safeCol = -safeSpotsRadius; safeCol < safeSpotsRadius + 1; safeCol++)
+                            {
+                                safeSpots.Add(new Vector2Int(xCoord - safeCol, yCoord - safeRow));
+                            }
+                        }
                     } else
                     {
                         nonColliderTilemap.SetTile(new Vector3Int(xCoord, yCoord, 0), levelData.exitDoor);
                         exitRoomOffsets = new(xOffset, yOffset);
+                        exitCoords = new Vector3Int(xCoord, yCoord);
                         ExitPosition = new Vector2(xCoord + startingPositionOffset, yCoord + startingPositionOffset);
                     }
                 }
@@ -856,7 +901,11 @@ public class MapGenerator : MonoBehaviour
                 // check for special value indicating false floor
                 else if (roomProbability == -88)
                 {
-                    colliderTilemap.SetTile(new Vector3Int(xCoord, yCoord, 0), levelData.falseFloor);
+                    colliderTilemap.SetTile(new Vector3Int(xCoord, yCoord, 0), levelData.falseFloorH);
+                }
+                else if (roomProbability == -89)
+                {
+                    colliderTilemap.SetTile(new Vector3Int(xCoord, yCoord, 0), levelData.falseFloorV);
                 }
                 // check for special value indicating flamethrower
                 else if (roomProbability == -55){
@@ -934,9 +983,13 @@ public class MapGenerator : MonoBehaviour
             TileBase currTile = colliderTilemap.GetTile(tileCoords);
             if (enemy.CheckSpawnPosition(currTile, tileCoords, colliderTilemap, nonColliderTilemap))
             {
-                //Vector3 pos = colliderTilemap.CellToWorld(tileCoords);
-                //print("World Pos: " + pos.x + " " + pos.y + " Cell Pos: " + tileCoords.x + " " + tileCoords.y);
-                enemy.spawnPositions.Add(new (tileCoords.x, tileCoords.y));
+                if (!safeSpots.Contains((Vector2Int)tileCoords))
+                {
+                    //Vector3 pos = colliderTilemap.CellToWorld(tileCoords);
+                    //print("World Pos: " + pos.x + " " + pos.y + " Cell Pos: " + tileCoords.x + " " + tileCoords.y);
+                    enemy.spawnPositions.Add(new (tileCoords.x, tileCoords.y));
+                }
+                
             }
         }
     }
@@ -999,21 +1052,8 @@ public class MapGenerator : MonoBehaviour
         }
         // after traps have been placed, scan again
         GatherDecorationTileInfo();
-        //Loop through NPCS. and place them at their spawn point. If none, spawn at a random floor tile.
-        for (int npcIdx = 0; npcIdx < NPCInstances.Count; npcIdx++)
-        {
-            NPC npc = NPCInstances[npcIdx];
-            if (npc.spawnPoint.x == 0 && npc.spawnPoint.y == 0)
-            {
-                int randIdx = randy.Next(0, emptyFloorSpaces.Count);
-                (int xCoord, int yCoord) = emptyFloorSpaces[randIdx];
-                emptyFloorSpaces.RemoveAt(randIdx);
-                npc.transform.position = new Vector2(xCoord + startingPositionOffset, yCoord + startingPositionOffset);
-            } else
-            {
-                npc.transform.position = npc.spawnPoint;
-            }
-        }
+        
+
         // place enemies
         for (int enemyIdx = 0; enemyIdx < levelData.enemies.Count; enemyIdx++)
         {
@@ -1057,6 +1097,26 @@ public class MapGenerator : MonoBehaviour
             }
             
         }
+
+        //Loop through NPCS. and place them at their spawn point. If none, spawn at a random floor tile.
+        for (int npcIdx = 0; npcIdx < NPCInstances.Count; npcIdx++)
+        {
+            NPC npc = NPCInstances[npcIdx];
+            if (npc.spawnPoint.x == 0 && npc.spawnPoint.y == 0)
+            {
+                int randIdx = randy.Next(0, emptyFloorSpaces.Count);
+                (int xCoord, int yCoord) = emptyFloorSpaces[randIdx];
+                emptyFloorSpaces.RemoveAt(randIdx);
+                npc.transform.position = new Vector2(xCoord + startingPositionOffset, yCoord + startingPositionOffset);
+            } else
+            {
+                npc.transform.position = npc.spawnPoint;
+            }
+        }
+        // place remnant
+        NPC remnant = Instantiate(levelData.alazinRemnant, transform);
+        remnant.transform.position = GetRemnantSpawnPos();
+        remnant.dialogue = levelData.remnantDialogue;
         
     }
 
@@ -1080,9 +1140,48 @@ public class MapGenerator : MonoBehaviour
                 }
             }
         }
+        if (possibleSpots.Contains(ExitPosition))
+        {
+            possibleSpots.Remove(ExitPosition);
+        }
         if (possibleSpots.Count <= 0)
         {
-            Debug.Log("Error: No space for a chest");
+            Debug.Log("Error: No space for wish granter");
+            return new Vector3(0,0);
+        } else
+        {
+            return possibleSpots[randy.Next(possibleSpots.Count)];
+        }
+
+    }
+
+    public Vector3 GetRemnantSpawnPos()
+    {
+        List<Vector3> possibleSpots = new();
+        // ignore bottom row
+        for (int row = 0; row < roomDimensions - 1; row++)
+        {
+            for (int col = 0; col < roomDimensions; col++)
+            {
+                
+                int xCoord = col + entryRoomOffsets.x;
+                int yCoord = row + entryRoomOffsets.y;
+                Vector3Int coords = new(xCoord, yCoord, 0);
+                bool self = colliderTilemap.HasTile(coords); 
+                bool below = colliderTilemap.HasTile(new(xCoord, yCoord - 1, 0));
+                if (!self && below)
+                {
+                    possibleSpots.Add(new Vector3(coords.x + startingPositionOffset, coords.y + startingPositionOffset,0));
+                }
+            }
+        }
+        if (possibleSpots.Contains(startingPosition))
+        {
+            possibleSpots.Remove(startingPosition);
+        }
+        if (possibleSpots.Count <= 0)
+        {
+            Debug.Log("Error: No space for remnant");
             return new Vector3(0,0);
         } else
         {
@@ -1106,7 +1205,7 @@ public class MapGenerator : MonoBehaviour
             for (int col = 0; col < map.GetLength(1); col++)
             {
                 string room_symbol = "";
-                ROOM_STYLE mapRoomStyle = map[row, col].roomStyle;
+                ROOM_STYLE mapRoomStyle = map[row, col].CalculateRoomStyle();
                 
                 if (map[row, col].roomQuality == ROOM_QUALITY.STARTING)
                 {
@@ -1145,7 +1244,9 @@ public class MapGenerator : MonoBehaviour
     class MapRoom
     {
         public ROOM_QUALITY roomQuality = ROOM_QUALITY.REGULAR;
-        public ROOM_STYLE roomStyle = ROOM_STYLE.UNSPECIFIED;
+        public bool upper = false;
+        public bool lower = false;
+        public bool leftRight = false;
         public bool recent = true;
         public int NPCIdx = -1;
         public int debugID = -1;
@@ -1153,10 +1254,36 @@ public class MapGenerator : MonoBehaviour
         public MapRoom()
         {
             roomQuality = ROOM_QUALITY.REGULAR;
-            roomStyle = ROOM_STYLE.UNSPECIFIED;
+            upper = false;
+            lower = false;
+            leftRight = false;
             recent = true;
             NPCIdx = -1;
             debugID = -1;
+        }
+
+        // given this MapRooms directional values, calculates which room style it matches and returns that ROOM_STYLE
+        // note that by default all rooms other than room style 0 have a left right connection, even though it may not be specified.
+        public ROOM_STYLE CalculateRoomStyle()
+        {
+            ROOM_STYLE _roomStyle = ROOM_STYLE.UNSPECIFIED;
+            if (upper)
+            {
+                if (lower)
+                {
+                    _roomStyle = ROOM_STYLE.CROSS;
+                } else
+                {
+                    _roomStyle = ROOM_STYLE.TOP_LEFT_RIGHT;
+                }
+            } else if (lower)
+            {
+                _roomStyle = ROOM_STYLE.BOTTOM_LEFT_RIGHT;
+            } else if (leftRight)
+            {
+                _roomStyle = ROOM_STYLE.LEFT_RIGHT;
+            }
+            return _roomStyle;
         }
     }
 }

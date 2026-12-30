@@ -18,7 +18,7 @@ public class MixerManager : MonoBehaviour
         SyncSliders();
     }
 
-    void SyncSliders()
+    public void SyncSliders()
     {
         audioMixer.GetFloat(masterVolParamName, out float volume);
         masterSlider.value = (float)Math.Pow(10.0, volume / DECIBEL_CONSTANT);

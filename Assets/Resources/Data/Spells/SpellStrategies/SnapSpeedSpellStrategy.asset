@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SnapSpeedSpellStrategy
   damage: 0
   prefab: {fileID: 0}
+  vignetteColor: {r: 0, g: 0, b: 0, a: 0}
+  vignetteDuration: 0
+  spellCastSFX: {fileID: 8300000, guid: b733fa6bf029dcb41a04d1b49a0220a5, type: 3}
   operatorType: 1
   buffAmount: 1.5
   debuffAmount: 0.5

@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   ignoreTag: Enemy
+  otherIgnoreTags: []
 --- !u!70 &7523059896427917500
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -210,6 +211,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18d7fc9bfbb117d4ba24429ed8b2ea1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
+  spriteRenderer: {fileID: 0}
+  otherSprites: []
   _flashSpeedCurve:
     serializedVersion: 2
     m_Curve:
@@ -322,6 +325,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   damageAmt: 1
+  source: 
   cameraShakeAmt: 0.2
   cameraShakeDuration: 0.2
   knockBackForce: 5
@@ -395,6 +399,7 @@ GameObject:
   - component: {fileID: 4594975121706851794}
   - component: {fileID: 6045644551114850117}
   - component: {fileID: 8112537362746651299}
+  - component: {fileID: 2505962651649027446}
   m_Layer: 7
   m_Name: DancingPlant
   m_TagString: Enemy
@@ -580,6 +585,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantStateMachine
   freezable: 1
+  teleportable: 1
   animator: {fileID: 3013865757821301847}
   playerEnteredSensor: {fileID: 9203023051941066118}
   environmentLayer:
@@ -590,6 +596,7 @@ MonoBehaviour:
   hurtbox: {fileID: 8430496761082816383}
   knockBack: {fileID: 3522558908106085327}
   emergeTime: 1
+  aggroTime: 4
   defaultMoveSpeed: 2
   aggroMoveSpeed: 5
   groundCheckTransform: {fileID: 2553139604938836850}
@@ -605,3 +612,15 @@ MonoBehaviour:
   onDirectionChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2505962651649027446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8554632527100498110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f4dec99ff16c32489c1e3160224623a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy

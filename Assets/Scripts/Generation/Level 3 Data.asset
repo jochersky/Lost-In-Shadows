@@ -34,6 +34,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cc08407ec77271748a40b7d0f7d2a1c7, type: 2}
   - {fileID: 11400000, guid: e0ad68bc56edbae468097eaa86c474fc, type: 2}
   - {fileID: 11400000, guid: 9f779b71c6c091a4fbdf97e5179d0863, type: 2}
-  falseFloor: {fileID: 11400000, guid: 5b875dd2028f2984392d6e73126dcbd3, type: 2}
+  falseFloorH: {fileID: 11400000, guid: 5b875dd2028f2984392d6e73126dcbd3, type: 2}
+  falseFloorV: {fileID: 11400000, guid: 5b875dd2028f2984392d6e73126dcbd3, type: 2}
   spikes: {fileID: 11400000, guid: 938bdf38f9a20a04e967d01efcf3c32f, type: 2}
   exitDoor: {fileID: 11400000, guid: 28d0bd80f9928cc47bb4ecafc5c3d1a7, type: 2}
+  alazinRemnant: {fileID: 8736030227880172022, guid: d5522a6e72685ed4daf2d7c6e7618e39, type: 3}
+  remnantDialogue:
+  - 'I''ve been wondering about the people down here. What is their nature? '
+  - They appear normal at first blush. But they repeat the same words again and again.
+  - They lack any history or ability to change. They are like fragments of a person,
+    frozen in time. Are they puppets? Victims? Illusions?
+  - 'No matter. We are close. The heartbeat of magic grows ever louder. We cannot
+    turn back now. '

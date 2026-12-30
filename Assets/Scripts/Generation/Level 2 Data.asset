@@ -32,6 +32,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 584e01b834c582e46ba3963fc9a53d8a, type: 2}
   - {fileID: 11400000, guid: 08bc3cd9266e1644a8e585e02edd4ca2, type: 2}
   - {fileID: 11400000, guid: e6aec65edfa193046bb43886882c49bd, type: 2}
-  falseFloor: {fileID: 11400000, guid: f31db1ec81cc4e146b3b325d9f4a0ec1, type: 2}
+  falseFloorH: {fileID: 11400000, guid: f31db1ec81cc4e146b3b325d9f4a0ec1, type: 2}
+  falseFloorV: {fileID: 11400000, guid: 08c3ade32ff79c64591fe18ee533feeb, type: 2}
   spikes: {fileID: 11400000, guid: 2efddb173f63f6344bccc33f558106be, type: 2}
   exitDoor: {fileID: 11400000, guid: f83aa7dec08873b40afdf072693fa134, type: 2}
+  alazinRemnant: {fileID: 8736030227880172022, guid: d5522a6e72685ed4daf2d7c6e7618e39, type: 3}
+  remnantDialogue:
+  - Peculiar, isn't it? The way cold stone has become a lush jungle, so far from
+    the sun.
+  - How do the plants grow down here? Some of these flowers are in bloom.
+  - There is a nostalgia to this place. It reminds me of the forest where I grew
+    up.
+  - '...except I was not raised in a forest. Why does it seem familiar, then? '

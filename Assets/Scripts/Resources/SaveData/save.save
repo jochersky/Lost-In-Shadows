@@ -1,7 +1,7 @@
 {
     "sessionData": {
         "characterType": 1,
-        "currentStage": "1",
+        "currentStage": "",
         "runSeed": 0,
         "runTime": 0.0,
         "enemiesSlain": 0,
@@ -52,16 +52,16 @@
         }
     },
     "gameSaveData": {
-        "attemptedRuns": 37,
+        "attemptedRuns": 0,
         "wardenSuccesses": 0,
-        "pyromancerSuccesses": 2,
+        "pyromancerSuccesses": 0,
         "houndSuccesses": 0,
-        "totalEmbersDeposited": 28800,
-        "totalPlayTime": 1074.6951904296875,
-        "totalEnemiesSlain": 34,
-        "totalDamageTaken": 145,
-        "totalMoneyCollected": 34,
-        "totalMoneySpent": 42,
-        "totalWishesMade": 4
+        "totalEmbersDeposited": 0,
+        "totalPlayTime": 0.0,
+        "totalEnemiesSlain": 0,
+        "totalDamageTaken": 0,
+        "totalMoneyCollected": 0,
+        "totalMoneySpent": 0,
+        "totalWishesMade": 0
     }
 }

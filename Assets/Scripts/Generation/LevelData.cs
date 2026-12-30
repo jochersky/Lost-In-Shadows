@@ -13,9 +13,13 @@ public class LevelData : ScriptableObject
     public List<TileBase> decorFloor = new();
     public List<TileBase> decorCeiling = new();
     // public GameObject smashable;
-    public TileBase falseFloor;
+    public TileBase falseFloorH;
+    public TileBase falseFloorV;
     public TileBase spikes;
     public TileBase exitDoor;
+    public NPC alazinRemnant;
+    [TextArea]
+    public string[] remnantDialogue;
     public TileBase GetRandomDecoration(bool isCeiling)
     {
         System.Random randy = new();

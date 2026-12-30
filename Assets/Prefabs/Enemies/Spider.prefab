@@ -80,6 +80,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   ignoreTag: Enemy
+  otherIgnoreTags: []
 --- !u!58 &7461776269081444540
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -162,6 +163,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   damageAmt: 2
+  source: 
   cameraShakeAmt: 0.35
   cameraShakeDuration: 0.3
   knockBackForce: 10
@@ -423,6 +425,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18d7fc9bfbb117d4ba24429ed8b2ea1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
+  spriteRenderer: {fileID: 0}
+  otherSprites: []
   _flashSpeedCurve:
     serializedVersion: 2
     m_Curve:
@@ -660,6 +664,7 @@ GameObject:
   - component: {fileID: 9072403771612796875}
   - component: {fileID: 4007819835466689247}
   - component: {fileID: 2807456288181707309}
+  - component: {fileID: 1759533543265728441}
   m_Layer: 7
   m_Name: Spider
   m_TagString: Enemy
@@ -857,3 +862,15 @@ MonoBehaviour:
   spawnRadius: 0.3
   randomizeRotation: 1
   rotationRange: 45
+--- !u!114 &1759533543265728441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8859184921287276884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f4dec99ff16c32489c1e3160224623a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy

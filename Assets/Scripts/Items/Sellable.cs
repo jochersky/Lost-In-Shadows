@@ -22,6 +22,7 @@ public class Sellable : MonoBehaviour
     [SerializeField] string spellConfigPath;
     // out of 100
     [SerializeField] int chanceForSpell = 50;
+    [SerializeField] AudioClip sellAudio;
     private PlayerInput _input;
     private System.Random randy;
     private ChestManager chestManager;
@@ -80,6 +81,8 @@ public class Sellable : MonoBehaviour
         }
         InventoryManager.Instance.UpdateMoney(-price);
         purchased = true;
+        if (AudioManager.instance != null)
+            AudioManager.instance.PlayAudio(sellAudio, sellAudio.length, 2f);
         if (item != null)
         {
             InventoryManager.Instance.AddItem(item as ItemConfig, count);

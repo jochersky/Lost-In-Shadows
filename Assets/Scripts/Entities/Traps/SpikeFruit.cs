@@ -5,9 +5,12 @@ public class SpikeFruit : Trap
 {
     [SerializeField] Spike spike;
     [SerializeField] Rigidbody2D rb;
+    [SerializeField] BoxCollider2D boxCollider;
+    [SerializeField] AudioClip splatSFX;
     [SerializeField] TemporaryEffect burstEffect;
     [SerializeField] float fallingSpeed;
     [SerializeField] float spikeSpawnVerticalOffset;
+    [SerializeField] float splatSFXVolume = 8f;
     private bool falling = false;
     public override bool CheckIfValidPosition(TileBase currTile, Vector3Int tileCoords, Tilemap colliderMap, Tilemap nonColliderMap)
     {
@@ -28,7 +31,7 @@ public class SpikeFruit : Trap
         if (falling && collision.CompareTag("Environment"))
         {
             Burst();
-        } else if (!falling && collision.CompareTag("Hitbox")) //!collision.isTrigger || 
+        } else if (!falling) //!collision.isTrigger || 
         {
             Fall();   
         }
@@ -38,6 +41,9 @@ public class SpikeFruit : Trap
     {
         Vector3 spikeSpawnPosition = new(transform.position.x, transform.position.y + spikeSpawnVerticalOffset, transform.position.z);
         Instantiate(burstEffect, transform.position, Quaternion.identity);
+        if (AudioManager.instance != null)
+            AudioManager.instance.PlayClipAt(splatSFX, transform, splatSFXVolume);
+        else Debug.Log("No AudioManager found");
         // send spikes left, up, and right   
         //spike.transform.SetPositionAndRotation(spike.transform.position, Quaternion.Euler(0, 0, 0));
         spike.directionFired = -transform.right;
@@ -58,5 +64,6 @@ public class SpikeFruit : Trap
     {
         rb.gravityScale = fallingSpeed;
         falling = true;
+        boxCollider.excludeLayers = -boxCollider.excludeLayers;
     }
 }

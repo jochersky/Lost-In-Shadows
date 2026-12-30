@@ -174,7 +174,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 4c5107a5cf8a1d4408fc5366041100b7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -255,6 +255,7 @@ MonoBehaviour:
   activeActions:
   - Interact
   - Move
+  talkSFX: {fileID: 8300000, guid: 90a6a4b51d4ad564ca0f4bbeb357305b, type: 3}
 --- !u!1001 &3826468038402518173
 PrefabInstance:
   m_ObjectHideFlags: 0
