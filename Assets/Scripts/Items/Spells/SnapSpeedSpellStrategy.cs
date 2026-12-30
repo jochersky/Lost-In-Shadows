@@ -34,6 +34,9 @@ public class SnapSpeedSpellStrategy : SpellStrategy
         };
         _psm.Stats.Mediator.AddModifier(speedBuff);
 
+        if (AudioManager.instance != null)
+                AudioManager.instance.PlayAudio(spellCastSFX, 0.2f);
+
         return null;
     }
 }

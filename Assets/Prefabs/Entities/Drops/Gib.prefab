@@ -4944,6 +4944,7 @@ MonoBehaviour:
   objectToDestroy: {fileID: 948560983991040983}
   spriteRenderer: {fileID: 8569152164329396093}
   particles: {fileID: 6904517354128810579}
+  munchSFX: {fileID: 8300000, guid: 50bed4204332b13419de5ca28def7afb, type: 3}
   sprites:
   - {fileID: -1733329441981915676, guid: 7d24b78a621ca474584470c833f780ba, type: 3}
   - {fileID: -1829106086385525621, guid: 7d24b78a621ca474584470c833f780ba, type: 3}
@@ -5178,6 +5179,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   ignoreTag: 
+  otherIgnoreTags: []
 --- !u!58 &2445516525118522575
 CircleCollider2D:
   m_ObjectHideFlags: 0

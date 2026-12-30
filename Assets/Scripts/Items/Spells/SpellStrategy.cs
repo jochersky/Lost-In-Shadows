@@ -9,7 +9,7 @@ public class SpellStrategy : ScriptableObject
     [Header("Screen Effect Properties")]
     public Color vignetteColor;
     public float vignetteDuration;
-    
+    public AudioClip spellCastSFX;
     protected SpellManager SpellManager;
 
     public virtual void Equip() { }
@@ -21,7 +21,10 @@ public class SpellStrategy : ScriptableObject
     }
     
     public virtual void Unequip() { }
-    public virtual void CastSpell() { }
+    public virtual void CastSpell()
+    {
+        
+    }
     public virtual void Tick(float deltaTime) { }
     public virtual void Cancel() { }
 
@@ -31,9 +34,12 @@ public class SpellStrategy : ScriptableObject
         
         // using spawn transform lets spell be flipped
         GameObject inst = Instantiate(prefab, spawnTransform);
+        if (AudioManager.instance != null)
+                AudioManager.instance.PlayClipAt(spellCastSFX, spawnTransform, 1f);
         inst.transform.position = spawnPosition;
         // null so that it won't follow the player's movement 
         inst.transform.parent = null;
         return inst;
     }
+
 }

@@ -1,20 +1,20 @@
 {
     "sessionData": {
         "characterType": 1,
-        "currentStage": "1",
+        "currentStage": "",
         "runSeed": 0,
-        "runTime": 65.44779968261719,
+        "runTime": 0.0,
         "enemiesSlain": 0,
-        "damageTaken": 3,
+        "damageTaken": 0,
         "moneyCollected": 0,
-        "moneySpent": 4,
+        "moneySpent": 0,
         "wishesMade": 0,
-        "lastStage": 2,
-        "savedToProfile": true
+        "lastStage": 0,
+        "savedToProfile": false
     },
     "playerData": {
-        "healthAmt": 3,
-        "manaAmt": 10,
+        "healthAmt": 6,
+        "manaAmt": 150,
         "moneyAmt": 0,
         "emberAmt": 0,
         "healthWishCount": 0,
@@ -52,16 +52,16 @@
         }
     },
     "gameSaveData": {
-        "attemptedRuns": 7,
+        "attemptedRuns": 0,
         "wardenSuccesses": 0,
         "pyromancerSuccesses": 0,
         "houndSuccesses": 0,
         "totalEmbersDeposited": 0,
-        "totalPlayTime": 390.8427429199219,
-        "totalEnemiesSlain": 12,
-        "totalDamageTaken": 24,
-        "totalMoneyCollected": 8,
-        "totalMoneySpent": 13,
+        "totalPlayTime": 0.0,
+        "totalEnemiesSlain": 0,
+        "totalDamageTaken": 0,
+        "totalMoneyCollected": 0,
+        "totalMoneySpent": 0,
         "totalWishesMade": 0
     }
 }

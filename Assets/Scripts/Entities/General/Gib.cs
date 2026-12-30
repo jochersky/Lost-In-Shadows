@@ -8,6 +8,7 @@ public class Gib : MonoBehaviour, ILockedInteractable
     [SerializeField] private GameObject objectToDestroy;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private ParticleSystem particles;
+    public AudioClip munchSFX;
     [Header("Properties")]
     [SerializeField] private Sprite[] sprites;
     [SerializeField] private Color color;
@@ -36,6 +37,8 @@ public class Gib : MonoBehaviour, ILockedInteractable
     {
         if (affects.canDevour)
         {
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlayClipAt(munchSFX, transform, 1f);
             GameManager.Instance.PlayerHealth.Heal(1);
             StartCoroutine(DestroyProcedure());
         }

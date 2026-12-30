@@ -23,6 +23,8 @@ public class FeatheryDiveSpellStrategy : SpellStrategy
             OperatorTypes.Multiply => new BasicStatModifier(StatType.GravityFactor, duration, s => s * gravityFactor, name),
             _ => throw new ArgumentOutOfRangeException()
         };
+        if (AudioManager.instance != null)
+                AudioManager.instance.PlayAudio(spellCastSFX, 0.2f);
         _psm.Stats.Mediator.AddModifier(gravityMod);
         return null;
     }

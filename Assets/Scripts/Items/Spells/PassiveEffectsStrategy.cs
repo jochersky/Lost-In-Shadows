@@ -3,6 +3,7 @@ using UnityEngine;
 public abstract class PassiveEffectsStrategy : ScriptableObject
 {
     public GameObject prefab;
+    public AudioClip spellCastSFX;
     
     // Used for casting a PassiveSpell when all conditions are met.
     // Called everytime a condition's value is changed.

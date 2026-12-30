@@ -40,7 +40,7 @@ public class Roulette : NPC
 
 
     // Payouts
-    const int BUST_DAMAGE = 1;
+    const int BUST_DAMAGE = 2;
     const int TWO_PAIR_PAYOUT = 2;
     const int THREE_KIND_PAYOUT = 5;
     const int FOUR_KIND_PAYOUT = 10;
