@@ -12,6 +12,7 @@ public class Flamethrower : MonoBehaviour
     [SerializeField] GameObject triggerboxPivot;
     [SerializeField] Collider2D fireHitbox;
     [SerializeField] LayerMask fireLayermask;
+    [SerializeField] AudioClip fireSFX;
     [SerializeField] AudioSource sfx;
     [SerializeField] ParticleSystem vfx;
     bool extendingHitbox = false;
@@ -42,7 +43,8 @@ public class Flamethrower : MonoBehaviour
         {
             if (!triggered)
             {
-                sfx.Play();
+                if (AudioManager.instance != null)
+                    AudioManager.instance.PlayClipAt(fireSFX, transform, 1f);
                 StartCoroutine(ThrowFlames());
             }
            

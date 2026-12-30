@@ -108,7 +108,7 @@ public class FalseFloor : MonoBehaviour
         Vector3Int pos = colliderTilemap.WorldToCell(worldPos);
         Instantiate(breakEffect, transform.position, quaternion.identity);
         if (AudioManager.instance != null)
-            AudioManager.instance.PlayAudio(breakingSound, audioDelayForVolumeControl);
+            AudioManager.instance.PlayAudio(breakingSound, audioDelayForVolumeControl, crackSFXVolume);
         else Debug.Log("No AudioManager found");
         if (colliderTilemap.GetTile(pos))
         {

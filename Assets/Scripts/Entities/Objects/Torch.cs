@@ -5,6 +5,7 @@ using UnityEngine;
 public class Torch : Lightable
 {
     public AudioSource litSound;
+    [SerializeField] AudioClip lightSFX;
     [SerializeField] private ParticleSystem particles;
     private Animator _animator;
 
@@ -26,7 +27,8 @@ public class Torch : Lightable
         OnLightActivated += () =>
         {
             _animator.CrossFade(_lit, 0 , 0);
-            litSound.Play();
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlayClipAt(lightSFX, transform, 1f);
             particles.Play();
         };
         OnLightDeactivated += () =>

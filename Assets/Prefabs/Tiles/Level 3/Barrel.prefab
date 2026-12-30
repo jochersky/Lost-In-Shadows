@@ -163,6 +163,7 @@ MonoBehaviour:
   defaultChanceForBomb: 12
   hurtbox: {fileID: 1895664034364096289}
   effect: {fileID: 7937684726262993861, guid: bd96a9c745a72ef4ba08691cfc312303, type: 3}
+  breakSound: {fileID: 8300000, guid: 7ca758b51bedd7546aa65877a68e95de, type: 3}
 --- !u!114 &1895664034364096289
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176,3 +177,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   ignoreTag: Enemy
+  otherIgnoreTags: []

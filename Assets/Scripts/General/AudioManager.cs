@@ -13,6 +13,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] AudioSource musicManager;
     private float _defaultMusicVolume;
     bool playingAudio;
+    const float DEFAULT_VOLUME = 1f;
     
     void Awake()
     {
@@ -77,6 +78,7 @@ public class AudioManager : MonoBehaviour
     {
         if (!playingAudio)
         {
+            audioSource.volume = DEFAULT_VOLUME;
             audioSource.clip = audio;
             StartCoroutine(PlayAudioClip(duration));
         }

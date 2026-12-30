@@ -132,9 +132,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abc1a4d5899772e43b2d76c998f725a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Torch
-  light: {fileID: 3640261791556774312}
+  lighting: {fileID: 3640261791556774312}
   isLit: 0
   litSound: {fileID: 6541341746627356511}
+  lightSFX: {fileID: 8300000, guid: 66d1eca8857c3184dad220bc47553bce, type: 3}
   particles: {fileID: 8336962348999404780}
 --- !u!50 &7406238596056296697
 Rigidbody2D:

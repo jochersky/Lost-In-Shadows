@@ -5062,7 +5062,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Flamethrower
   triggerDelay: 0.5
-  damageDelay: 0.2
   duration: 2
   hitboxPivot: {fileID: 5723824840820998090}
   triggerboxPivot: {fileID: 3225263784439902327}
@@ -5070,6 +5069,7 @@ MonoBehaviour:
   fireLayermask:
     serializedVersion: 2
     m_Bits: 64
+  fireSFX: {fileID: 8300000, guid: 417624938cdb2844eaf60addf8238ded, type: 3}
   sfx: {fileID: 4463621034555044245}
   vfx: {fileID: 9134315338889326898}
 --- !u!1 &5723824840820998090
@@ -5294,4 +5294,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   damageAmt: 2
+  source: 
+  cameraShakeAmt: 0
+  cameraShakeDuration: 0
+  knockBackForce: 0
+  statType: 0
+  operatorType: 0
+  effectAmt: 0
+  effectDuration: 0
+  effectDelay: 0
   colliders: []

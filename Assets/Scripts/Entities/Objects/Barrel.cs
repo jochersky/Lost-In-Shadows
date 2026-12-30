@@ -25,6 +25,7 @@ public class Barrel : MonoBehaviour
     int chanceForBomb;
     [SerializeField] Hurtbox hurtbox;
     [SerializeField] TemporaryEffect effect;
+    [SerializeField] AudioClip breakSound;
     private Player _player;
     readonly List<GameObject> potentialDrops = new();
     System.Random randy;
@@ -61,6 +62,8 @@ public class Barrel : MonoBehaviour
     {
         RecalculateChances();
         Instantiate(effect, transform.position, quaternion.identity);
+        if (AudioManager.instance != null)
+                AudioManager.instance.PlayClipAt(breakSound, transform, 0.5f);
         int roll = randy.Next(1, 101); // 1-100
         if (roll >= chanceForNothing)
         {
