@@ -26,6 +26,7 @@ public class Hurtbox : MonoBehaviour
                 direction = (transform.position - other.transform.position).normalized,
                 knockBackForce = dmgProps.knockBackForce,
                 effect = dmgProps.effect,
+                hitSound = dmgProps.hitSound,
             };
             OnDamageTaken?.Invoke(damageProperties);
         }

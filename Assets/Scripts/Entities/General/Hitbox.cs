@@ -8,6 +8,7 @@ public class Hitbox : MonoBehaviour
     [SerializeField] private float cameraShakeAmt;
     [SerializeField] private float cameraShakeDuration;
     [SerializeField] private float knockBackForce;
+    [SerializeField] private AudioClip hitSound;
     [Header("Status Effect")]
     [SerializeField] private StatType statType;
     [SerializeField] private OperatorTypes operatorType;
@@ -38,6 +39,7 @@ public class Hitbox : MonoBehaviour
             duration = cameraShakeDuration
         };
         _damageProperties.knockBackForce = knockBackForce;
+        _damageProperties.hitSound = hitSound;
         if (effectAmt > 0)
         {
             _damageProperties.effect = new StatusEffect()
@@ -70,6 +72,7 @@ public struct DamageProperties
     public float knockBackForce;
     public StatusEffect effect;
     public string source;
+    public AudioClip hitSound;
 }
 
 public struct StatusEffect

@@ -4,12 +4,17 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
+using Random = UnityEngine.Random;
 
 public class GOAPAgent : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private AnimationManager animationManager;
     [SerializeField] private Spawner gibSpawner;
+    [SerializeField] private AudioSource sfxPlayer;
+    [SerializeField] private AudioClip ambientSound;
+    [SerializeField] private float shriekTimeMin;
+    [SerializeField] private float shriekTimeMax;
     
     [Header("Sensors")] 
     [SerializeField] private Sensor chaseSensor;
@@ -71,6 +76,8 @@ public class GOAPAgent : MonoBehaviour
     public Health _currentTargetHealth;
     private Health _gibHealth;
     private Vector2 _knockBackForce;
+    private float _shriekTimer;
+    private float _shriekTime;
     
     void Awake()
     {
@@ -87,6 +94,7 @@ public class GOAPAgent : MonoBehaviour
         _previousHealth = health.CurrentHealth;
         rb = GetComponent<Rigidbody2D>();
         knockBack = GetComponent<KnockBack>();
+        _shriekTimer = Random.Range(shriekTimeMin, shriekTimeMax);
         
         chaseSensor.OnTargetChanged += HandleTargetChanged;
         gibSensor.OnTargetChanged += HandleGibFound;
@@ -289,6 +297,11 @@ public class GOAPAgent : MonoBehaviour
         _knockBackForce *= reduceConst;
     }
 
+    private void Update()
+    {
+        PlayAmbientSound();
+    }
+    
     void FixedUpdate()
     {
         if (_dead || !navMeshAgent.isOnNavMesh) return;
@@ -381,6 +394,22 @@ public class GOAPAgent : MonoBehaviour
         if (potentialPlan != null)
         {
             actionPlan = potentialPlan;
+        }
+    }
+    
+    private void PlayAmbientSound()
+    {
+        if (_dead) return;
+        
+        _shriekTime += Time.deltaTime;
+        if (_shriekTime >= _shriekTimer)
+        {
+            _shriekTime = 0;
+            _shriekTimer = Random.Range(shriekTimeMin, shriekTimeMax);
+            
+            sfxPlayer.clip = ambientSound;
+            sfxPlayer.pitch = Random.Range(0.95f, 1.05f);
+            sfxPlayer.Play();
         }
     }
 }

@@ -518,6 +518,7 @@ MonoBehaviour:
   cameraShakeAmt: 0
   cameraShakeDuration: 0
   knockBackForce: 0
+  hitSound: {fileID: 8300000, guid: eb1377dae70eb1548ab88a1a8dcadaaa, type: 3}
   statType: 0
   operatorType: 0
   effectAmt: 0
@@ -707,6 +708,7 @@ MonoBehaviour:
   cameraShakeAmt: 0
   cameraShakeDuration: 0
   knockBackForce: 0
+  hitSound: {fileID: 8300000, guid: eb1377dae70eb1548ab88a1a8dcadaaa, type: 3}
   statType: 0
   operatorType: 0
   effectAmt: 0
@@ -774,6 +776,7 @@ GameObject:
   - component: {fileID: 3935934211721828769}
   - component: {fileID: 2344388653373051453}
   - component: {fileID: 6330320503490056136}
+  - component: {fileID: 7230660534263662816}
   m_Layer: 0
   m_Name: SnakeLink (Head)
   m_TagString: Enemy
@@ -910,6 +913,7 @@ MonoBehaviour:
   - {fileID: 5771699683713392170}
   - {fileID: 5184861388841414011}
   - {fileID: 1759903522081024677}
+  sfxPlayer: {fileID: 7230660534263662816}
   maxHealth: 10
   invulnerabilityTime: 0.3
   capHealth: 1
@@ -998,6 +1002,130 @@ MonoBehaviour:
     m_RotationOrder: 4
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashTime: 0.25
+--- !u!82 &7230660534263662816
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4779656243962044350}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 1760542343518710224, guid: 82a1a18e55eb3334b80f568ee684ef9e, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 15
+  Pan2D: 0
+  rolloffMode: 2
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.06666667
+      value: 1
+      inSlope: -0.5692634
+      outSlope: -0.5692634
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.80883926
+    - serializedVersion: 3
+      time: 0.33275044
+      value: 0.9156494
+      inSlope: -0.51068574
+      outSlope: -0.51068574
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.5839324
+    - serializedVersion: 3
+      time: 0.58176476
+      value: 0.6959839
+      inSlope: -1.8677294
+      outSlope: -1.8677294
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.719895
+    - serializedVersion: 3
+      time: 0.7225001
+      value: 0.40953064
+      inSlope: -2.4477642
+      outSlope: -2.4477642
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.22863227
+    - serializedVersion: 3
+      time: 1
+      value: 0.06666667
+      inSlope: -0.06669331
+      outSlope: -0.06669331
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &5833023391366323621
 GameObject:
   m_ObjectHideFlags: 0
@@ -1507,6 +1635,7 @@ MonoBehaviour:
   cameraShakeAmt: 0
   cameraShakeDuration: 0
   knockBackForce: 0
+  hitSound: {fileID: 8300000, guid: eb1377dae70eb1548ab88a1a8dcadaaa, type: 3}
   statType: 0
   operatorType: 0
   effectAmt: 0
@@ -1703,6 +1832,7 @@ MonoBehaviour:
   cameraShakeAmt: 0
   cameraShakeDuration: 0
   knockBackForce: 0
+  hitSound: {fileID: 8300000, guid: eb1377dae70eb1548ab88a1a8dcadaaa, type: 3}
   statType: 0
   operatorType: 0
   effectAmt: 0
@@ -1993,6 +2123,7 @@ MonoBehaviour:
   cameraShakeAmt: 0
   cameraShakeDuration: 0
   knockBackForce: 0
+  hitSound: {fileID: 8300000, guid: eb1377dae70eb1548ab88a1a8dcadaaa, type: 3}
   statType: 0
   operatorType: 0
   effectAmt: 0
@@ -2096,6 +2227,7 @@ MonoBehaviour:
   cameraShakeAmt: 0
   cameraShakeDuration: 0
   knockBackForce: 0
+  hitSound: {fileID: 8300000, guid: eb1377dae70eb1548ab88a1a8dcadaaa, type: 3}
   statType: 0
   operatorType: 0
   effectAmt: 0

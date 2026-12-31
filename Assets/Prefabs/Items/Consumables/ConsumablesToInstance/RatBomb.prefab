@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 1792518207167032602}
   - component: {fileID: 7769748791784570209}
   - component: {fileID: 2504636434573036654}
+  - component: {fileID: 9173045802249265513}
   m_Layer: 13
   m_Name: PhysicsCollider
   m_TagString: Untagged
@@ -315,6 +316,130 @@ MonoBehaviour:
     m_RotationOrder: 4
   flashColor: {r: 0.89019614, g: 0.882353, b: 0.67058825, a: 1}
   flashTime: 0.25
+--- !u!82 &9173045802249265513
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903450960892491193}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 1760542343518710224, guid: 82a1a18e55eb3334b80f568ee684ef9e, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 15
+  Pan2D: 0
+  rolloffMode: 2
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.06666667
+      value: 1
+      inSlope: -0.5692634
+      outSlope: -0.5692634
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.80883926
+    - serializedVersion: 3
+      time: 0.33275044
+      value: 0.9156494
+      inSlope: -0.51068574
+      outSlope: -0.51068574
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.5839324
+    - serializedVersion: 3
+      time: 0.58176476
+      value: 0.6959839
+      inSlope: -1.8677294
+      outSlope: -1.8677294
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.719895
+    - serializedVersion: 3
+      time: 0.7225001
+      value: 0.40953064
+      inSlope: -2.4477642
+      outSlope: -2.4477642
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.22863227
+    - serializedVersion: 3
+      time: 1
+      value: 0.06666667
+      inSlope: -0.06669331
+      outSlope: -0.06669331
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &3350201034998820202
 GameObject:
   m_ObjectHideFlags: 0
@@ -5260,6 +5385,7 @@ MonoBehaviour:
   cameraShakeAmt: 1
   cameraShakeDuration: 0.5
   knockBackForce: 25
+  hitSound: {fileID: 0}
   statType: 0
   operatorType: 0
   effectAmt: 0
@@ -5390,6 +5516,8 @@ MonoBehaviour:
   explosionParticles: {fileID: 5383477053552187149}
   explodeTime: 3
   explosionEffect: {fileID: 972232029763160173, guid: ce1ce37bcb7fc304ea6bfd9e5427563f, type: 3}
+  fuseSound: {fileID: 8300000, guid: 8b3482058ad6bc94c9be3a484765c652, type: 3}
+  fuseAudioSource: {fileID: 9173045802249265513}
 --- !u!1 &7998572574467773109
 GameObject:
   m_ObjectHideFlags: 0

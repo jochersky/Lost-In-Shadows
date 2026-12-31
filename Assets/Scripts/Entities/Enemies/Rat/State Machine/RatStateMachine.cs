@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class RatStateMachine : Entity
@@ -14,6 +15,9 @@ public class RatStateMachine : Entity
     [SerializeField] private Hurtbox hurtbox;
     [SerializeField] private Spawner gibSpawner;
     [SerializeField] private KnockBack knockBack;
+    [SerializeField] private AudioSource sfxPlayer;
+    [SerializeField] private AudioClip ambientSound;
+    
     private Rigidbody2D _rb;
     private Collider2D _ownCollider;
 
@@ -24,6 +28,8 @@ public class RatStateMachine : Entity
     [SerializeField] private float lungeVelocityX = 1;
     [SerializeField] private float lungeVelocityY = 1;
     [SerializeField] private float flippedDirTime = 0.1f;
+    [SerializeField] private float squeakTimeMin;
+    [SerializeField] private float squeakTimeMax;
 
     [Header("Ground Check")]
     [SerializeField] private Transform groundCheckTransform;
@@ -67,6 +73,8 @@ public class RatStateMachine : Entity
     private Vector2 _knockBackForce;
     private float _prevFlipTime;
     private bool _flipDirDisabled = false;
+    private float _squeakTimer;
+    private float _squeakTime;
     
     // Event for flipping the transform.
     public UnityEvent<float> onDirectionChanged;
@@ -123,12 +131,15 @@ public class RatStateMachine : Entity
         knockBack.OnKnockBackApplied += force => { _knockBackForce = force; }; 
         
         _hitLayers = LayerMask.GetMask("Character", "Environment");
+        _squeakTimer = Random.Range(squeakTimeMin, squeakTimeMax);
     }
 
     private void Update()
     {
         _currentState.UpdateStates();
         stateName = _currentState.ToString();
+        
+        PlayAmbientSound();
     }
 
     private void FixedUpdate()
@@ -232,6 +243,22 @@ public class RatStateMachine : Entity
                 _flipDirDisabled = true;
                 _horizontalMovement = 0;
             }
+        }
+    }
+
+    private void PlayAmbientSound()
+    {
+        if (_isDead) return;
+        
+        _squeakTime += Time.deltaTime;
+        if (_squeakTime >= _squeakTimer)
+        {
+            _squeakTime = 0;
+            _squeakTimer = Random.Range(squeakTimeMin, squeakTimeMax);
+            
+            sfxPlayer.clip = ambientSound;
+            sfxPlayer.pitch = Random.Range(0.95f, 1.05f);
+            sfxPlayer.Play();
         }
     }
 }

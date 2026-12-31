@@ -46,6 +46,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   damageAmt: 1
+  source: 
+  cameraShakeAmt: 0
+  cameraShakeDuration: 0
+  knockBackForce: 0
+  hitSound: {fileID: 8300000, guid: 8cfc7fc175c71c94cb27bc74b5c18541, type: 3}
+  statType: 0
+  operatorType: 0
+  effectAmt: 0
+  effectDuration: 0
+  effectDelay: 0
   colliders: []
 --- !u!61 &7811472516167458821
 BoxCollider2D:
@@ -273,6 +283,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e32374e66fe341f428bacd96a57a2434, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dart
+  freezable: 1
+  teleportable: 1
   speed: 5
   direction: {x: 0, y: 0, z: 0}
   hitWallEffect: {fileID: 5252093620989588086, guid: af2fe0d194b69984c80010f4a929b3ea, type: 3}

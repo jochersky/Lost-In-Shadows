@@ -50,6 +50,7 @@ MonoBehaviour:
   cameraShakeAmt: 0
   cameraShakeDuration: 0
   knockBackForce: 0
+  hitSound: {fileID: 8300000, guid: 9a60b9d981ec29b408f82331cdb5fa99, type: 3}
   statType: 0
   operatorType: 0
   effectAmt: 0

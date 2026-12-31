@@ -108,9 +108,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   damageAmt: 1
+  source: 
   cameraShakeAmt: 0
   cameraShakeDuration: 0
   knockBackForce: 0
+  hitSound: {fileID: 8300000, guid: 190dabde994a0ce4f8b513fc4da3ee37, type: 3}
   statType: 0
   operatorType: 0
   effectAmt: 0

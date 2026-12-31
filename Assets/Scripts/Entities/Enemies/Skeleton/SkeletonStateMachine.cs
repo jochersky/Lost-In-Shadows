@@ -15,6 +15,8 @@ public class SkeletonStateMachine : Entity
     [SerializeField] private Hitbox hitbox;
     [SerializeField] private Hurtbox hurtbox;
     [SerializeField] private KnockBack knockBack;
+    [SerializeField] private AudioSource sfxPlayer;
+    [SerializeField] private AudioClip ambientSound;
     private Rigidbody2D _rb;
     private Collider2D _ownCollider;
     
@@ -23,6 +25,8 @@ public class SkeletonStateMachine : Entity
     [SerializeField] private float walkTime;
     [SerializeField] private float defaultMoveSpeed = 3f;
     [SerializeField] private float aggroMoveSpeed = 6f;
+    [SerializeField] private float rattleTimeMin;
+    [SerializeField] private float rattleTimeMax;
 
     [Header("Ground Check")]
     [SerializeField] private Transform groundCheckTransform;
@@ -69,6 +73,8 @@ public class SkeletonStateMachine : Entity
     private RaycastHit2D[] _hits = new RaycastHit2D[3];
     private bool _fallIntentionally = false;
     private Vector2 _knockBackForce;
+    private float _rattleTimer;
+    private float _rattleTime;
     
     // Event for flipping the transform.
     public UnityEvent<float> onDirectionChanged;
@@ -124,12 +130,15 @@ public class SkeletonStateMachine : Entity
         knockBack.OnKnockBackApplied += force => { _knockBackForce = force; }; 
         
         _hitLayers = LayerMask.GetMask("Character", "Environment");
+        _rattleTimer = Random.Range(rattleTimeMin, rattleTimeMax);
     }
 
     private void Update()
     {
         _currentState.UpdateStates();
         stateName = _currentState.SubState != null ? _currentState.SubState.ToString() : _currentState.ToString();
+        
+        PlayAmbientSound();
     }
 
     private void FixedUpdate()
@@ -221,6 +230,22 @@ public class SkeletonStateMachine : Entity
             _moveDir = -_moveDir;
             onDirectionChanged?.Invoke(Mathf.Sign(_moveDir.x));
             _horizontalMovement = _moveDir.x * _currentMoveSpeed;
+        }
+    }
+    
+    private void PlayAmbientSound()
+    {
+        if (_isDead) return;
+        
+        _rattleTime += Time.deltaTime;
+        if (_rattleTime >= _rattleTimer)
+        {
+            _rattleTime = 0;
+            _rattleTimer = Random.Range(rattleTimeMin, rattleTimeMax);
+            
+            sfxPlayer.clip = ambientSound;
+            sfxPlayer.pitch = Random.Range(0.95f, 1.05f);
+            sfxPlayer.Play();
         }
     }
 }

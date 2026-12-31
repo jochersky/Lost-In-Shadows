@@ -1,18 +1,19 @@
-using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class Health : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private DamageFlash damageFlash;
     [SerializeField] private Hurtbox[] hurtboxes;
+    [SerializeField] private AudioSource sfxPlayer;
     
     [Header("Properties")]
     [SerializeField] private int maxHealth = 5;
     [SerializeField] private float invulnerabilityTime = 1.5f;
     [SerializeField] private bool capHealth = true;
+    [SerializeField] private AudioClip hurtSound;
+    [SerializeField] private AudioClip deathSound;
     
     private int _currentHealth;
     public bool spawnInvulnerable = false;
@@ -83,6 +84,9 @@ public class Health : MonoBehaviour
         
         OnHealthChanged?.Invoke(_currentHealth);
         OnDamageTaken?.Invoke(damageProperties);
+        
+        UpdateHitSoundAndPlay(damageProperties);
+        
         if (damageFlash) damageFlash.StartFlash();
         if (_currentHealth < 0f) OnDestroyed?.Invoke();
         if (_currentHealth <= 0f)
@@ -91,6 +95,11 @@ public class Health : MonoBehaviour
             // in order to be counted as slain by the player.
             if (damageProperties.source == "Player") GameManager.Instance.EnemiesSlain++;
             OnDeath?.Invoke();
+            AudioManager.instance.PlayClipAt(deathSound, transform, 1f, Random.Range(0.95f, 1.05f));
+        }
+        else
+        {
+            AudioManager.instance.PlayClipAt(hurtSound, transform, 1f, Random.Range(0.95f, 1.05f));
         }
     }
 
@@ -111,6 +120,15 @@ public class Health : MonoBehaviour
     public void ActivateInvulnerability()
     {
         StartCoroutine(Invulnerable());
+    }
+
+    private void UpdateHitSoundAndPlay(DamageProperties damageProperties)
+    {
+        if (!sfxPlayer || !damageProperties.hitSound) return;
+        
+        sfxPlayer.pitch = Random.Range(0.95f, 1.05f);
+        sfxPlayer.clip = damageProperties.hitSound;
+        sfxPlayer.Play();
     }
 
     private IEnumerator Invulnerable()

@@ -3,22 +3,22 @@
         "characterType": 0,
         "currentStage": "",
         "runSeed": 0,
-        "runTime": 4.377984523773193,
+        "runTime": 0.0,
         "enemiesSlain": 0,
         "damageTaken": 0,
         "moneyCollected": 0,
-        "moneySpent": 0,
+        "moneySpent": 8,
         "wishesMade": 0,
         "lastStage": 6,
-        "savedToProfile": false
+        "savedToProfile": true
     },
     "playerData": {
-        "healthAmt": 6,
-        "manaAmt": 150,
+        "healthAmt": 100,
+        "manaAmt": 100,
         "moneyAmt": 0,
-        "emberAmt": 100,
-        "healthWishCount": 0,
-        "manaWishCount": 0
+        "emberAmt": 0,
+        "healthWishCount": -1,
+        "manaWishCount": -1
     },
     "inventoryData": {
         "spells": [
@@ -27,41 +27,45 @@
             }
         ],
         "equippedSpell1": {
-            "name": "Dragon's Fury"
+            "name": ""
         },
         "equippedSpell2": {
             "name": ""
         },
         "consumables": [
             {
-                "name": "Sol Stone",
+                "name": "Rope",
                 "count": 5
             },
             {
-                "name": "Rope",
+                "name": "Bomb",
+                "count": 5
+            },
+            {
+                "name": "Bomb",
                 "count": 5
             }
         ],
         "equippedConsumable1": {
-            "name": "Sol Stone",
+            "name": "Rope",
             "count": 0
         },
         "equippedConsumable2": {
-            "name": "Rope",
+            "name": "Bomb",
             "count": 0
         }
     },
     "gameSaveData": {
-        "attemptedRuns": 0,
+        "attemptedRuns": 2,
         "wardenSuccesses": 0,
         "pyromancerSuccesses": 0,
         "houndSuccesses": 0,
         "totalEmbersDeposited": 0,
-        "totalPlayTime": 0.0,
+        "totalPlayTime": 18.457979202270509,
         "totalEnemiesSlain": 0,
-        "totalDamageTaken": 0,
-        "totalMoneyCollected": 0,
-        "totalMoneySpent": 0,
+        "totalDamageTaken": 6,
+        "totalMoneyCollected": 4,
+        "totalMoneySpent": 8,
         "totalWishesMade": 0
     }
 }
