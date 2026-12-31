@@ -61,7 +61,7 @@ public class Landmine : Trap
         _particleLifetimeTimer.Start();
         
         if (AudioManager.instance != null)
-            AudioManager.instance.PlayAudio(boomSFX, boomSFX.length);
+            AudioManager.instance.PlayClipAt(boomSFX, transform);
 
         yield return new WaitForSeconds(0.1f);
         

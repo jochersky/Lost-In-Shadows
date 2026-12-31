@@ -141,6 +141,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 2307786584638586097}
   activeColor: {r: 1, g: 1, b: 1, a: 1}
   inactiveColor: {r: 0.68235296, g: 0.61960787, b: 0.61960787, a: 1}
+  warpSFX: {fileID: 8300000, guid: eb9469dfa755b0b46be4d7c29840dfa0, type: 3}
 --- !u!70 &6746332665705037164
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

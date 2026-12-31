@@ -110,7 +110,7 @@ AudioMixerSnapshotController:
   m_FloatValues:
     27cd5dc4dc86f6d4ca40d32916d218f6: -6
     8b085826e123e0e41997891ea53749ee: -6
-    e256a6ed2a267a84880ac18e819734a9: -6
+    e256a6ed2a267a84880ac18e819734a9: -10.17919
   m_TransitionOverrides: {}
 --- !u!244 &971572741120185112
 AudioMixerEffectController:

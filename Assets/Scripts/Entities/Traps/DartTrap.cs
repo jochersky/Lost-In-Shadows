@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -11,20 +12,22 @@ public class DartTrap : Trap
     [SerializeField] GameObject pivot;
     [SerializeField] GameObject laser;
     [SerializeField] LayerMask laserLayermask;
+    [SerializeField] AudioClip triggerSFX;
     bool onCooldown = false;
+    Quaternion dartRotation;
 
     void Start()
     {
-       StartCoroutine(delayedStart());
+        StartCoroutine(delayedStart());
     }
 
     IEnumerator delayedStart()
     {
         yield return new WaitForEndOfFrame();
          // Stretch laser to fill empty space
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, transform.right, 100, laserLayermask); //, 100, 6
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, facingRight ? transform.right : -transform.right, 100, laserLayermask); //, 100, 6
         Vector2 newPosition = hit.point;
-        float difference = newPosition.x - laser.transform.position.x;
+        float difference = Math.Abs(newPosition.x - laser.transform.position.x);
         laser.transform.localScale = new Vector3(difference, 1, 1);
         pivot.transform.localScale = new Vector3(difference, 1, 1);
     }
@@ -36,9 +39,11 @@ public class DartTrap : Trap
             if (facingRight)
             {
                 dartPrefab.direction = transform.right;
+                dartRotation = Quaternion.identity;
             } else
             {
                 dartPrefab.direction = -transform.right;
+                dartRotation = Quaternion.Euler(new Vector3(0, 180, 0));
             }
             if (!onCooldown)
             {
@@ -52,8 +57,10 @@ public class DartTrap : Trap
         onCooldown = true;
         pivot.SetActive(false);
         laser.SetActive(false);
+        if (AudioManager.instance != null)
+                AudioManager.instance.PlayClipAt(triggerSFX, transform, 0.75f);
         yield return new WaitForSeconds(windUp);
-        Instantiate(dartPrefab, transform.position, Quaternion.identity);
+        Instantiate(dartPrefab, transform.position, dartRotation);
         yield return new WaitForSeconds(coolDown);
         onCooldown = false;
         pivot.SetActive(true);
@@ -62,6 +69,7 @@ public class DartTrap : Trap
 
     public override bool CheckIfValidPosition(TileBase currTile, Vector3Int tileCoords, Tilemap colliderMap, Tilemap nonColliderMap)
     {
+        
         if (facingRight)
         {
             // We ignore the rightmost and leftmost columns

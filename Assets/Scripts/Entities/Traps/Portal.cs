@@ -11,6 +11,7 @@ public class Portal : Trap
     [SerializeField] SpriteRenderer spriteRenderer;
     [SerializeField] Color activeColor;
     [SerializeField] Color inactiveColor;
+    [SerializeField] AudioClip warpSFX;
     private bool isActive = false;
     private readonly int sparkleAnimation = Animator.StringToHash("Sparkle");
     private readonly int inactiveAnimation = Animator.StringToHash("Inactive");
@@ -55,6 +56,8 @@ public class Portal : Trap
     public void TeleportTo(Transform _transform)
     {
         Deactivate();
+        if (AudioManager.instance != null)
+            AudioManager.instance.PlayClipAt(warpSFX, transform, 2f);
         _transform.SetPositionAndRotation(transform.position, Quaternion.identity);
         StartCoroutine(PortalCooldown());
     }

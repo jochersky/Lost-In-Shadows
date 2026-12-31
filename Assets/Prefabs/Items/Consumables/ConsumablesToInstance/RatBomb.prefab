@@ -5389,7 +5389,7 @@ MonoBehaviour:
   explosionRadius: {fileID: 7826872666365487292}
   explosionParticles: {fileID: 5383477053552187149}
   explodeTime: 3
-  explosionEffect: {fileID: 972232029763160173, guid: ce1ce37bcb7fc304ea6bfd9e5427563f, type: 3}
+  explosionSFX: {fileID: 8300000, guid: d6c7924ec7a94b44aaee63ea8f4e6ff4, type: 3}
 --- !u!1 &7998572574467773109
 GameObject:
   m_ObjectHideFlags: 0

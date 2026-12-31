@@ -6,7 +6,8 @@ public class Dart : Entity
     Rigidbody2D rb;
     public float speed = 500f;
     public Vector3 direction;
-    [SerializeField] TemporaryEffect hitWallEffect;
+    [SerializeField] TemporaryEffect dartBreakVFX;
+    [SerializeField] AudioClip hitWallSFX;
 
     void Start()
     {
@@ -18,7 +19,9 @@ public class Dart : Entity
     {
         if (!collision.isTrigger && collision.CompareTag("Environment"))
         {
-            Instantiate(hitWallEffect, transform.position, Quaternion.identity);
+            Instantiate(dartBreakVFX, transform.position, Quaternion.identity);
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlayClipAt(hitWallSFX, transform, 2f);
             Destroy(gameObject);
         } 
     }

@@ -14,7 +14,7 @@ public class Bomb : Consumable
     [SerializeField] private ParticleSystem explosionRadius;
     [SerializeField] private ParticleSystem explosionParticles;
     [SerializeField, Range(0, 10)] private float explodeTime = 1;
-    [SerializeField] TemporaryEffect explosionEffect;
+    [SerializeField] AudioClip explosionSFX;
 
     private CountdownTimer _particleLifetimeTimer;
 
@@ -73,7 +73,8 @@ public class Bomb : Consumable
         explosionParticles.Play();
         _particleLifetimeTimer.Start();
         
-        Instantiate(explosionEffect, transform.position, quaternion.identity);
+        if (AudioManager.instance != null)
+            AudioManager.instance.PlayClipAt(explosionSFX, transform, 1.5f);
         
         yield return new WaitForSeconds(0.1f);
         

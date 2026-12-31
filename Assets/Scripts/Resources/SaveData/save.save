@@ -1,22 +1,22 @@
 {
     "sessionData": {
         "characterType": 1,
-        "currentStage": "2",
-        "runSeed": 0,
-        "runTime": 0.0,
+        "currentStage": "3",
+        "runSeed": -920478297,
+        "runTime": 45.51998519897461,
         "enemiesSlain": 0,
-        "damageTaken": 0,
+        "damageTaken": 6,
         "moneyCollected": 0,
-        "moneySpent": 0,
+        "moneySpent": 2,
         "wishesMade": 0,
-        "lastStage": 0,
-        "savedToProfile": false
+        "lastStage": 6,
+        "savedToProfile": true
     },
     "playerData": {
-        "healthAmt": 6,
-        "manaAmt": 150,
+        "healthAmt": 0,
+        "manaAmt": 130,
         "moneyAmt": 0,
-        "emberAmt": 0,
+        "emberAmt": 200,
         "healthWishCount": 0,
         "manaWishCount": 0
     },
@@ -35,7 +35,7 @@
         "consumables": [
             {
                 "name": "Rope",
-                "count": 5
+                "count": 4
             },
             {
                 "name": "Bomb",
@@ -52,16 +52,16 @@
         }
     },
     "gameSaveData": {
-        "attemptedRuns": 2,
+        "attemptedRuns": 6,
         "wardenSuccesses": 0,
         "pyromancerSuccesses": 0,
         "houndSuccesses": 0,
         "totalEmbersDeposited": 0,
-        "totalPlayTime": 264.41619873046877,
-        "totalEnemiesSlain": 26,
-        "totalDamageTaken": 13,
-        "totalMoneyCollected": 172,
-        "totalMoneySpent": 270,
+        "totalPlayTime": 475.4794006347656,
+        "totalEnemiesSlain": 34,
+        "totalDamageTaken": 29,
+        "totalMoneyCollected": 175,
+        "totalMoneySpent": 276,
         "totalWishesMade": 2
     }
 }

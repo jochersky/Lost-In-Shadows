@@ -46,6 +46,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   damageAmt: 1
+  source: 
+  cameraShakeAmt: 0
+  cameraShakeDuration: 0
+  knockBackForce: 0
+  statType: 0
+  operatorType: 0
+  effectAmt: 0
+  effectDuration: 0
+  effectDelay: 0
   colliders: []
 --- !u!61 &7811472516167458821
 BoxCollider2D:
@@ -121,7 +130,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6078953541158529706}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 1, y: 0, z: 0, w: -0.00000004371139}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -273,6 +282,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e32374e66fe341f428bacd96a57a2434, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dart
+  freezable: 1
+  teleportable: 1
   speed: 5
-  direction: {x: 0, y: 0, z: 0}
-  hitWallEffect: {fileID: 5252093620989588086, guid: af2fe0d194b69984c80010f4a929b3ea, type: 3}
+  direction: {x: 1, y: 0, z: 0}
+  dartBreakVFX: {fileID: 3422109229710094640, guid: 4ed91d34c9c3fa948a949e39018bac44, type: 3}
+  hitWallSFX: {fileID: 8300000, guid: f80083f52c0276540809d902bb400065, type: 3}
