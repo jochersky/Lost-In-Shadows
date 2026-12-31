@@ -290,6 +290,7 @@ MonoBehaviour:
   activeActions:
   - Interact
   - Move
+  - Jump
   firstMeetLines:
   - Greetings. I am known as the Witness.
   - I oversee deals with dark forces of this world.

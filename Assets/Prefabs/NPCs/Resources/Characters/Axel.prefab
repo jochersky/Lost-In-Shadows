@@ -236,6 +236,7 @@ MonoBehaviour:
   activeActions:
   - Interact
   - Move
+  - Jump
   greetingLines:
   - Hail, friend. You look strong and capable. Perhaps you can aid me.
   - I seek to slay a mighty beast that lurks around here.

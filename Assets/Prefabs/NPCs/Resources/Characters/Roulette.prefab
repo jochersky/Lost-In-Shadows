@@ -219,6 +219,7 @@ MonoBehaviour:
   activeActions:
   - Interact
   - Move
+  - Jump
   greetingLines:
   - Hey there, hotshot. Care to roll the dice?
   declineLines:

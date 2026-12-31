@@ -332,7 +332,9 @@ public class PlayerStateMachine : Entity
         }
 
         // camera
-        if (_verticalDirection.x != 0 || context.canceled || !_isGrounded)
+        bool tooHorizontal = _verticalDirection.x >= 0.35f || _verticalDirection.x <= -0.35f;
+        bool tooShallow = _verticalDirection.y >= -0.35f;
+        if (tooHorizontal || tooShallow || context.canceled || !_isGrounded)
         {
             _lookHoldTimer.Reset();
             _cameraManager.ReturnCameraToOriginalPosition();
