@@ -890,9 +890,13 @@ MonoBehaviour:
   - {fileID: 5184861388841414011}
   - {fileID: 1759903522081024677}
   chain: {fileID: 2344388653373051453}
+  sfxPlayer: {fileID: 7230660534263662816}
+  ambientSound: {fileID: 8300000, guid: 95386b44e029b7a479cb69dbd5671bbc, type: 3}
   splineFollowSpeed: 10
   splineProgressSpeed: 0.014
   fallDuration: 8
+  ambientTimeMin: 10
+  ambientTimeMax: 20
 --- !u!114 &3935934211721828769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -917,6 +921,8 @@ MonoBehaviour:
   maxHealth: 10
   invulnerabilityTime: 0.3
   capHealth: 1
+  hurtSound: {fileID: 8300000, guid: 9d15d4f66ee2ee94bad10a55a08bfa84, type: 3}
+  deathSound: {fileID: 8300000, guid: 3df9cdeffc5b61f47add66ffb3fc2d96, type: 3}
   spawnInvulnerable: 0
   ignore: 0
 --- !u!114 &2344388653373051453

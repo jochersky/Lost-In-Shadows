@@ -2,6 +2,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Splines;
+using Random = UnityEngine.Random;
 
 public class SnakeStateMachine : MonoBehaviour
 {
@@ -12,12 +13,16 @@ public class SnakeStateMachine : MonoBehaviour
     [SerializeField] private Hitbox[] hitboxes;
     [SerializeField] private Hurtbox[] hurtboxes;
     [SerializeField] private Chain chain;
+    [SerializeField] private AudioSource sfxPlayer;
+    [SerializeField] private AudioClip ambientSound;
     private Rigidbody2D _rb;
 
     [Header("Properties")]
     [SerializeField] private float splineFollowSpeed = 5;
     [SerializeField, Range(0, 0.2f)] private float splineProgressSpeed;
     [SerializeField] private float fallDuration = 8f;
+    [SerializeField] private float ambientTimeMin;
+    [SerializeField] private float ambientTimeMax;
     
     // State Variables
     private SnakeBaseState _currentState;
@@ -27,6 +32,8 @@ public class SnakeStateMachine : MonoBehaviour
     // Instances Variables
     private bool _playerInRange;
     private bool _dead;
+    private float _ambientTimer;
+    private float _ambientTime;
     
     // State Setters & Getters
     public SnakeBaseState CurrentState { get { return _currentState; } set { _currentState = value; } }
@@ -58,16 +65,36 @@ public class SnakeStateMachine : MonoBehaviour
             foreach (Hitbox hitbox in hitboxes)
                 hitbox.gameObject.SetActive(false);
         };
+        
+        _ambientTimer = Random.Range(ambientTimeMin, ambientTimeMax);
     }
 
     private void Update()
     {
         _currentState.UpdateStates();
+        
+        PlayAmbientSound();
     }
 
     public void Destroy()
     {
         // spline is the parent game object
         Destroy(spline.gameObject);
+    }
+    
+    private void PlayAmbientSound()
+    {
+        if (_dead) return;
+        
+        _ambientTime += Time.deltaTime;
+        if (_ambientTime >= _ambientTimer)
+        {
+            _ambientTime = 0;
+            _ambientTimer = Random.Range(ambientTimeMin, ambientTimeMax);
+            
+            sfxPlayer.clip = ambientSound;
+            sfxPlayer.pitch = Random.Range(0.95f, 1.05f);
+            sfxPlayer.Play();
+        }
     }
 }

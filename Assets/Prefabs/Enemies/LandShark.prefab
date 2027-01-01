@@ -292,6 +292,10 @@ MonoBehaviour:
   lowerWallCheckDir: {x: 0.25, y: 0}
   lowerWallCheckOffset: {x: -0.6, y: -1}
   diveSpeed: 3
+  sfxPlayer: {fileID: 217052199061848473}
+  ambientSound: {fileID: 8300000, guid: 59b5617164d3cc04d882894f9b9f3d5c, type: 3}
+  ambientTimeMin: 4
+  ambientTimeMax: 8
 --- !u!114 &3440209272518742434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -311,6 +315,8 @@ MonoBehaviour:
   maxHealth: 3
   invulnerabilityTime: 1.5
   capHealth: 1
+  hurtSound: {fileID: 8300000, guid: cc3b878e0b5c26743861ea0eee714f77, type: 3}
+  deathSound: {fileID: 8300000, guid: 01c5e57e204514141891cb368b3c28db, type: 3}
   spawnInvulnerable: 0
   ignore: 0
 --- !u!114 &1534685575812800947

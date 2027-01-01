@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UIElements;
+using Random = UnityEngine.Random;
 
 public class LandShark : MonoBehaviour
 {
@@ -18,6 +19,10 @@ public class LandShark : MonoBehaviour
     [SerializeField] private Vector2 lowerWallCheckDir = Vector2.right;
     [SerializeField] private Vector2 lowerWallCheckOffset = new(-1, -1);
     [SerializeField] private float diveSpeed = 1f;
+    [SerializeField] private AudioSource sfxPlayer;
+    [SerializeField] private AudioClip ambientSound;
+    [SerializeField] private float ambientTimeMin;
+    [SerializeField] private float ambientTimeMax;
     private Rigidbody2D _rb;
     private Health _health;
 
@@ -42,6 +47,8 @@ public class LandShark : MonoBehaviour
     private bool _isRotating = false;
     private Coroutine _rotateCoroutine;
     private bool _isDead = false;
+    private float _ambientTimer;
+    private float _ambientTime;
     
     private void Start()
     {
@@ -58,6 +65,13 @@ public class LandShark : MonoBehaviour
             if (_rotateCoroutine != null) StopCoroutine(_rotateCoroutine);
             StartCoroutine(DeathAnimation());
         };
+        
+        _ambientTimer = Random.Range(ambientTimeMin, ambientTimeMax);
+    }
+
+    private void Update()
+    {
+        PlayAmbientSound();
     }
 
     private void FixedUpdate()
@@ -163,6 +177,22 @@ public class LandShark : MonoBehaviour
         {
             transform.position = Vector3.MoveTowards(transform.position, targetPos, diveSpeed * Time.deltaTime);
             yield return null;
+        }
+    }
+    
+    private void PlayAmbientSound()
+    {
+        if (_isDead) return;
+        
+        _ambientTime += Time.deltaTime;
+        if (_ambientTime >= _ambientTimer)
+        {
+            _ambientTime = 0;
+            _ambientTimer = Random.Range(ambientTimeMin, ambientTimeMax);
+            
+            sfxPlayer.clip = ambientSound;
+            sfxPlayer.pitch = Random.Range(0.95f, 1.05f);
+            sfxPlayer.Play();
         }
     }
 }

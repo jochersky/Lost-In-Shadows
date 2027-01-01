@@ -3,6 +3,7 @@ using System.Collections;
 using NUnit.Framework;
 using Unity.Mathematics;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class Jellyfish : Entity
 {
@@ -18,6 +19,10 @@ public class Jellyfish : Entity
     [SerializeField] float windUpRatio = 0.25f;
     [SerializeField] float launchForce;
     [SerializeField] float aggroRange;
+    [SerializeField] private AudioSource sfxPlayer;
+    [SerializeField] private AudioClip ambientSound;
+    [SerializeField] private float ambientTimeMin;
+    [SerializeField] private float ambientTimeMax;
     private Player player;
     private State state = State.Floating;
     private float launchInterval;
@@ -37,6 +42,9 @@ public class Jellyfish : Entity
         Floating,
         Launching
     }
+    private float _ambientTimer;
+    private float _ambientTime;
+    
     void Awake()
     {
         MapGenerator mapGenerator = FindAnyObjectByType<MapGenerator>();
@@ -75,6 +83,7 @@ public class Jellyfish : Entity
         launchTimer = launchInterval;
         animator.CrossFade(floatAnim, 0, 0);
 
+        _ambientTimer = Random.Range(ambientTimeMin, ambientTimeMax);
     }
 
     void Update()
@@ -93,6 +102,8 @@ public class Jellyfish : Entity
                 launchTimer -= Time.deltaTime;
             }
         }
+
+        PlayAmbientSound();
     }
     // this feels dangerous, should windUp and Launch be different states?
     IEnumerator Launch(Vector2 direction)
@@ -158,4 +169,18 @@ public class Jellyfish : Entity
     //         lastCollision = collision;
     //     }
     // }
+    
+    private void PlayAmbientSound()
+    {
+        _ambientTime += Time.deltaTime;
+        if (_ambientTime >= _ambientTimer)
+        {
+            _ambientTime = 0;
+            _ambientTimer = Random.Range(ambientTimeMin, ambientTimeMax);
+            
+            sfxPlayer.clip = ambientSound;
+            sfxPlayer.pitch = Random.Range(0.95f, 1.05f);
+            sfxPlayer.Play();
+        }
+    }
 }

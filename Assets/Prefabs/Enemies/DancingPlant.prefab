@@ -473,6 +473,8 @@ MonoBehaviour:
   maxHealth: 2
   invulnerabilityTime: 0.3
   capHealth: 1
+  hurtSound: {fileID: 8300000, guid: a2e3d784459837b48b99ddb11cdb72ab, type: 3}
+  deathSound: {fileID: 8300000, guid: 73ebc8aa3991a8545960ff4e77d4a165, type: 3}
   spawnInvulnerable: 0
   ignore: 0
 --- !u!114 &9203023051941066118
@@ -597,6 +599,10 @@ MonoBehaviour:
   hitbox: {fileID: 3145561581493005696}
   hurtbox: {fileID: 8430496761082816383}
   knockBack: {fileID: 3522558908106085327}
+  sfxPlayer: {fileID: 1007525083212652158}
+  ambientSound: {fileID: 8300000, guid: e69c9bda61120af4d98768875af7ffbb, type: 3}
+  ambientTimeMin: 10
+  ambientTimeMax: 20
   emergeTime: 1
   aggroTime: 4
   defaultMoveSpeed: 2

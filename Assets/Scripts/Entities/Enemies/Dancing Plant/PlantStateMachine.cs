@@ -15,6 +15,10 @@ public class PlantStateMachine : Entity
     [SerializeField] private Hitbox hitbox;
     [SerializeField] private Hurtbox hurtbox;
     [SerializeField] private KnockBack knockBack;
+    [SerializeField] private AudioSource sfxPlayer;
+    [SerializeField] private AudioClip ambientSound;
+    [SerializeField] private float ambientTimeMin;
+    [SerializeField] private float ambientTimeMax;
     private Rigidbody2D _rb;
     private Collider2D _ownCollider;
     
@@ -48,6 +52,8 @@ public class PlantStateMachine : Entity
     private PlantBaseState _currentState;
     private PlantBaseState _currentSubState;
     private PlantStateDictionary _states;
+    private float _ambientTimer;
+    private float _ambientTime;
 
     // Animation Hashes
     public readonly int Idle = Animator.StringToHash("Idle");
@@ -125,12 +131,15 @@ public class PlantStateMachine : Entity
         knockBack.OnKnockBackApplied += force => { _knockBackForce = force; }; 
         
         _hitLayers = LayerMask.GetMask("Character", "Environment");
+        _ambientTimer = Random.Range(ambientTimeMin, ambientTimeMax);
     }
 
     private void Update()
     {
         _currentState.UpdateStates();
         stateName = _currentState.SubState != null ? _currentState.SubState.ToString() : _currentState.ToString();
+        
+        PlayAmbientSound();
     }
 
     private void FixedUpdate()
@@ -222,6 +231,22 @@ public class PlantStateMachine : Entity
             _moveDir = -_moveDir;
             onDirectionChanged?.Invoke(Mathf.Sign(_moveDir.x));
             _horizontalMovement = _moveDir.x * _currentMoveSpeed;
+        }
+    }
+    
+    private void PlayAmbientSound()
+    {
+        if (_isDead) return;
+        
+        _ambientTime += Time.deltaTime;
+        if (_ambientTime >= _ambientTimer)
+        {
+            _ambientTime = 0;
+            _ambientTimer = Random.Range(ambientTimeMin, ambientTimeMax);
+            
+            sfxPlayer.clip = ambientSound;
+            sfxPlayer.pitch = Random.Range(0.95f, 1.05f);
+            sfxPlayer.Play();
         }
     }
 }

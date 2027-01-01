@@ -272,6 +272,10 @@ MonoBehaviour:
   windUpRatio: 0.25
   launchForce: 250
   aggroRange: 4
+  sfxPlayer: {fileID: 309050519339105942}
+  ambientSound: {fileID: 8300000, guid: f5b9831eeb2354f48acf31225283bb31, type: 3}
+  ambientTimeMin: 20
+  ambientTimeMax: 40
 --- !u!70 &9178342706937411991
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -328,6 +332,8 @@ MonoBehaviour:
   maxHealth: 3
   invulnerabilityTime: 0.5
   capHealth: 1
+  hurtSound: {fileID: 8300000, guid: b7f5a862d922b8a4b8394404fa075a04, type: 3}
+  deathSound: {fileID: 8300000, guid: 63be1a53569f5fb4797c453d20ba3425, type: 3}
   spawnInvulnerable: 1
   ignore: 0
 --- !u!114 &8807503061213548029
